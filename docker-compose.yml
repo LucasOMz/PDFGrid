@@ -2,7 +2,6 @@ name: pdfgrid
 
 services:
   pdfgrid:
-    image: pdfgrid:local
     build:
       context: .
       args:

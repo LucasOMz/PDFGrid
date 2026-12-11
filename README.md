@@ -1,13 +1,13 @@
 # PDFGrid
 
 <div align="center">
-  <img src="public/images/logo.png" alt="PDFGrid Logo" width="120" height="120" />
-  <h1>Professional PDF Tools</h1>
+  <img src="public/images/logo.png" alt="Logo do PDFGrid" width="120" height="120" />
+  <h1>Ferramentas profissionais para PDF</h1>
   <p>
-    <strong>Free, Private & Browser-Based</strong>
+    <strong>Grátis, com privacidade e direto no navegador</strong>
   </p>
   <p>
-    Merge, split, compress, convert, and edit PDF files online without uploading to servers.
+    Junte, divida, compacte, converta e edite arquivos PDF sem enviá-los a um servidor.
   </p>
 </div>
 
@@ -20,195 +20,199 @@
 
 </div>
 
-## 📖 About
+## 📖 Sobre
 
-**PDFGrid** is a comprehensive suite of PDF tools designed for privacy and performance. Unlike many online converters, PDFGrid processes your files entirely within your browser using WebAssembly technology. Your documents **never** leave your device, ensuring maximum security for your sensitive data.
+O **PDFGrid** reúne ferramentas para trabalhar com arquivos PDF com privacidade e bom desempenho. As ferramentas processam os documentos localmente no navegador com WebAssembly, em uma interface que funciona como um aplicativo.
 
-This project is built with modern web technologies to provide a slick, app-like experience directly in the browser.
+## ✨ Principais recursos
 
-## ✨ Key Features
+- **🔒 Privacidade.** Os documentos são processados no seu dispositivo.
+- **🚀 Desempenho.** O PDFGrid usa Next.js e WebAssembly para oferecer desempenho próximo ao de um aplicativo nativo.
+- **🛠️ Ferramentas para PDF.** Mais de 80 opções para edição, conversão, organização e outras tarefas.
+- **🎨 Interface responsiva.** Interface acessível, feita com Tailwind CSS.
+- **🌐 Vários idiomas.** Inclui português, inglês, espanhol, francês, alemão, japonês, coreano e chinês.
 
-- **🔒 100% Private**: All processing happens client-side. No file uploads to external servers.
-- **🚀 Fast & Responsive**: Powered by Next.js and WebAssembly for near-native performance.
-- **🛠️ Comprehensive Toolset**: Over 80+ tools to handle any PDF task.
-- **🎨 Modern UI**: Clean, accessible, and responsive design built with Tailwind CSS.
-- **🌐 Multi-language**: Supports English, Spanish, French, German, Portuguese, Japanese, Korean, and Chinese.
+### Girar PDFs
 
-### Rotating PDFs
+Rotações em múltiplos de 90° preservam campos de formulário editáveis, marcadores, links internos, rótulos personalizados de página, anexos e metadados de título e autor. Isso vale para o documento inteiro ou para páginas selecionadas, inclusive páginas que já têm rotação. A rotação em outros ângulos recria o conteúdo da página por incorporação e pode alterar esses elementos.
 
-Standard right-angle rotations preserve the original document's editable form fields, bookmarks, internal page links, custom page labels, attachments, and title/author metadata. This applies to all-page and selected-page rotations, including pages that already have a rotation. Arbitrary-angle rotation continues to rebuild page content through embedding and does not provide the same preservation guarantees.
-### Editing bookmark destinations
+### Editar destinos de marcadores
 
-Editing titles or reorganizing existing local page bookmarks preserves their original position, zoom and fit mode, including named destinations. Changing a bookmark's target page explicitly resets its view to the top of the new page. New bookmarks retain the existing page-top default.
-### Editing metadata
+Renomear ou reorganizar marcadores existentes que apontam para páginas do próprio documento preserva a posição, o zoom e o modo de ajuste, inclusive para destinos nomeados. Ao trocar a página de destino de um marcador, a visualização passa para o início da nova página. Marcadores novos também apontam para o início da página por padrão.
 
-Metadata edits preserve fields that were not selected for an update. Disabling automatic modification-date updates retains the existing date; explicitly supplied dates and producer information still take precedence.
-### PDF ZIP archives
+### Editar metadados
 
-The PDFs to ZIP tool keeps every selected document, including files with the same name from different folders. Duplicate names receive a numeric suffix before the extension (for example, `report.pdf` and `report (2).pdf`). Existing input names are reserved, so an original `report (2).pdf` is not overwritten by an automatically renamed file. PDF contents are not modified.
+A edição preserva os campos que ficaram fora da alteração. Desativar a atualização automática da data de modificação mantém a data existente. Datas e informações do programa produtor fornecidas explicitamente têm prioridade.
 
-## 🔄 Workflow Editor (Beta)
+### Reunir PDFs em um ZIP
 
-> ⚠️ **Early Development Notice**: This feature is currently in early development stage. You may encounter bugs or incomplete functionality. We appreciate your feedback and patience!
+A ferramenta PDFs para ZIP inclui todos os documentos selecionados, inclusive arquivos com o mesmo nome vindos de pastas diferentes. Nomes duplicados recebem um sufixo numérico antes da extensão, como `report.pdf` e `report (2).pdf`. Se já houver um arquivo chamado `report (2).pdf`, esse nome é reservado para ele. O conteúdo dos PDFs permanece intacto.
 
-PDFGrid includes a powerful **visual workflow editor** that allows you to chain multiple PDF operations together, creating automated processing pipelines.
+## 🔄 Editor de fluxos de trabalho (beta)
+
+> ⚠️ O editor está em desenvolvimento e pode apresentar falhas ou funcionalidades incompletas.
+
+O **editor visual de fluxos de trabalho** permite encadear operações em PDF para automatizar tarefas.
 
 <div align="center">
-  <img src="public/images/workflow-editor-screenshot.png" alt="Workflow Editor Screenshot" width="800" />
-  <p><em>Visual workflow editor with drag-and-drop interface</em></p>
+  <img src="public/images/workflow-editor-screenshot.png" alt="Captura de tela do editor de fluxos de trabalho" width="800" />
+  <p><em>Editor visual de fluxos de trabalho com recursos de arrastar e soltar</em></p>
 </div>
 
-### Key Capabilities
+### Recursos do editor
 
-- **🔗 Visual Node-Based Editor**: Drag and drop tools onto a canvas and connect them to create processing pipelines
-- **📋 23+ Pre-built Templates**: Common workflows like "Merge & Compress", "Secure PDF", "Document Preparation", etc.
-- **💾 Save & Reuse**: Save your custom workflows for future use
-- **🎯 Real-time Validation**: Automatic format compatibility checking between connected tools
-- **📁 Batch Processing**: Process multiple files through the same workflow
-- **↔️ Collapsible Panels**: Maximize canvas workspace with collapsible tool and library sidebars
+- **🔗 Editor visual de nós.** Arraste ferramentas para a área de trabalho e conecte-as na ordem de execução.
+- **📋 Mais de 23 modelos prontos.** Use fluxos como Juntar e compactar, Proteger PDF e Preparar documentos.
+- **💾 Fluxos reutilizáveis.** Salve suas configurações para usar novamente.
+- **🎯 Validação em tempo real.** Confira automaticamente a compatibilidade dos formatos entre ferramentas conectadas.
+- **📁 Processamento em lote.** Processe vários arquivos com o mesmo fluxo.
+- **↔️ Painéis recolhíveis.** Recolha as barras de ferramentas e da biblioteca para ampliar a área de trabalho.
 
-### Available Templates
+### Modelos disponíveis
 
-| Category | Templates |
-|----------|-----------|
-| **Common** | Merge & Compress, Document Preparation, Split & Watermark, Batch Watermark, Report Assembly, Invoice Processing |
-| **Conversion** | Images to PDF, PDF to Images, Office to PDF, eBook to PDF, Photo Album Creator |
-| **Optimization** | Optimize for Web, Full Optimization, Grayscale & Compress, Archive Preparation |
-| **Security** | Create Secure PDF, Confidential Document, Unlock & Edit |
+| Categoria | Modelos |
+|----------|---------|
+| **Comuns** | Juntar e compactar, Preparar documentos, Dividir e inserir marca d’água, Aplicar marca d’água em lote, Montar relatórios, Processar faturas |
+| **Conversão** | Imagens para PDF, PDF para imagens, Office para PDF, E-book para PDF, Criar álbum de fotos |
+| **Otimização** | Otimizar para a web, Otimização completa, Converter em escala de cinza e compactar, Preparar para arquivamento |
+| **Segurança** | Criar PDF protegido, Documento confidencial, Desbloquear e editar |
 
-### How to Access
+### Como acessar
 
-Navigate to `/workflow` or click on "Workflow Editor" in the navigation menu.
+Abra `/workflow` ou selecione o editor de fluxos no menu de navegação.
 
-## 🧰 Complete Tool List (90+ Tools)
+## 🧰 Catálogo de ferramentas (mais de 90)
 
-### 📁 Organize & Manage (27 tools)
-| Tool | Description |
-|------|-------------|
-| **PDF Multi Tool** | All-in-one PDF editor for merge, split, organize, delete, rotate, and extract |
-| **Merge PDF** | Combine multiple PDFs into one document |
-| **Split PDF** | Separate specific pages or divide by page ranges |
-| **Extract Pages** | Extract specific pages to a new file |
-| **Organize PDF** | Reorder, duplicate, and delete pages with drag-and-drop |
-| **Delete Pages** | Remove unwanted pages from PDF files |
-| **Rotate PDF** | Rotate pages by 90°, 180°, or 270° |
-| **Rotate by Custom Degrees** | Rotate pages by any angle for straightening scans |
-| **Reverse Pages** | Reverse the page order of a PDF |
-| **Add Blank Page** | Insert blank pages at any position |
-| **Divide Pages** | Split pages horizontally or vertically |
-| **N-up PDF** | Combine multiple pages on a single sheet (2-up, 4-up, etc.) |
-| **Combine to Single Page** | Stitch all pages into one continuous page |
-| **Alternate Merge** | Interleave pages from multiple PDFs |
-| **OCR PDF** | Make scanned PDFs searchable with text recognition |
-| **Add Attachments** | Embed files into PDF documents |
-| **Extract Attachments** | Download embedded files from PDFs |
-| **Edit Attachments** | View, rename, or remove embedded files |
-| **View Metadata** | View PDF properties, author, dates, and keywords |
-| **Edit Metadata** | Modify PDF title, author, subject, and keywords |
-| **PDF to ZIP** | Package multiple PDFs into a ZIP archive |
-| **Compare PDFs** | Compare two PDFs side-by-side with difference highlighting |
-| **Posterize PDF** | Split large pages into multiple printable sheets |
-| **Grid Combine** | Combine multiple PDFs into a grid layout with custom spacing |
-| **PDF Booklet** | Arrange pages for booklet printing (saddle stitch) |
-| **PDF Reader** | Read and view PDF documents in a clean interface |
+### 📁 Organizar e gerenciar (27 ferramentas)
 
-### ✏️ Edit & Annotate (19 tools)
-| Tool | Description |
-|------|-------------|
-| **Edit PDF** | Add text, images, annotations, highlights, and shapes |
-| **Sign PDF** | Draw, type, upload, or scan a photo of your handwritten signature |
-| **Crop PDF** | Trim margins and remove unwanted areas |
-| **Edit Bookmarks** | Add, edit, and manage PDF navigation bookmarks |
-| **Table of Contents** | Generate clickable table of contents from bookmarks |
-| **Page Numbers** | Add customizable page numbering |
-| **Add Watermark** | Apply text or image watermarks |
-| **Header & Footer** | Add headers and footers with page numbers and dates |
-| **Invert Colors** | Create dark mode versions of documents |
-| **Background Color** | Change or add page background colors |
-| **Change Text Color** | Modify the color of all text content |
-| **Add Stamps** | Apply preset or custom stamps (Approved, Rejected, etc.) |
-| **Remove Annotations** | Strip comments, highlights, and markup |
-| **Form Filler** | Complete interactive PDF forms |
-| **Form Creator** | Add text fields, checkboxes, and dropdowns to create forms |
-| **Remove Blank Pages** | Auto-detect and remove empty pages |
-| **Deskew PDF** | Automatically straighten skewed scanned pages |
-| **OCG Manager** | Manage Optional Content Groups (layers) in PDFs |
+| Ferramenta | Descrição |
+|------------|-----------|
+| **Editor multifuncional de PDF** | Junte, divida, organize, exclua, gire e extraia páginas em um só editor |
+| **Juntar PDFs** | Combine vários PDFs em um documento |
+| **Dividir PDF** | Separe páginas específicas ou divida o arquivo por intervalos |
+| **Extrair páginas** | Salve páginas selecionadas em um novo arquivo |
+| **Organizar PDF** | Reordene, duplique e exclua páginas arrastando e soltando |
+| **Excluir páginas** | Remova páginas indesejadas de um PDF |
+| **Girar PDF** | Gire páginas em 90°, 180° ou 270° |
+| **Girar em ângulo personalizado** | Ajuste a rotação em qualquer ângulo para endireitar digitalizações |
+| **Inverter ordem das páginas** | Inverta a ordem das páginas do PDF |
+| **Adicionar página em branco** | Insira páginas em branco em qualquer posição |
+| **Dividir páginas** | Divida cada página na horizontal ou na vertical |
+| **Várias páginas por folha (N-up)** | Combine várias páginas em uma folha, como 2 ou 4 por folha |
+| **Combinar em uma única página** | Una todas as páginas em uma página contínua |
+| **Mesclagem alternada** | Intercale páginas de vários PDFs |
+| **Reconhecer texto (OCR)** | Torne PDFs digitalizados pesquisáveis com reconhecimento de texto |
+| **Adicionar anexos** | Incorpore arquivos a documentos PDF |
+| **Extrair anexos** | Baixe os arquivos incorporados em um PDF |
+| **Editar anexos** | Veja, renomeie ou remova arquivos incorporados |
+| **Ver metadados** | Consulte propriedades, autor, datas e palavras-chave |
+| **Editar metadados** | Altere o título, o autor, o assunto e as palavras-chave |
+| **PDFs para ZIP** | Reúna vários PDFs em um arquivo ZIP |
+| **Comparar PDFs** | Compare dois PDFs lado a lado com as diferenças destacadas |
+| **Imprimir PDF como pôster** | Divida páginas grandes em várias folhas para impressão |
+| **Combinar em grade** | Disponha vários PDFs em uma grade com espaçamento personalizado |
+| **Criar livreto em PDF** | Organize páginas para impressão em livreto com grampeamento central |
+| **Leitor de PDF** | Abra e leia documentos PDF |
 
-### 📤 Convert to PDF (22 tools)
-| Tool | Description |
-|------|-------------|
-| **Image to PDF** | Convert any image format to PDF |
-| **JPG to PDF** | Convert JPEG images to PDF |
-| **PNG to PDF** | Convert PNG images with transparency support |
-| **WebP to PDF** | Convert modern WebP images to PDF |
-| **SVG to PDF** | Convert vector graphics to PDF |
-| **BMP to PDF** | Convert bitmap images to PDF |
-| **HEIC to PDF** | Convert iPhone/iPad photos to PDF |
-| **TIFF to PDF** | Convert multi-page TIFF to PDF |
-| **TXT to PDF** | Convert plain text files to PDF |
-| **JSON to PDF** | Convert JSON data with syntax highlighting |
-| **PSD to PDF** | Convert Photoshop files to PDF |
-| **Word to PDF** | Convert Microsoft Word documents to PDF |
-| **Excel to PDF** | Convert Excel spreadsheets to PDF |
-| **PowerPoint to PDF** | Convert PowerPoint presentations to PDF |
-| **XPS to PDF** | Convert XPS documents to PDF |
-| **RTF to PDF** | Convert Rich Text Format files to PDF |
-| **EPUB to PDF** | Convert EPUB ebooks to PDF |
-| **MOBI to PDF** | Convert MOBI ebooks to PDF |
-| **Markdown to PDF** | Convert Markdown files to PDF with styling |
-| **Email to PDF** | Convert email files (EML/MSG) to PDF |
-| **CBZ to PDF** | Convert comic book archives to PDF |
-| **DjVu to PDF** | Convert DjVu documents to PDF |
+### ✏️ Editar e anotar (19 ferramentas)
 
-### 📥 Convert from PDF (13 tools)
-| Tool | Description |
-|------|-------------|
-| **PDF to JPG** | Extract pages as JPEG images |
-| **PDF to PNG** | Export pages as PNG with transparency |
-| **PDF to WebP** | Convert to modern WebP format |
-| **PDF to BMP** | Export as bitmap images |
-| **PDF to TIFF** | Convert to high-quality TIFF |
-| **PDF to Greyscale** | Convert colorful PDFs to black and white |
-| **PDF to JSON** | Extract text and metadata as JSON |
-| **PDF to DOCX** | Convert PDF to editable Word document |
-| **PDF to PowerPoint** | Convert PDF to editable slides |
-| **PDF to Excel** | Extract tables to spreadsheet format |
-| **Extract Images** | Extract all images embedded in a PDF file |
-| **PDF to PDF/A** | Convert PDF to archival PDF/A format |
-| **Extract Tables** | Extract tables from PDF as structured data |
+| Ferramenta | Descrição |
+|------------|-----------|
+| **Editar PDF** | Adicione texto, imagens, anotações, realces e formas |
+| **Assinar PDF** | Desenhe, digite, importe ou digitalize uma foto da sua assinatura manuscrita |
+| **Recortar PDF** | Corte margens e remova áreas indesejadas |
+| **Editar marcadores** | Adicione, edite e gerencie marcadores de navegação |
+| **Criar sumário** | Gere um sumário clicável a partir dos marcadores |
+| **Numerar páginas** | Adicione numeração de páginas personalizável |
+| **Adicionar marca d’água** | Aplique marcas d’água de texto ou imagem |
+| **Cabeçalho e rodapé** | Adicione cabeçalhos e rodapés com números de página e datas |
+| **Inverter cores** | Crie uma versão do documento em modo escuro |
+| **Alterar cor de fundo** | Adicione ou altere a cor de fundo das páginas |
+| **Alterar cor do texto** | Mude a cor de todo o texto |
+| **Adicionar carimbos** | Aplique carimbos personalizados ou prontos, como Aprovado e Rejeitado |
+| **Remover anotações** | Remova comentários, realces e marcações |
+| **Preencher formulário** | Preencha formulários PDF interativos |
+| **Criar formulário** | Adicione campos de texto, caixas de seleção e listas suspensas |
+| **Remover páginas em branco** | Detecte e remova automaticamente páginas vazias |
+| **Endireitar PDF** | Corrija automaticamente a inclinação de páginas digitalizadas |
+| **Gerenciar camadas (OCG)** | Gerencie os grupos de conteúdo opcional do PDF |
 
-### ⚡ Optimize & Repair (8 tools)
-| Tool | Description |
-|------|-------------|
-| **Compress PDF** | Reduce file size while maintaining quality |
-| **Fix Page Size** | Standardize page dimensions |
-| **Page Dimensions** | Analyze and view page sizes |
-| **Linearize PDF** | Optimize for fast web viewing |
-| **Repair PDF** | Fix corrupted or damaged PDF files |
-| **Remove Restrictions** | Remove editing/printing restrictions |
-| **Rasterize PDF** | Convert vector elements to images for compatibility |
-| **Font to Outline** | Convert text fonts to vector outlines |
+### 📤 Converter para PDF (22 ferramentas)
 
-### 🔒 Secure PDF (6 tools)
-| Tool | Description |
-|------|-------------|
-| **Encrypt PDF** | Add password protection and encryption |
-| **Decrypt PDF** | Remove password from PDFs |
-| **Sanitize PDF** | Remove metadata, scripts, and hidden data |
-| **Flatten PDF** | Merge annotations and form fields into content |
-| **Remove Metadata** | Strip author, dates, and other metadata |
-| **Change Permissions** | Set print, copy, and edit permissions |
+| Ferramenta | Descrição |
+|------------|-----------|
+| **Imagem para PDF** | Converta imagens para PDF |
+| **JPG para PDF** | Converta imagens JPEG para PDF |
+| **PNG para PDF** | Converta imagens PNG com suporte a transparência |
+| **WebP para PDF** | Converta imagens WebP para PDF |
+| **SVG para PDF** | Converta gráficos vetoriais para PDF |
+| **BMP para PDF** | Converta imagens bitmap para PDF |
+| **HEIC para PDF** | Converta fotos de iPhone e iPad para PDF |
+| **TIFF para PDF** | Converta arquivos TIFF de várias páginas para PDF |
+| **TXT para PDF** | Converta arquivos de texto simples para PDF |
+| **JSON para PDF** | Converta dados JSON com realce de sintaxe |
+| **PSD para PDF** | Converta arquivos do Photoshop para PDF |
+| **Word para PDF** | Converta documentos do Microsoft Word para PDF |
+| **Excel para PDF** | Converta planilhas do Excel para PDF |
+| **PowerPoint para PDF** | Converta apresentações do PowerPoint para PDF |
+| **XPS para PDF** | Converta documentos XPS para PDF |
+| **RTF para PDF** | Converta arquivos de texto formatado (RTF) para PDF |
+| **EPUB para PDF** | Converta livros digitais em EPUB para PDF |
+| **MOBI para PDF** | Converta livros digitais em MOBI para PDF |
+| **Markdown para PDF** | Converta arquivos Markdown para PDF com formatação |
+| **E-mail para PDF** | Converta arquivos de e-mail (EML e MSG) para PDF |
+| **CBZ para PDF** | Converta arquivos de histórias em quadrinhos para PDF |
+| **DjVu para PDF** | Converta documentos DjVu para PDF |
 
-## 💻 Tech Stack
+### 📥 Converter de PDF (13 ferramentas)
 
-- **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
-- **PDF Processing**:
-  - [PDF.js](https://github.com/mozilla/pdf.js)
-  - [pdf-lib](https://github.com/Hopding/pdf-lib)
-  - [PyMuPDF (WASM)](https://pymupdf.readthedocs.io/)
-- **State Management**: [Zustand](https://github.com/pmndrs/zustand)
+| Ferramenta | Descrição |
+|------------|-----------|
+| **PDF para JPG** | Exporte páginas como imagens JPEG |
+| **PDF para PNG** | Exporte páginas como PNG com transparência |
+| **PDF para WebP** | Converta páginas para imagens WebP |
+| **PDF para BMP** | Exporte páginas como imagens bitmap |
+| **PDF para TIFF** | Converta páginas para TIFF de alta qualidade |
+| **PDF em escala de cinza** | Converta PDFs coloridos em tons de cinza |
+| **PDF para JSON** | Extraia texto e metadados em JSON |
+| **PDF para DOCX** | Converta o PDF em um documento editável do Word |
+| **PDF para PowerPoint** | Converta o PDF em slides editáveis |
+| **PDF para Excel** | Extraia tabelas em formato de planilha |
+| **Extrair imagens** | Extraia todas as imagens incorporadas ao PDF |
+| **PDF para PDF/A** | Gere uma versão no formato de arquivamento PDF/A |
+| **Extrair tabelas** | Extraia tabelas do PDF como dados estruturados |
+
+### ⚡ Otimizar e reparar (8 ferramentas)
+
+| Ferramenta | Descrição |
+|------------|-----------|
+| **Compactar PDF** | Reduza o tamanho do arquivo preservando a qualidade |
+| **Padronizar tamanho das páginas** | Uniformize as dimensões das páginas |
+| **Ver dimensões das páginas** | Consulte e analise as medidas das páginas |
+| **Linearizar PDF** | Otimize o PDF para abertura mais rápida na web |
+| **Reparar PDF** | Corrija arquivos PDF corrompidos ou danificados |
+| **Remover restrições** | Retire as restrições de edição ou impressão |
+| **Rasterizar PDF** | Converta elementos vetoriais em imagens para melhorar a compatibilidade |
+| **Converter texto em contornos** | Converta os caracteres do texto em contornos vetoriais |
+
+### 🔒 Proteger PDF (6 ferramentas)
+
+| Ferramenta | Descrição |
+|------------|-----------|
+| **Criptografar PDF** | Adicione senha e criptografia ao PDF |
+| **Descriptografar PDF** | Remova a senha do PDF |
+| **Higienizar PDF** | Remova metadados, scripts e informações ocultas |
+| **Achatar PDF** | Incorpore anotações e campos de formulário ao conteúdo da página |
+| **Remover metadados** | Remova autor, datas e outros metadados |
+| **Alterar permissões** | Defina permissões de impressão, cópia e edição |
+
+## 💻 Tecnologias
+
+- **Framework.** [Next.js 15](https://nextjs.org/) (App Router)
+- **Linguagem.** [TypeScript](https://www.typescriptlang.org/)
+- **Estilos.** [Tailwind CSS 4](https://tailwindcss.com/)
+- **Processamento de PDF.** [PDF.js](https://github.com/mozilla/pdf.js), [pdf-lib](https://github.com/Hopding/pdf-lib) e [PyMuPDF (WASM)](https://pymupdf.readthedocs.io/)
+- **Gerenciamento de estado.** [Zustand](https://github.com/pmndrs/zustand)
 
 ## Executar com Docker
 
@@ -241,6 +245,12 @@ O Compose publica a porta 8181 na interface local por padrão. Para acesso pela 
 
 As variáveis de URL, subcaminho e integrações são aplicadas no build. Reconstrua a imagem após alterá-las.
 
+### Portainer (Docker Standalone)
+
+Crie ou atualize o stack usando **Git Repository**, selecione a branch `main` e informe `docker-compose.yml` como caminho do Compose. Essa opção dá ao Portainer acesso ao `Dockerfile` e ao restante do código para compilar a imagem no servidor.
+
+Ao atualizar um stack que compila do Git, deixe **Re-pull image** desativado. Para acessar o PDFGrid de outro computador na rede, configure `PDFGRID_BIND=0.0.0.0` e acesse a porta `8181` do servidor.
+
 ### Desenvolvimento
 
 Use Node.js 22 e execute npm ci seguido de npm run dev. Também é possível iniciar só o serviço de desenvolvimento pelo Compose.
@@ -249,86 +259,84 @@ Use Node.js 22 e execute npm ci seguido de npm run dev. Também é possível ini
 docker compose --profile dev up web-dev
 ```
 
-## 📜 Scripts
+## 📜 Comandos npm
 
-- `npm run dev`: Starts the development server with Turbopack. Automatically runs `predev` to decompress LibreOffice WASM files.
-- `npm run build`: Builds the application for production. Automatically runs `postbuild` to decompress WASM files in `out/`.
-- `npm run start`: Starts the production Docker service.
-- `npm run lint`: Lints the code using ESLint.
-- `npm run test`: Runs tests using Vitest.
+- `npm run dev` inicia o servidor de desenvolvimento com Turbopack. Antes da inicialização, o script `predev` descompacta os arquivos WebAssembly do LibreOffice.
+- `npm run build` compila a aplicação para produção. Fora do Docker, o script `postbuild` também descompacta os arquivos WebAssembly em `out/`.
+- `npm run start` inicia o serviço Docker de produção.
+- `npm run lint` executa o ESLint.
+- `npm run test` executa os testes com Vitest.
 
-## 🚀 Production Deployment Guide
+## 🚀 Publicação em produção
 
-PDFGrid is configured for static export (`output: 'export'`), which means it can be deployed to any service that supports static website hosting without requiring a Node.js server.
+O PDFGrid usa exportação estática (`output: 'export'`) e pode ser publicado em plataformas de hospedagem estática sem um servidor Node.js. Consulte as instruções completas no [guia de publicação](DEPLOYMENT.md).
 
-> 📖 **For comprehensive deployment instructions, see [DEPLOYMENT.md](DEPLOYMENT.md)**
+### Início rápido
 
-### Quick Start
-
-1. **Build the project:**
+1. Gere os arquivos estáticos na pasta `out`.
    ```bash
    npm run build
    ```
-   All static files will be generated in the `out` directory.
 
-2. **Deploy to your preferred platform:**
-   - **Vercel** (Recommended): `vercel --prod`
-   - **Netlify**: `netlify deploy --prod --dir=out`
-   - **GitHub Pages**: Push to `main` branch (uses GitHub Actions)
-   - **Cloudflare Pages**: `wrangler pages deploy out`
-   - **Docker + Nginx**: `docker compose up -d --build`
+2. Publique na plataforma escolhida.
+   - **Vercel** (recomendado) — `vercel --prod`
+   - **Netlify** — `netlify deploy --prod --dir=out`
+   - **GitHub Pages** — envie as alterações para a branch `main` para acionar o GitHub Actions.
+   - **Cloudflare Pages** — `wrangler pages deploy out`
+   - **Docker + Nginx** — `docker compose up -d --build`
 
-### Deployment Files Included
+### Arquivos de configuração por plataforma
 
-| File | Platform |
-|------|----------|
+| Arquivo | Plataforma |
+|---------|------------|
 | `vercel.json` | Vercel |
 | `netlify.toml` | Netlify |
 | `.github/workflows/deploy.yml` | GitHub Pages |
-| `public/_headers` | Cloudflare Pages / Netlify |
-| `docker-compose.yml` + `nginx.conf` | Docker / Self-hosted |
+| `public/_headers` | Cloudflare Pages e Netlify |
+| `docker-compose.yml` e `nginx.conf` | Docker e hospedagem própria |
 | `.htaccess` | Apache |
 
-### Important Notes
-- **Headers Configuration**: Security and caching headers are pre-configured in all deployment files.
-- **Image Optimization**: Static export uses `images: { unoptimized: true }`.
-- **WASM Support**: All deployment configs include proper MIME types for WebAssembly.
-- **Subpath Support**: Set `BASE_PATH` environment variable during build to deploy under a subdirectory.
+### Observações
 
-### Verify Deployment
-After deployment, please check the following features to ensure everything is working correctly:
-- Multi-language routing (e.g., `/en`, `/zh`)
-- Tool page loading
-- WebAssembly (PDF processing) functionality
+- **Cabeçalhos.** Use as configurações de segurança e cache fornecidas para a plataforma escolhida.
+- **Imagens.** A exportação estática usa `images: { unoptimized: true }`.
+- **WebAssembly.** A hospedagem deve servir os arquivos com os tipos MIME corretos.
+- **Subcaminho.** Defina a variável de ambiente `BASE_PATH` durante a compilação para publicar a aplicação em um subdiretório.
 
-## 🤝 Contributing
+### Verificar a publicação
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+- Abra páginas em idiomas diferentes, como `/pt` e `/en`.
+- Confirme que as páginas das ferramentas carregam.
+- Teste uma operação de processamento de PDF com WebAssembly.
 
-1.  Fork the project
-2.  Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3.  Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4.  Push to the branch (`git push origin feature/AmazingFeature`)
-5.  Open a Pull Request
+## 🤝 Como contribuir
 
-## 🤝 Acknowledgements
+Contribuições são bem-vindas. Siga estes passos para enviar uma proposta de alteração.
 
-PDFGrid stands on the shoulders of giants. We gratefully acknowledge [BentoPDF](https://github.com/alam00000/bentopdf) for their pioneering work in privacy-first, client-side PDF tools.
+1. Faça um fork do projeto.
+2. Crie uma branch para a alteração (`git checkout -b feature/AmazingFeature`).
+3. Registre as alterações em um commit (`git commit -m 'Add some AmazingFeature'`).
+4. Envie a branch ao seu fork (`git push origin feature/AmazingFeature`).
+5. Abra um pull request.
 
-Their project served as a significant inspiration and reference for our core logic. While PDFGrid has been re-engineered for the Next.js ecosystem and extends functionality with unique features like the *Workflow Editor*, we deeply respect the foundation laid by the BentoPDF team.
+## 🤝 Agradecimentos
 
-## 📄 License
+O trabalho da equipe do BentoPDF com ferramentas de PDF locais e focadas em privacidade serviu de inspiração e referência para o processamento do PDFGrid. O PDFGrid foi adaptado ao Next.js e inclui recursos próprios, como o editor de fluxos de trabalho. [BentoPDF](https://github.com/alam00000/bentopdf)
 
-This project is licensed under the AGPL-3.0 License - see the [LICENSE](LICENSE) file for details.
+## 📄 Licença
+
+Este projeto está licenciado sob a AGPL-3.0. Consulte o [arquivo de licença](LICENSE).
 
 ---
 
 <div align="center">
-  Built with ❤️ by the PDFGrid Team
+  Feito com ❤️ pela equipe do PDFGrid
 </div>
 
-### Organize several bookmarks
+### Organizar vários marcadores
 
-In the bookmark editor, use Shift+click for a visible range and Ctrl/Cmd+click (or checkboxes) to toggle individual bookmarks. Drag any selected row to move the selection in document order: the top/bottom of a target row inserts before/after it, while its middle nests the selection. Moving a parent carries its children once. Use **Move selected to top level** or the drop area below the tree to return a selection to the top level. Saving retains the hierarchy, page destinations, view positions and styles.
-In **Edit PDF**, hold **Shift** while dragging an image/object resize handle to preserve its original aspect ratio. Release Shift for free resizing. The opposite corner stays fixed.
-In the PDF reader, open **Tools → Right-to-left page order** to place the first page of a spread on the right. This works in vertical, page-by-page and wrapped scrolling without mirroring page contents or changing the interface language. The toggle is unavailable in horizontal scrolling, which retains its existing page order. The choice is remembered on this device when browser storage is available.
+No editor de marcadores, clique com **Shift** para selecionar um intervalo visível e com **Ctrl** ou **Cmd** para selecionar ou desmarcar itens individuais. Também é possível usar as caixas de seleção. Arraste qualquer linha selecionada para mover o conjunto na ordem do documento. Solte na parte superior ou inferior de uma linha para inserir antes ou depois dela, ou no meio para inserir como subnível. Mover um marcador pai leva junto os seus filhos uma única vez. Use **Mover selecionados para o nível superior** ou a área de soltura abaixo da árvore para retornar a seleção ao nível superior. Ao salvar, a hierarquia, os destinos de página, as posições de visualização e os estilos são preservados.
+
+Em **Editar PDF**, mantenha **Shift** pressionado ao arrastar uma alça de redimensionamento de imagem ou objeto para manter a proporção original. Solte **Shift** para redimensionar livremente. O canto oposto permanece fixo.
+
+No leitor de PDF, abra **Ferramentas → Ordem das páginas da direita para a esquerda** para colocar a primeira página de cada par à direita. A opção funciona na rolagem vertical, página por página e em linhas, sem espelhar o conteúdo nem alterar o idioma da interface. Na rolagem horizontal, a opção fica indisponível e as páginas seguem a ordem existente. A preferência é salva no dispositivo quando o armazenamento do navegador está disponível.
