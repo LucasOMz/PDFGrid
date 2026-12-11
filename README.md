@@ -218,7 +218,7 @@ Com Docker e Docker Compose disponíveis, execute na pasta do projeto.
 docker compose up -d --build
 ```
 
-Abra [http://localhost:8080](http://localhost:8080). A imagem final contém o site estático e o Nginx. Os motores de PDF e Office são executados no navegador.
+Abra [http://localhost:8181](http://localhost:8181). A imagem final contém o site estático e o Nginx. Os motores de PDF e Office são executados no navegador.
 
 ```bash
 docker compose ps
@@ -226,11 +226,11 @@ docker compose logs -f pdfgrid
 docker compose down
 ```
 
-O Compose publica a porta 8080 na interface local por padrão. Para acesso pela rede, configure um proxy HTTPS e ajuste as variáveis abaixo no arquivo de ambiente do Compose ou no shell.
+O Compose publica a porta 8181 na interface local por padrão. Para acesso pela rede, configure um proxy HTTPS e ajuste as variáveis abaixo no arquivo de ambiente do Compose ou no shell.
 
 | Variável | Uso |
 | --- | --- |
-| PDFGRID_PORT | Porta publicada no host, padrão 8080. |
+| PDFGRID_PORT | Porta publicada no host, padrão 8181. |
 | PDFGRID_BIND | Interface de publicação, padrão 127.0.0.1. |
 | PDFGRID_SITE_URL | URL pública usada nos metadados, sem o subcaminho. |
 | BASE_PATH | Subcaminho opcional, por exemplo /pdfgrid. |

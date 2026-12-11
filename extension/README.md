@@ -48,7 +48,7 @@ This extension:
 
 ## Links
 
-- Default instance: http://localhost:8080. Change the instance URL in [config.js](config.js) before loading the extension to use a different host or base path.
+- Default instance: http://localhost:8181. Change the instance URL in [config.js](config.js) before loading the extension to use a different host or base path.
 
 ## License
 

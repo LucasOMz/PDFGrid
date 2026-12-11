@@ -121,7 +121,7 @@ Open http://localhost:3000
 ```bash
 docker compose up -d --build
 ```
-Open http://localhost:8080
+Open http://localhost:8181
 
 **Stop and remove containers:**
 ```bash

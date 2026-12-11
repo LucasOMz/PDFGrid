@@ -11,7 +11,7 @@ const releaseRepository = getReleaseRepository();
 export const siteConfig = {
   name: 'PDFGrid',
   description: 'Professional PDF Tools - Free, Private & Browser-Based. Merge, split, compress, convert, and edit PDF files online without uploading to servers.',
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:8080').replace(/\/+$/, ''),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:8181').replace(/\/+$/, ''),
   ogImage: '/images/og-image.png',
   links: {
     github: releaseRepository ? `https://github.com/${releaseRepository}` : '',
