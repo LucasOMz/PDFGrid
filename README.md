@@ -230,12 +230,12 @@ docker compose logs -f pdfgrid
 docker compose down
 ```
 
-O Compose publica a porta 8181 na interface local por padrão. Para acesso pela rede, configure um proxy HTTPS e ajuste as variáveis abaixo no arquivo de ambiente do Compose ou no shell.
+O Compose publica a porta 8181 nas interfaces IPv4 do servidor por padrão. Para acessar pela rede local, abra `http://IP_DO_SERVIDOR:8181`. Use `PDFGRID_BIND=127.0.0.1` para limitar o acesso ao próprio servidor ou a um proxy local. Para publicar com HTTPS, configure um proxy reverso e ajuste a URL pública nas variáveis abaixo.
 
 | Variável | Uso |
 | --- | --- |
 | PDFGRID_PORT | Porta publicada no host, padrão 8181. |
-| PDFGRID_BIND | Interface de publicação, padrão 127.0.0.1. |
+| PDFGRID_BIND | Endereço de publicação, padrão `0.0.0.0` (todas as interfaces IPv4). |
 | PDFGRID_SITE_URL | URL pública usada nos metadados, sem o subcaminho. |
 | BASE_PATH | Subcaminho opcional, por exemplo /pdfgrid. |
 | PDFGRID_BUILD_WORKERS | Número de processos usados para gerar as páginas, padrão 3. |
@@ -249,7 +249,7 @@ As variáveis de URL, subcaminho e integrações são aplicadas no build. Recons
 
 Crie ou atualize o stack usando **Git Repository**, selecione a branch `main` e informe `docker-compose.yml` como caminho do Compose. Essa opção dá ao Portainer acesso ao `Dockerfile` e ao restante do código para compilar a imagem no servidor.
 
-Ao atualizar um stack que compila do Git, deixe **Re-pull image** desativado. Para acessar o PDFGrid de outro computador na rede, configure `PDFGRID_BIND=0.0.0.0` e acesse a porta `8181` do servidor.
+Ao atualizar um stack que compila do Git, deixe **Re-pull image** desativado. Se o stack já tiver `PDFGRID_BIND=127.0.0.1` nas variáveis de ambiente, troque para `0.0.0.0` para permitir acesso pela rede. Acesse a porta `8181` do servidor.
 
 ### Desenvolvimento
 

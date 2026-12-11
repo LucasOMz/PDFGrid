@@ -13,7 +13,7 @@ services:
         NEXT_PUBLIC_CONTACT_EMAIL: ${PDFGRID_CONTACT_EMAIL:-}
         NEXT_PUBLIC_SOCIAL_URL: ${PDFGRID_SOCIAL_URL:-}
     ports:
-      - "${PDFGRID_BIND:-127.0.0.1}:${PDFGRID_PORT:-8181}:8080"
+      - "${PDFGRID_BIND:-0.0.0.0}:${PDFGRID_PORT:-8181}:8080"
     read_only: true
     tmpfs:
       - /tmp:size=16m
