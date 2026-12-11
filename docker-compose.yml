@@ -1,0 +1,44 @@
+name: pdfgrid
+
+services:
+  pdfgrid:
+    image: pdfgrid:local
+    build:
+      context: .
+      args:
+        BASE_PATH: ${BASE_PATH:-}
+        APP_VERSION: ${APP_VERSION:-}
+        PDFGRID_BUILD_WORKERS: ${PDFGRID_BUILD_WORKERS:-3}
+        NEXT_PUBLIC_SITE_URL: ${PDFGRID_SITE_URL:-http://localhost:${PDFGRID_PORT:-8080}}
+        NEXT_PUBLIC_RELEASE_REPOSITORY: ${PDFGRID_RELEASE_REPOSITORY:-}
+        NEXT_PUBLIC_CONTACT_EMAIL: ${PDFGRID_CONTACT_EMAIL:-}
+        NEXT_PUBLIC_SOCIAL_URL: ${PDFGRID_SOCIAL_URL:-}
+    ports:
+      - "${PDFGRID_BIND:-127.0.0.1}:${PDFGRID_PORT:-8080}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  web-dev:
+    profiles: ["dev"]
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm ci --no-audit --no-fund && npm run dev -- --hostname 0.0.0.0"
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+      WATCHPACK_POLLING: "true"
+    volumes:
+      - ./:/app
+      - dev_dependencies:/app/node_modules
+      - dev_build:/app/.next
+
+volumes:
+  dev_dependencies:
+  dev_build:
