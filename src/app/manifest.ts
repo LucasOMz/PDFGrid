@@ -25,9 +25,15 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ['productivity', 'utilities'],
     icons: [
       {
-        src: withBasePath('/favicon.svg'),
-        sizes: 'any',
-        type: 'image/svg+xml',
+        src: withBasePath('/images/icon-192.png'),
+        sizes: '192x192',
+        type: 'image/png',
+        purpose: 'any',
+      },
+      {
+        src: withBasePath('/images/logo.png'),
+        sizes: '512x512',
+        type: 'image/png',
         purpose: 'any',
       },
     ],
@@ -37,21 +43,21 @@ export default function manifest(): MetadataRoute.Manifest {
         short_name: 'Merge',
         description: 'Combine multiple PDF files',
         url: withBasePath('/en/tools/merge-pdf'),
-        icons: [{ src: withBasePath('/favicon.svg'), sizes: 'any', type: 'image/svg+xml' }],
+        icons: [{ src: withBasePath('/images/icon-192.png'), sizes: '192x192', type: 'image/png' }],
       },
       {
         name: 'Split PDF',
         short_name: 'Split',
         description: 'Split PDF into multiple files',
         url: withBasePath('/en/tools/split-pdf'),
-        icons: [{ src: withBasePath('/favicon.svg'), sizes: 'any', type: 'image/svg+xml' }],
+        icons: [{ src: withBasePath('/images/icon-192.png'), sizes: '192x192', type: 'image/png' }],
       },
       {
         name: 'Compress PDF',
         short_name: 'Compress',
         description: 'Reduce PDF file size',
         url: withBasePath('/en/tools/compress-pdf'),
-        icons: [{ src: withBasePath('/favicon.svg'), sizes: 'any', type: 'image/svg+xml' }],
+        icons: [{ src: withBasePath('/images/icon-192.png'), sizes: '192x192', type: 'image/png' }],
       },
     ],
   };

@@ -1684,7 +1684,7 @@
     "duplicateNode": "Duplicate Node",
     "downloadIndividually": "Download files individually",
     "flowControl": "Flow Control",
-    "conditionGateway": "Condition Gateway",
+    "conditionGateway": "Conditional branch",
     "filenameLabel": "Output Filename"
   },
   "tools": {

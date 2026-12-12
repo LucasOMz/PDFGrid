@@ -53,11 +53,16 @@ export function WorkflowLibrary({
     onToggleCollapse,
 }: WorkflowLibraryProps) {
     const tWorkflow = useTranslations('workflow');
+    const copy = useTranslations('workflow.editor');
     const [activeTab, setActiveTab] = useState<TabType>('templates');
     const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
     // Template ID to translation key mapping
     const templateKeyMap: Record<string, string> = {
+        'secure-contract-vault': 'secureContract',
+        'scan-cleanup-enhance': 'scanCleanup',
+        'invoice-batch-archiver': 'invoiceArchive',
+        'images-to-booklet-album': 'bookletAlbum',
         'merge-compress': 'mergeCompress',
         'images-to-pdf-watermark': 'imagesToWatermarkedPdf',
         'pdf-to-images-compress': 'pdfToImages',
@@ -189,7 +194,7 @@ export function WorkflowLibrary({
                 <button
                     onClick={onToggleCollapse}
                     className="p-1.5 rounded-lg hover:bg-[hsl(var(--color-muted))] transition-colors"
-                    title="Collapse sidebar"
+                    title={tWorkflow('collapseSidebar')}
                 >
                     <PanelRightClose className="w-4 h-4 text-[hsl(var(--color-muted-foreground))]" />
                 </button>
@@ -329,7 +334,7 @@ export function WorkflowLibrary({
                                                         onDuplicateWorkflow(workflow.id);
                                                     }}
                                                     className="p-1.5 rounded hover:bg-[hsl(var(--color-muted))] transition-colors"
-                                                    title="Duplicate"
+                                                    title={copy('duplicateWorkflow')}
                                                 >
                                                     <Copy className="w-3.5 h-3.5 text-[hsl(var(--color-muted-foreground))]" />
                                                 </button>
@@ -339,7 +344,7 @@ export function WorkflowLibrary({
                                                         onExportWorkflow(workflow);
                                                     }}
                                                     className="p-1.5 rounded hover:bg-[hsl(var(--color-muted))] transition-colors"
-                                                    title="Export"
+                                                    title={copy('exportWorkflow')}
                                                 >
                                                     <Download className="w-3.5 h-3.5 text-[hsl(var(--color-muted-foreground))]" />
                                                 </button>
@@ -349,7 +354,7 @@ export function WorkflowLibrary({
                                                         onDeleteWorkflow(workflow.id);
                                                     }}
                                                     className="p-1.5 rounded hover:bg-red-100 transition-colors"
-                                                    title="Delete"
+                                                    title={copy('deleteWorkflow')}
                                                 >
                                                     <Trash2 className="w-3.5 h-3.5 text-red-500" />
                                                 </button>

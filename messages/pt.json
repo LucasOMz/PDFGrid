@@ -1677,7 +1677,7 @@
     "downloadZip": "Baixar como ZIP",
     "downloadIndividually": "Baixar arquivos individualmente",
     "flowControl": "Controle de fluxo",
-    "conditionGateway": "Gateway condicional",
+    "conditionGateway": "Ramificação condicional",
     "downloadPdf": "Baixar PDF",
     "outputCategory": "Saída e Exportação",
     "filenameLabel": "Nome do arquivo de saída",

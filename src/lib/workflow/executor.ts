@@ -273,8 +273,10 @@ async function executeBatchOrSingle(
 export async function executeNode(
     node: WorkflowNode,
     inputFiles: (File | Blob | WorkflowOutputFile)[],
-    onProgress?: ProgressCallback
+    onProgress?: ProgressCallback,
+    locale = 'en'
 ): Promise<ProcessOutput> {
+    const isPt = locale === 'pt';
     const toolId = node.data.toolId;
     const settings = node.data.settings || {};
 
@@ -299,7 +301,7 @@ export async function executeNode(
                     : files;
 
                 if (sourceFiles.length === 0) {
-                    throw new Error(`请先在【${node.data.label || '输入节点'}】中上传或拖入文件`);
+                    throw new Error(isPt ? `Adicione arquivos em “${node.data.label}”.` : `Add files to “${node.data.label}”.`);
                 }
 
                 onProgress?.(100);
@@ -1342,26 +1344,33 @@ export async function executeNode(
                     error: {
                         code: PDFErrorCode.PROCESSING_FAILED,
                         category: ErrorCategory.PROCESSING_ERROR,
-                        message: `Tool "${toolId}" is not supported in workflows yet.`,
-                        details: 'This tool may require user interaction or is not yet implemented for workflow execution.',
+                        message: isPt ? `A ferramenta “${node.data.label}” ainda não está disponível em fluxos de trabalho.` : `Tool "${toolId}" is not supported in workflows yet.`,
+                        details: isPt ? 'Esta ferramenta pode exigir interação manual.' : 'This tool may require user interaction or is not yet implemented for workflow execution.',
                         recoverable: false,
-                        suggestedAction: 'Use this tool directly instead of in a workflow.',
+                        suggestedAction: isPt ? 'Abra a ferramenta pela página de ferramentas.' : 'Use this tool directly instead of in a workflow.',
                     },
                 };
             }
         }
     } catch (error) {
         logger.error('[Workflow Executor] Error executing node:', error);
+        const fallback = isPt ? 'Falha ao executar o nó.' : 'Unknown error occurred during workflow execution';
+        const message = error instanceof Error ? error.message : fallback;
+        const messagesPt: Record<string, string> = {
+            'No input file': 'Nenhum arquivo de entrada.',
+            'No input file provided for OCR': 'Nenhum arquivo de entrada para OCR.',
+            'At least 2 files required': 'São necessários pelo menos dois arquivos.',
+        };
         
         return {
             success: false,
             error: {
                 code: PDFErrorCode.PROCESSING_FAILED,
                 category: ErrorCategory.PROCESSING_ERROR,
-                message: error instanceof Error ? error.message : 'Unknown error occurred during workflow execution',
+                message: isPt ? messagesPt[message] ?? message : message,
                 details: error instanceof Error ? error.stack : undefined,
                 recoverable: true,
-                suggestedAction: 'Check the input files and settings, then try again.',
+                suggestedAction: isPt ? 'Confira os arquivos e as configurações e tente novamente.' : 'Check the input files and settings, then try again.',
             },
         };
     }

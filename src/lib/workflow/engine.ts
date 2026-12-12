@@ -238,7 +238,8 @@ export function getChildNodes(nodeId: string, edges: WorkflowEdge[]): string[] {
  */
 export function validateConnection(
     sourceNode: WorkflowNode,
-    targetNode: WorkflowNode
+    targetNode: WorkflowNode,
+    locale = 'en'
 ): { isValid: boolean; message?: string } {
     // Condition gateway nodes dynamically forward inputs without altering file formats
     if (sourceNode.data.toolId === 'condition-gateway' || targetNode.data.toolId === 'condition-gateway') {
@@ -265,7 +266,9 @@ export function validateConnection(
     if (!isFormatCompatible) {
         return {
             isValid: false,
-            message: `Output format "${sourceOutput}" is not compatible with accepted formats: ${targetAccepted.join(', ')}`,
+            message: locale === 'pt'
+                ? `O formato de saída “${sourceOutput}” é incompatível com os formatos aceitos: ${targetAccepted.join(', ')}.`
+                : `Output format "${sourceOutput}" is not compatible with accepted formats: ${targetAccepted.join(', ')}`,
         };
     }
 
@@ -277,15 +280,17 @@ export function validateConnection(
  */
 export function validateWorkflow(
     nodes: WorkflowNode[],
-    edges: WorkflowEdge[]
+    edges: WorkflowEdge[],
+    locale = 'en'
 ): WorkflowValidation {
+    const isPt = locale === 'pt';
     const errors: WorkflowValidation['errors'] = [];
     const warnings: WorkflowValidation['warnings'] = [];
 
     // Check for empty workflow
     if (nodes.length === 0) {
         errors.push({
-            message: 'Workflow is empty. Add at least one tool node.',
+            message: isPt ? 'Adicione pelo menos uma ferramenta ao fluxo.' : 'Workflow is empty. Add at least one tool node.',
             type: 'missing-input',
         });
         return { isValid: false, errors, warnings };
@@ -295,7 +300,7 @@ export function validateWorkflow(
     const executionOrder = topologicalSort(nodes, edges);
     if (executionOrder === null) {
         errors.push({
-            message: 'Workflow contains a cycle. Remove circular connections.',
+            message: isPt ? 'O fluxo contém um ciclo. Remova as conexões circulares.' : 'Workflow contains a cycle. Remove circular connections.',
             type: 'cycle',
         });
         return { isValid: false, errors, warnings };
@@ -307,11 +312,11 @@ export function validateWorkflow(
         const targetNode = nodes.find(n => n.id === edge.target);
 
         if (sourceNode && targetNode) {
-            const validation = validateConnection(sourceNode, targetNode);
+            const validation = validateConnection(sourceNode, targetNode, locale);
             if (!validation.isValid) {
                 errors.push({
                     edgeId: edge.id,
-                    message: validation.message || 'Invalid connection',
+                    message: validation.message || (isPt ? 'Conexão inválida' : 'Invalid connection'),
                     type: 'format',
                 });
             }
@@ -334,7 +339,7 @@ export function validateWorkflow(
         if (!connectedFromInput.has(node.id) && edges.length > 0) {
             warnings.push({
                 nodeId: node.id,
-                message: `Node "${node.data.label}" is not connected to the main workflow.`,
+                message: isPt ? `O nó “${node.data.label}” não está conectado ao fluxo principal.` : `Node "${node.data.label}" is not connected to the main workflow.`,
             });
         }
     });
@@ -343,14 +348,16 @@ export function validateWorkflow(
     if (inputNodes.length > 1) {
         const nodeNames = inputNodes.map(n => `"${n.data.label}"`).join(', ');
         warnings.push({
-            message: `Workflow has ${inputNodes.length} input nodes (${nodeNames}). Uploaded files are routed to each input node by file type (e.g. .png to PNG to PDF, .jpg to JPG to PDF).`,
+            message: isPt
+                ? `O fluxo tem ${inputNodes.length} nós iniciais (${nodeNames}). Os arquivos da barra superior são encaminhados conforme o formato aceito por cada nó.`
+                : `Workflow has ${inputNodes.length} input nodes (${nodeNames}). Uploaded files are routed to each input node by file type (e.g. .png to PNG to PDF, .jpg to JPG to PDF).`,
         });
     }
 
     // Warn if there are no input nodes
     if (inputNodes.length === 0 && nodes.length > 0) {
         errors.push({
-            message: 'Workflow has no input nodes. All nodes are connected in a cycle or isolated.',
+            message: isPt ? 'O fluxo precisa de um nó inicial.' : 'Workflow has no input nodes. All nodes are connected in a cycle or isolated.',
             type: 'missing-input',
         });
     }

@@ -21,7 +21,9 @@ import ReactFlow, {
 } from 'reactflow';
 import 'reactflow/dist/style.css';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { getToolContent } from '@/config/tool-content';
+import type { Locale } from '@/lib/i18n/config';
 import { logger } from '@/lib/utils/logger';
 import { WorkflowNode, WorkflowEdge, ToolNodeData, WorkflowExecutionState, SavedWorkflow, WorkflowTemplate, WorkflowOutputFile } from '@/types/workflow';
 import { validateWorkflow, validateConnection, topologicalSort, findInputNodes, distributeFilesToInputNodes, getExecutionStages, getDownstreamNodeIds } from '@/lib/workflow/engine';
@@ -87,6 +89,8 @@ const getNodeId = (): string => {
  */
 function WorkflowEditorContent() {
     const tWorkflow = useTranslations('workflow');
+    const copy = useTranslations('workflow.editor');
+    const locale = useLocale() as Locale;
 
     const reactFlowWrapper = useRef<HTMLDivElement>(null);
     const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
@@ -306,8 +310,8 @@ function WorkflowEditorContent() {
 
     // Validation
     const validation = useMemo(() => {
-        return validateWorkflow(nodes as WorkflowNode[], edges as WorkflowEdge[]);
-    }, [nodes, edges]);
+        return validateWorkflow(nodes as WorkflowNode[], edges as WorkflowEdge[], locale);
+    }, [nodes, edges, locale]);
 
     /**
      * Handle connecting nodes
@@ -584,12 +588,12 @@ function WorkflowEditorContent() {
             const inputNodes = findInputNodes(nodes as WorkflowNode[], edges as WorkflowEdge[]);
 
             if (inputNodes.length === 0) {
-                throw new Error('No input nodes found in workflow. Cannot execute.');
+                throw new Error(copy('missingInput'));
             }
 
             const hasLocalFiles = inputNodes.some(n => n.data.inputFiles && n.data.inputFiles.length > 0);
             if (inputFiles.length === 0 && !hasLocalFiles) {
-                throw new Error('请先上传文件（可在顶部面板上传，或直接在输入节点卡片中上传）');
+                throw new Error(copy('missingFiles'));
             }
 
             logger.log(
@@ -777,7 +781,8 @@ function WorkflowEditorContent() {
                                         ? { ...node, data: { ...node.data, progress: Math.min(progress, 100) } }
                                         : node
                                 ));
-                            }
+                            },
+                            locale
                         );
 
                         if (abortSignal.aborted) {
@@ -785,7 +790,7 @@ function WorkflowEditorContent() {
                         }
 
                         if (!result.success) {
-                            const errorMessage = result.error?.message || 'Processing failed';
+                            const errorMessage = result.error?.message || copy('processingFailed');
                             const errorDetails = result.error?.details;
                             const errorCode = result.error?.code;
                             const suggestedAction = result.error?.suggestedAction;
@@ -795,10 +800,10 @@ function WorkflowEditorContent() {
                                 fullErrorMessage = `[${errorCode}] ${fullErrorMessage}`;
                             }
                             if (errorDetails) {
-                                fullErrorMessage += `\n\nDetails: ${errorDetails}`;
+                                fullErrorMessage += `\n\n${copy('errorDetails')}: ${errorDetails}`;
                             }
                             if (suggestedAction) {
-                                fullErrorMessage += `\n\nSuggested Action: ${suggestedAction}`;
+                                fullErrorMessage += `\n\n${copy('suggestedAction')}: ${suggestedAction}`;
                             }
 
                             currentExecutingNodeId = nodeId;
@@ -816,7 +821,7 @@ function WorkflowEditorContent() {
                                     : node
                             ));
 
-                            const error = new Error(`Node "${currentNode.data.label}" failed: ${errorMessage}`);
+                            const error = new Error(copy('nodeFailed', { node: currentNode.data.label, error: errorMessage }));
                             (error as Error & { nodeId?: string; code?: string }).nodeId = nodeId;
                             (error as Error & { nodeId?: string; code?: string }).code = errorCode;
                             throw error;
@@ -932,12 +937,12 @@ function WorkflowEditorContent() {
             
             // Find the failed node name for better error reporting
             const failedNode = nodes.find(n => n.id === failedNodeId);
-            const failedNodeName = failedNode?.data.label || 'Unknown node';
+            const failedNodeName = failedNode?.data.label || copy('unknownNode');
             
             // Build user-friendly error message
             const userMessage = isCancelled 
-                ? 'Workflow execution was cancelled'
-                : `Workflow failed at "${failedNodeName}": ${errorMessage}`;
+                ? copy('cancelled')
+                : copy('nodeFailed', { node: failedNodeName, error: errorMessage });
             
             // Update execution state with detailed error
             setExecutionState(prev => ({
@@ -985,7 +990,7 @@ function WorkflowEditorContent() {
             // Clear the abort controller
             executionAbortController.current = null;
         }
-    }, [nodes, edges, setNodes]);
+    }, [nodes, edges, setNodes, copy, locale]);
 
     /**
      * Stop workflow execution
@@ -1119,11 +1124,25 @@ function WorkflowEditorContent() {
      * Load a template
      */
     const loadTemplate = useCallback((template: WorkflowTemplate) => {
-        setNodes(template.nodes);
+        const specialNames: Record<string, string> = {
+            'pdf-input': tWorkflow('pdfInput'),
+            'image-input': tWorkflow('imageInput'),
+            'file-input': tWorkflow('fileInput'),
+            'download-pdf': tWorkflow('downloadPdf'),
+            'download-zip': tWorkflow('downloadZip'),
+        };
+        setNodes(template.nodes.map(node => {
+            const { toolId, label, settings } = node.data;
+            const localizedLabel = specialNames[toolId] || getToolContent(locale, toolId)?.title || label;
+            const localizedSettings = toolId === 'add-watermark' && settings?.text === 'CONFIDENTIAL'
+                ? { ...settings, text: copy('confidential') }
+                : settings;
+            return { ...node, data: { ...node.data, label: localizedLabel, settings: localizedSettings } };
+        }));
         setEdges(template.edges as Edge[]);
         clearHistory();
         setIsRightSidebarCollapsed(true);
-    }, [setNodes, setEdges, clearHistory]);
+    }, [setNodes, setEdges, clearHistory, locale, tWorkflow, copy]);
 
     /**
      * Clear workflow
@@ -1233,7 +1252,7 @@ function WorkflowEditorContent() {
                                     : 'opacity-35 text-[hsl(var(--color-muted-foreground))] cursor-not-allowed'
                                 }
                             `}
-                            title={`${tWorkflow('undo') || '撤销'} (Ctrl+Z)`}
+                            title={`${tWorkflow('undo')} (Ctrl+Z)`}
                         >
                             <Undo2 className="w-4 h-4" />
                         </button>
@@ -1247,7 +1266,7 @@ function WorkflowEditorContent() {
                                     : 'opacity-35 text-[hsl(var(--color-muted-foreground))] cursor-not-allowed'
                                 }
                             `}
-                            title={`${tWorkflow('redo') || '重做'} (Ctrl+Shift+Z)`}
+                            title={`${tWorkflow('redo')} (Ctrl+Shift+Z)`}
                         >
                             <Redo2 className="w-4 h-4" />
                         </button>
@@ -1264,7 +1283,7 @@ function WorkflowEditorContent() {
                                     : 'opacity-35 text-[hsl(var(--color-muted-foreground))] cursor-not-allowed'
                                 }
                             `}
-                            title={tWorkflow('autoLayout') || '自动整理布局 (Auto Layout)'}
+                            title={tWorkflow('autoLayout')}
                         >
                             <LayoutGrid className="w-4 h-4" />
                         </button>
@@ -1279,7 +1298,7 @@ function WorkflowEditorContent() {
                                     : 'opacity-35 text-[hsl(var(--color-muted-foreground))] cursor-not-allowed'
                                 }
                             `}
-                            title={`${tWorkflow('duplicateNode') || '复制节点 (Duplicate)'} (Ctrl+D)`}
+                            title={`${tWorkflow('duplicateNode')} (Ctrl+D)`}
                         >
                             <Copy className="w-4 h-4" />
                         </button>

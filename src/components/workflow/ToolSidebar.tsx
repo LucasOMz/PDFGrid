@@ -45,6 +45,7 @@ export function ToolSidebar({
     onToggleCollapse,
 }: ToolSidebarProps) {
     const tWorkflow = useTranslations('workflow');
+    const tCategories = useTranslations('home.categories');
     const locale = useLocale() as Locale;
 
     const [searchQuery, setSearchQuery] = useState('');
@@ -222,12 +223,12 @@ export function ToolSidebar({
         const categoryNames: Record<string, string> = {
             'input': tWorkflow('inputCategory') || (locale === 'zh' ? '输入源' : 'Input Sources'),
             'flow-control': tWorkflow('flowControl') || (locale === 'zh' ? '流程控制' : 'Flow Control'),
-            'organize-manage': locale === 'zh' ? '文档组织' : 'Organize & Manage',
-            'edit-annotate': locale === 'zh' ? '编辑与标注' : 'Edit & Annotate',
-            'convert-to-pdf': locale === 'zh' ? '转换为 PDF' : 'Convert to PDF',
-            'convert-from-pdf': locale === 'zh' ? '从 PDF 导出' : 'Convert from PDF',
-            'optimize-repair': locale === 'zh' ? '压缩与优化' : 'Optimize & Repair',
-            'secure-pdf': locale === 'zh' ? '安全与隐私' : 'Security & Privacy',
+            'organize-manage': tCategories('organizeManage'),
+            'edit-annotate': tCategories('editAnnotate'),
+            'convert-to-pdf': tCategories('convertToPdf'),
+            'convert-from-pdf': tCategories('convertFromPdf'),
+            'optimize-repair': tCategories('optimizeRepair'),
+            'secure-pdf': tCategories('securePdf'),
             'output': tWorkflow('outputCategory') || (locale === 'zh' ? '输出与交付' : 'Output & Export'),
         };
 
@@ -251,7 +252,7 @@ export function ToolSidebar({
                 icon: categoryIcons[cat],
                 tools: categoryMap[cat],
             }));
-    }, [locale]);
+    }, [locale, tCategories, tWorkflow]);
 
     // Filter tools based on search query
     const filteredCategories = useMemo(() => {
@@ -468,7 +469,7 @@ export function ToolSidebar({
                 <button
                     onClick={onToggleCollapse}
                     className="p-1.5 rounded-lg hover:bg-[hsl(var(--color-muted))] transition-colors"
-                    title="Collapse sidebar"
+                    title={tWorkflow('collapseSidebar')}
                 >
                     <PanelLeftClose className="w-4 h-4 text-[hsl(var(--color-muted-foreground))]" />
                 </button>

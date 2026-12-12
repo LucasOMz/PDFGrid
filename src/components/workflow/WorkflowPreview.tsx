@@ -27,6 +27,7 @@ interface PreviewPage {
  */
 export function WorkflowPreview({ nodes, edges, inputFiles, isVisible, onToggle }: WorkflowPreviewProps) {
     const tWorkflow = useTranslations('workflow');
+    const copy = useTranslations('workflow.editor');
     const [previews, setPreviews] = useState<PreviewPage[]>([]);
     const [isLoading, setIsLoading] = useState(false);
     const [isExpanded, setIsExpanded] = useState(false);
@@ -244,7 +245,7 @@ export function WorkflowPreview({ nodes, edges, inputFiles, isVisible, onToggle 
                     <button
                         onClick={() => generatePreview()}
                         className="p-1.5 rounded hover:bg-[hsl(var(--color-muted))] transition-colors"
-                        title="Refresh preview"
+                        title={copy('refreshPreview')}
                     >
                         <RefreshCw className="w-3.5 h-3.5 text-[hsl(var(--color-muted-foreground))]" />
                     </button>
@@ -306,7 +307,7 @@ export function WorkflowPreview({ nodes, edges, inputFiles, isVisible, onToggle 
                                 >
                                     <img
                                         src={preview.thumbnail}
-                                        alt={`Page ${preview.pageNumber}`}
+                                        alt={copy('previewPage', { page: preview.pageNumber })}
                                         className="w-full h-full object-cover"
                                     />
                                 </button>
@@ -318,7 +319,7 @@ export function WorkflowPreview({ nodes, edges, inputFiles, isVisible, onToggle 
                             {previews[selectedPageIndex] && (
                                 <img
                                     src={previews[selectedPageIndex].thumbnail}
-                                    alt={`Preview page ${previews[selectedPageIndex].pageNumber}`}
+                                    alt={copy('previewPage', { page: previews[selectedPageIndex].pageNumber })}
                                     className="max-w-full max-h-full object-contain rounded shadow-lg"
                                 />
                             )}

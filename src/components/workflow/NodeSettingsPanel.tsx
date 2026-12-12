@@ -788,12 +788,12 @@ const getToolSettingsConfig = (): Record<string, ToolSettingsConfig> => ({
                 defaultValue: 'eng',
                 options: [
                     { value: 'eng', labelKey: 'English' },
-                    { value: 'chi_sim', labelKey: '简体中文' },
-                    { value: 'chi_tra', labelKey: '繁體中文' },
-                    { value: 'jpn', labelKey: '日本語（横書き）' },
-                    { value: 'jpn+eng', labelKey: '日本語（横書き）＋English' },
-                    { value: 'jpn_vert', labelKey: '日本語（縦書き）' },
-                    { value: 'jpn+jpn_vert', labelKey: '日本語（横書き・縦書き混在）' },
+                    { value: 'chi_sim', labelKey: 'workflow.editor.chineseSimplified' },
+                    { value: 'chi_tra', labelKey: 'workflow.editor.chineseTraditional' },
+                    { value: 'jpn', labelKey: 'workflow.editor.japaneseHorizontal' },
+                    { value: 'jpn+eng', labelKey: 'workflow.editor.japaneseEnglish' },
+                    { value: 'jpn_vert', labelKey: 'workflow.editor.japaneseVertical' },
+                    { value: 'jpn+jpn_vert', labelKey: 'workflow.editor.japaneseMixed' },
                     { value: 'kor', labelKey: '한국어' },
                     { value: 'deu', labelKey: 'Deutsch' },
                     { value: 'fra', labelKey: 'Français' },
@@ -2425,6 +2425,7 @@ const getToolSettingsConfig = (): Record<string, ToolSettingsConfig> => ({
 export function NodeSettingsPanel({ node, onClose, onUpdateSettings }: NodeSettingsPanelProps) {
     const t = useTranslations('tools');
     const tWorkflow = useTranslations('workflow');
+    const copy = useTranslations('workflow.editor');
     const tCommon = useTranslations('common');
     const tRoot = useTranslations(); // Root level translations for tool-specific settings
     const messages = useMessages(); // Get raw messages for nested key lookup
@@ -2443,7 +2444,7 @@ export function NodeSettingsPanel({ node, onClose, onUpdateSettings }: NodeSetti
     const getToolTitle = (): string => {
         if (!node) return '';
         if (node.data.toolId === 'condition-gateway') {
-            return locale === 'zh' ? '条件分支配置' : 'Condition Gateway';
+            return copy('conditionSettings');
         }
         if (node.data.toolId === 'download-pdf') {
             return tWorkflow('downloadPdf') || (locale === 'zh' ? '下载 PDF' : 'Download PDF');
@@ -2632,15 +2633,13 @@ export function NodeSettingsPanel({ node, onClose, onUpdateSettings }: NodeSetti
                 {isConditionGateway ? (
                     <div className="space-y-4">
                         <div className="p-3 rounded-lg bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-xs text-indigo-900 dark:text-indigo-200 leading-relaxed">
-                            {locale === 'zh'
-                                ? '根据流经此节点的文件特征进行规则判定。满足条件的文件流向 True 端口，不满足的文件流向 False 端口。'
-                                : 'Evaluates files dynamically based on your rule. Matching files flow to the True port, otherwise to False.'}
+                            {copy('conditionHint')}
                         </div>
 
                         {/* Condition Type */}
                         <div className="space-y-1.5">
                             <label className="block text-sm font-medium text-[hsl(var(--color-foreground))]">
-                                {locale === 'zh' ? '判断维度 (Type)' : 'Dimension'}
+                                {copy('dimension')}
                             </label>
                             <select
                                 value={(settings.conditionType as string) || 'file-count'}
@@ -2655,16 +2654,16 @@ export function NodeSettingsPanel({ node, onClose, onUpdateSettings }: NodeSetti
                                 }}
                                 className="w-full px-3 py-2 text-sm rounded-md border border-[hsl(var(--color-border))] bg-[hsl(var(--color-background))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--color-primary))]"
                             >
-                                <option value="file-count">{locale === 'zh' ? '文件数量 (File Count)' : 'File Count'}</option>
-                                <option value="file-size">{locale === 'zh' ? '总文件体积 (File Size)' : 'Total File Size'}</option>
-                                <option value="file-format">{locale === 'zh' ? '文件格式 (File Format / Ext)' : 'File Format / Ext'}</option>
+                                <option value="file-count">{copy('fileCount')}</option>
+                                <option value="file-size">{copy('fileSize')}</option>
+                                <option value="file-format">{copy('fileFormat')}</option>
                             </select>
                         </div>
 
                         {/* Operator */}
                         <div className="space-y-1.5">
                             <label className="block text-sm font-medium text-[hsl(var(--color-foreground))]">
-                                {locale === 'zh' ? '比较规则 (Operator)' : 'Operator'}
+                                {copy('operator')}
                             </label>
                             <select
                                 value={(settings.operator as string) || (settings.conditionType === 'file-format' ? 'equals' : 'greater-than')}
@@ -2673,19 +2672,19 @@ export function NodeSettingsPanel({ node, onClose, onUpdateSettings }: NodeSetti
                             >
                                 {settings.conditionType === 'file-format' ? (
                                     <>
-                                        <option value="equals">{locale === 'zh' ? '等于 (Equals)' : 'Equals'}</option>
-                                        <option value="not-equals">{locale === 'zh' ? '不等于 (Not Equals)' : 'Not Equals'}</option>
-                                        <option value="contains">{locale === 'zh' ? '包含 (Contains)' : 'Contains'}</option>
-                                        <option value="matches">{locale === 'zh' ? '正则匹配 (Regex Matches)' : 'Regex Matches'}</option>
+                                        <option value="equals">{copy('equals')}</option>
+                                        <option value="not-equals">{copy('notEquals')}</option>
+                                        <option value="contains">{copy('containsOption')}</option>
+                                        <option value="matches">{copy('regexMatches')}</option>
                                     </>
                                 ) : (
                                     <>
-                                        <option value="greater-than">{locale === 'zh' ? '> 大于 (Greater Than)' : '> Greater Than'}</option>
-                                        <option value="less-than">{locale === 'zh' ? '< 小于 (Less Than)' : '< Less Than'}</option>
-                                        <option value="greater-or-equal">{locale === 'zh' ? '≥ 大于等于 (Greater or Equal)' : '≥ Greater or Equal'}</option>
-                                        <option value="less-or-equal">{locale === 'zh' ? '≤ 小于等于 (Less or Equal)' : '≤ Less or Equal'}</option>
-                                        <option value="equals">{locale === 'zh' ? '= 等于 (Equals)' : '= Equals'}</option>
-                                        <option value="not-equals">{locale === 'zh' ? '≠ 不等于 (Not Equals)' : '≠ Not Equals'}</option>
+                                        <option value="greater-than">{copy('greaterThan')}</option>
+                                        <option value="less-than">{copy('lessThan')}</option>
+                                        <option value="greater-or-equal">{copy('greaterOrEqual')}</option>
+                                        <option value="less-or-equal">{copy('lessOrEqual')}</option>
+                                        <option value="equals">{copy('equalsSymbol')}</option>
+                                        <option value="not-equals">{copy('notEqualsSymbol')}</option>
                                     </>
                                 )}
                             </select>
@@ -2694,7 +2693,7 @@ export function NodeSettingsPanel({ node, onClose, onUpdateSettings }: NodeSetti
                         {/* Value Input */}
                         <div className="space-y-1.5">
                             <label className="block text-sm font-medium text-[hsl(var(--color-foreground))]">
-                                {locale === 'zh' ? '目标阈值 (Target Value)' : 'Target Value'}
+                                {copy('targetValue')}
                             </label>
 
                             {settings.conditionType === 'file-count' && (
@@ -2733,7 +2732,7 @@ export function NodeSettingsPanel({ node, onClose, onUpdateSettings }: NodeSetti
                             {settings.conditionType === 'file-format' && (
                                 <input
                                     type="text"
-                                    placeholder="例如: pdf, docx, png, jpg"
+                                    placeholder={copy('formatExample')}
                                     value={(settings.value as string) || ''}
                                     onChange={(e) => handleFieldChange('value', e.target.value)}
                                     className="w-full px-3 py-2 text-sm rounded-md border border-[hsl(var(--color-border))] bg-[hsl(var(--color-background))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--color-primary))]"
@@ -2744,20 +2743,18 @@ export function NodeSettingsPanel({ node, onClose, onUpdateSettings }: NodeSetti
                         {/* Branch Route Explanation */}
                         <div className="mt-4 p-3 rounded-lg border border-[hsl(var(--color-border))] bg-[hsl(var(--color-muted)/0.3)] space-y-2 text-xs">
                             <p className="font-medium text-[hsl(var(--color-foreground))]">
-                                {locale === 'zh' ? '分支流向指引:' : 'Routing Guide:'}
+                                {copy('routingGuide')}
                             </p>
                             <div className="flex items-start gap-1.5 text-emerald-700 dark:text-emerald-300">
-                                <span className="font-bold">✓ True:</span>
-                                <span>{locale === 'zh' ? '满足条件时流入此端口下游节点' : 'Files proceed here if condition is met'}</span>
+                                <span className="font-bold">✓ {copy('trueValue')}</span>
+                                <span>{copy('matchHint')}</span>
                             </div>
                             <div className="flex items-start gap-1.5 text-amber-700 dark:text-amber-300">
-                                <span className="font-bold">✗ False:</span>
-                                <span>{locale === 'zh' ? '不满足条件时流入此端口下游节点' : 'Files proceed here if condition is not met'}</span>
+                                <span className="font-bold">✗ {copy('falseValue')}</span>
+                                <span>{copy('noMatchHint')}</span>
                             </div>
                             <p className="text-[10px] text-[hsl(var(--color-muted-foreground))] pt-1 border-t border-[hsl(var(--color-border)/0.5)]">
-                                {locale === 'zh'
-                                    ? '* 执行时未命中的下游分支将被自动跳过并置灰，无需担心额外开销。'
-                                    : '* Inactive branch nodes will be skipped during execution.'}
+                                {copy('skipInactive')}
                             </p>
                         </div>
                     </div>
@@ -2808,15 +2805,15 @@ export function NodeSettingsPanel({ node, onClose, onUpdateSettings }: NodeSetti
                                     {field.key === 'filename' && (
                                         <div className="pt-1">
                                             <div className="flex items-center gap-1 text-[11px] text-[hsl(var(--color-muted-foreground))] mb-1">
-                                                <span>{locale === 'zh' ? '点击插入动态变量:' : 'Insert variable:'}</span>
+                                                <span>{copy('insertVariable')}</span>
                                             </div>
                                             <div className="flex flex-wrap gap-1">
                                                 {[
-                                                    { token: '{filename}', label: '{filename}', desc: locale === 'zh' ? '原文件名' : 'Original file name' },
-                                                    { token: '{date}', label: '{date}', desc: locale === 'zh' ? '当前日期 (YYYY-MM-DD)' : 'Date' },
-                                                    { token: '{time}', label: '{time}', desc: locale === 'zh' ? '当前时间' : 'Time' },
-                                                    { token: '{index}', label: '{index}', desc: locale === 'zh' ? '文件序号' : 'File Index' },
-                                                    { token: '{total}', label: '{total}', desc: locale === 'zh' ? '文件总数' : 'Total Count' },
+                                                    { token: '{filename}', label: '{filename}', desc: copy('originalName') },
+                                                    { token: '{date}', label: '{date}', desc: copy('date') },
+                                                    { token: '{time}', label: '{time}', desc: copy('time') },
+                                                    { token: '{index}', label: '{index}', desc: copy('fileIndex') },
+                                                    { token: '{total}', label: '{total}', desc: copy('totalCount') },
                                                 ].map(({ token, desc }) => (
                                                     <button
                                                         key={token}
@@ -2863,7 +2860,7 @@ export function NodeSettingsPanel({ node, onClose, onUpdateSettings }: NodeSetti
                                     {field.key === 'position' && field.options?.some(o => o.value === 'top-left' || o.value === 'center') && (
                                         <div className="mb-2 p-2 bg-[hsl(var(--color-muted)/0.4)] rounded-lg border border-[hsl(var(--color-border))]">
                                             <div className="text-[11px] text-[hsl(var(--color-muted-foreground))] mb-1.5 font-medium text-center">
-                                                {locale === 'zh' ? '九宫格快速定位' : 'Position Grid'}
+                                                {copy('positionGrid')}
                                             </div>
                                             <div className="grid grid-cols-3 gap-1.5 max-w-[150px] mx-auto">
                                                 {POSITION_GRID_ITEMS.map(pos => {
@@ -3018,7 +3015,7 @@ export function NodeSettingsPanel({ node, onClose, onUpdateSettings }: NodeSetti
                     </Button>
                     <div className="flex items-center gap-2.5">
                         <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
-                            {locale === 'zh' ? '即时已同步' : 'Auto-synced'}
+                            {copy('autoSynced')}
                         </span>
                         <Button
                             variant="primary"
@@ -3026,7 +3023,7 @@ export function NodeSettingsPanel({ node, onClose, onUpdateSettings }: NodeSetti
                             onClick={handleApply}
                         >
                             <Check className="w-4 h-4 mr-1.5" />
-                            {locale === 'zh' ? '完成' : (tWorkflow('done') || 'Done')}
+                            {copy('done')}
                         </Button>
                     </div>
                 </div>

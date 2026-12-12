@@ -2,7 +2,8 @@
 
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { BrandIcon } from '@/components/layout/BrandIcon';
+import { NextIntlClientProvider, useMessages, useTranslations, type AbstractIntlMessages } from 'next-intl';
 import { Home, Wrench, GitBranch } from 'lucide-react';
 import { type Locale } from '@/lib/i18n/config';
 
@@ -21,11 +22,28 @@ const WorkflowEditor = dynamic(
 
 interface WorkflowPageClientProps {
     locale: Locale;
+    workflowCopy: {
+        editor: AbstractIntlMessages;
+        workflowTemplates: AbstractIntlMessages;
+    };
 }
 
-export default function WorkflowPageClient({ locale }: WorkflowPageClientProps) {
+export default function WorkflowPageClient({ locale, workflowCopy }: WorkflowPageClientProps) {
     const t = useTranslations('common');
     const tWorkflow = useTranslations('workflow');
+    const messages = useMessages();
+    const workflow = messages.workflow as AbstractIntlMessages;
+    const editorMessages = {
+        ...messages,
+        workflow: {
+            ...workflow,
+            editor: workflowCopy.editor,
+            workflowTemplates: {
+                ...workflow.workflowTemplates as AbstractIntlMessages,
+                ...workflowCopy.workflowTemplates,
+            },
+        },
+    };
 
     return (
         <div className="h-screen flex flex-col bg-[hsl(var(--color-background))]">
@@ -37,20 +55,7 @@ export default function WorkflowPageClient({ locale }: WorkflowPageClientProps) 
                         href={`/${locale}`}
                         className="flex items-center gap-2 text-[hsl(var(--color-foreground))] hover:text-[hsl(var(--color-primary))] transition-colors"
                     >
-                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary">
-                            <svg
-                                className="h-4 w-4 text-primary-foreground"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2.5"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            >
-                                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-                                <polyline points="14 2 14 8 20 8" />
-                            </svg>
-                        </div>
+                        <BrandIcon className="size-7" />
                         <span className="font-semibold text-sm hidden sm:inline">{t('brand')}</span>
                     </Link>
 
@@ -85,7 +90,9 @@ export default function WorkflowPageClient({ locale }: WorkflowPageClientProps) 
 
             {/* Workflow Editor - fills remaining height */}
             <main id="main-content" className="flex-1 overflow-hidden" tabIndex={-1}>
-                <WorkflowEditor />
+                <NextIntlClientProvider locale={locale} messages={editorMessages}>
+                    <WorkflowEditor />
+                </NextIntlClientProvider>
             </main>
         </div>
     );

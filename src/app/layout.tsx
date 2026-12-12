@@ -6,9 +6,9 @@ import { siteConfig } from '@/config/site';
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   icons: {
-    icon: '/favicon.svg',
-    shortcut: '/favicon.svg',
-    apple: '/favicon.svg',
+    icon: '/images/icon-48.png',
+    shortcut: '/images/icon-48.png',
+    apple: '/images/apple-touch-icon.png',
   },
 };
 

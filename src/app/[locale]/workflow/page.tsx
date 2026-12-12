@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { locales, type Locale } from '@/lib/i18n/config';
 import { generateBaseMetadata } from '@/lib/seo';
+import englishWorkflowCopy from '../../../../messages/workflow/en.json';
+import portugueseWorkflowCopy from '../../../../messages/workflow/pt.json';
 import WorkflowPageClient from './WorkflowPageClient';
 
 export function generateStaticParams() {
@@ -31,5 +33,6 @@ export default async function WorkflowPage({ params }: WorkflowPageProps) {
     // Enable static rendering
     setRequestLocale(locale);
 
-    return <WorkflowPageClient locale={locale as Locale} />;
+    const workflowCopy = locale === 'pt' ? portugueseWorkflowCopy : englishWorkflowCopy;
+    return <WorkflowPageClient locale={locale as Locale} workflowCopy={workflowCopy} />;
 }
