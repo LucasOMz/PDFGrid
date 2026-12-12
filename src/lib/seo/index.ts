@@ -10,8 +10,6 @@ export {
   generateToolMetadata,
   generateHomeMetadata,
   generateToolsListMetadata,
-  generateAboutMetadata,
-  generateFaqMetadata,
   generatePrivacyMetadata,
   generateContactMetadata,
   getCanonicalUrl,

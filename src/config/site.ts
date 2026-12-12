@@ -46,7 +46,6 @@ export const navConfig = {
   mainNav: [
     { title: 'Home', href: '/' },
     { title: 'Tools', href: '/tools' },
-    { title: 'FAQ', href: '/faq' },
   ],
   footerNav: [
     { title: 'Privacy', href: '/privacy' },

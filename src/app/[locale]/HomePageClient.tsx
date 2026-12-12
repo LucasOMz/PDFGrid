@@ -8,7 +8,6 @@ import { ArrowRight, FileUp, FolderOpen, LockKeyhole, SquarePen } from 'lucide-r
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { getToolIcon } from '@/config/icons';
-import { stageStudioFiles } from '@/lib/pdf/studio-import';
 import type { Locale } from '@/lib/i18n/config';
 
 interface HomePageClientProps {
@@ -25,11 +24,12 @@ export default function HomePageClient({ locale, quickTools }: HomePageClientPro
 
   function openFiles(files: FileList) {
     if (!files.length) return;
-    const pdfs = Array.from(files).filter(file => file.type === 'application/pdf' || /\.pdf$/i.test(file.name));
-    setInvalid(pdfs.length === 0);
-    if (!pdfs.length) return;
-    stageStudioFiles(pdfs);
-    router.push(`/${locale}/studio`);
+    const file = files[0];
+    const isValid = files.length === 1 && (file.type === 'application/pdf' || /\.pdf$/i.test(file.name));
+    setInvalid(!isValid);
+    if (!isValid) return;
+    window.__PDFGRID_PENDING_EDIT_FILE__ = file;
+    router.push(`/${locale}/tools/edit-pdf`);
   }
 
   function dropFiles(event: DragEvent<HTMLElement>) {
@@ -67,7 +67,6 @@ export default function HomePageClient({ locale, quickTools }: HomePageClientPro
               ref={picker}
               type="file"
               accept="application/pdf,.pdf"
-              multiple
               hidden
               onChange={event => {
                 if (event.currentTarget.files) openFiles(event.currentTarget.files);

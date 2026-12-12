@@ -130,7 +130,6 @@ import { generateToolMetadata } from '@/lib/seo/metadata';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   generateSoftwareApplicationSchema,
-  generateFAQPageSchema,
   generateHowToSchema,
   generateWebPageSchema,
   generateBreadcrumbSchema
@@ -216,11 +215,10 @@ export default async function ToolPageRoute({ params }: ToolPageParams) {
     notFound();
   }
 
+  const { faq: _faq, ...pageContent } = content;
+
   // Generate structured data
   const toolStructuredData = generateSoftwareApplicationSchema(tool, content, locale);
-  const faqStructuredData = content.faq && content.faq.length > 0
-    ? generateFAQPageSchema(content.faq)
-    : null;
   const howToStructuredData = generateHowToSchema(tool, content, locale);
   const webPageStructuredData = generateWebPageSchema(tool, content, locale);
   const breadcrumbStructuredData = generateBreadcrumbSchema(
@@ -531,13 +529,12 @@ export default async function ToolPageRoute({ params }: ToolPageParams) {
       <JsonLd data={toolStructuredData} />
       <JsonLd data={webPageStructuredData} />
       <JsonLd data={breadcrumbStructuredData} />
-      {faqStructuredData && <JsonLd data={faqStructuredData} />}
       {howToStructuredData && <JsonLd data={howToStructuredData} />}
 
       {/* Tool Page */}
       <ToolPage
         tool={tool}
-        content={content}
+        content={pageContent}
         locale={locale}
         localizedRelatedTools={localizedRelatedTools}
       >

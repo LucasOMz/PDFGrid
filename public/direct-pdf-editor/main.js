@@ -437,7 +437,6 @@ function setupExitAndFileInput() {
   const exitBtn = document.getElementById('exitEditor');
   if (exitBtn) {
     exitBtn.addEventListener('click', () => {
-      if (urlParams.get('host') === 'studio' && !window.confirm('Close the editor and discard unsaved changes?')) return;
       if (window.parent && window.parent !== window) {
         window.parent.postMessage({ type: 'PDFGRID_EXIT_EDITOR' }, window.location.origin);
       }
@@ -525,14 +524,13 @@ function setupHostBridge() {
 // Save Callback
 function setupSaveCallback() {
   if (typeof appModule.setOnSaved === 'function') {
-    appModule.setOnSaved((kb, fileName, bytes) => {
+    appModule.setOnSaved((kb, fileName) => {
       console.log('[DirectEditor] File saved:', fileName, kb, 'KB');
       if (window.parent && window.parent !== window) {
         window.parent.postMessage({
           type: 'PDFGRID_SAVE_SUCCESS',
           fileName: fileName || 'edited-document.pdf',
-          sizeKb: kb,
-          bytes: bytes || null
+          sizeKb: kb
         }, window.location.origin);
       }
     });
@@ -698,12 +696,6 @@ async function init() {
   setupExitAndFileInput();
   setupSaveCallback();
   setupHostBridge();
-  if (urlParams.get('host') === 'studio') {
-    const label = document.querySelector('label[for="file"]');
-    if (label) label.hidden = true;
-    const saveLabel = document.querySelector('#save span');
-    if (saveLabel) saveLabel.textContent = isPt ? 'Aplicar no Studio' : 'Apply to Studio';
-  }
 
   try {
     const ready = await appModule.engineReady;

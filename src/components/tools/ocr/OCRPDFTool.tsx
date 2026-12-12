@@ -325,7 +325,7 @@ export function OCRPDFTool({ className = '' }: OCRPDFToolProps) {
     const targetFile = new File([result], fileName, { type: 'application/pdf' });
     
     // Store in global memory
-    (window as any).__PDFGRID_PENDING_EDIT_FILE__ = targetFile;
+    window.__PDFGRID_PENDING_EDIT_FILE__ = targetFile;
 
     // Fallback to sessionStorage
     try {

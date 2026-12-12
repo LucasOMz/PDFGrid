@@ -8,6 +8,12 @@ import { Card } from '@/components/ui/Card';
 import { LegacyAnnotatorTool } from './LegacyAnnotatorTool';
 import { withBasePath } from '@/lib/utils/path';
 
+declare global {
+  interface Window {
+    __PDFGRID_PENDING_EDIT_FILE__?: File | null;
+  }
+}
+
 export interface EditPDFToolProps {
   className?: string;
 }
@@ -35,9 +41,9 @@ export function EditPDFTool({ className = '' }: EditPDFToolProps) {
     if (file) return;
 
     // Check in-memory transfer first
-    if (typeof window !== 'undefined' && (window as any).__PDFGRID_PENDING_EDIT_FILE__ instanceof File) {
-      const pendingFile = (window as any).__PDFGRID_PENDING_EDIT_FILE__ as File;
-      (window as any).__PDFGRID_PENDING_EDIT_FILE__ = null;
+    if (typeof window !== 'undefined' && window.__PDFGRID_PENDING_EDIT_FILE__ instanceof File) {
+      const pendingFile = window.__PDFGRID_PENDING_EDIT_FILE__;
+      window.__PDFGRID_PENDING_EDIT_FILE__ = null;
       try {
         window.sessionStorage.removeItem('pdfgrid_pending_edit_file');
       } catch {}

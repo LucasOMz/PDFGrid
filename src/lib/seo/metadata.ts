@@ -199,32 +199,6 @@ export function generateToolsListMetadata(locale: Locale, translations?: { title
 }
 
 /**
- * Generate metadata for the about page
- */
-export function generateAboutMetadata(locale: Locale, translations?: { title: string; description: string }): Metadata {
-  return generateBaseMetadata({
-    locale,
-    path: '/about',
-    title: translations?.title || 'About',
-    description: translations?.description || `Learn about ${siteConfig.name} - your free, private, and powerful PDF toolkit. All processing happens in your browser.`,
-    keywords: ['about', 'PDF tools', 'privacy', 'browser-based'],
-  });
-}
-
-/**
- * Generate metadata for the FAQ page
- */
-export function generateFaqMetadata(locale: Locale, translations?: { title: string; description: string }): Metadata {
-  return generateBaseMetadata({
-    locale,
-    path: '/faq',
-    title: translations?.title || 'Frequently Asked Questions',
-    description: translations?.description || `Find answers to common questions about ${siteConfig.name}. Learn how to use our PDF tools effectively.`,
-    keywords: ['FAQ', 'help', 'questions', 'PDF tools help'],
-  });
-}
-
-/**
  * Generate metadata for the privacy page
  */
 export function generatePrivacyMetadata(locale: Locale, translations?: { title: string; description: string }): Metadata {

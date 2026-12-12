@@ -18,7 +18,6 @@ export function Footer({ locale }: FooterProps) {
         <Link href={`/${locale}`} className="font-semibold" data-testid="footer-brand-name">{t('brand')}</Link>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-muted-foreground">
           <Link href={`/${locale}/privacy`} className="hover:underline">{t('navigation.privacy')}</Link>
-          <Link href={`/${locale}/faq`} className="hover:underline">{t('navigation.faq')}</Link>
           <LanguageSelector currentLocale={locale} position="above" />
         </div>
       </div>

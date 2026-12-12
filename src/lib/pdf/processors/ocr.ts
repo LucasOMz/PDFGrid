@@ -17,7 +17,7 @@ import { loadPdfjs, loadPdfLib } from '../loader';
 
 /**
  * Supported OCR languages (single source of truth for every OCR entry point:
- * standalone tool, Studio and workflow nodes)
+ * standalone tool and workflow nodes)
  */
 export const OCR_LANGUAGES = [
   'eng',

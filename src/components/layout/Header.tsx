@@ -150,7 +150,6 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
   };
 
   const navItems = [
-    { href: `/${locale}/studio`, label: 'Studio' },
     { href: `/${locale}/tools`, label: t('navigation.tools') },
     { href: `/${locale}/workflow`, label: t('navigation.workflow') || 'Workflow' },
   ];
@@ -196,22 +195,15 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
             role="navigation"
             aria-label={t('navigation.tools')}
           >
-            {navItems.map((item) => {
-              const isStudio = item.href.endsWith('/studio');
-              return (
+            {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-4 py-1.5 text-sm font-medium rounded-full transition-all inline-flex items-center gap-1.5 ${
-                    isStudio
-                      ? 'text-[hsl(var(--color-primary))] hover:bg-[hsl(var(--color-primary)/0.1)]'
-                      : 'text-[hsl(var(--color-muted-foreground))] hover:text-[hsl(var(--color-foreground))] hover:bg-muted'
-                  }`}
+                  className="px-4 py-1.5 text-sm font-medium rounded-full transition-all inline-flex items-center gap-1.5 text-[hsl(var(--color-muted-foreground))] hover:text-[hsl(var(--color-foreground))] hover:bg-muted"
                 >
                   <span>{item.label}</span>
                 </Link>
-              );
-            })}
+            ))}
           </nav>
 
           {/* Right side actions */}
@@ -359,24 +351,17 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
             aria-label={t('navigation.tools')}
           >
             <ul className="flex flex-col gap-2 p-2">
-              {navItems.map((item) => {
-                const isStudio = item.href.endsWith('/studio');
-                return (
+              {navItems.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className={`flex items-center justify-between px-4 py-3 text-base font-medium rounded-lg transition-colors ${
-                        isStudio
-                          ? 'text-[hsl(var(--color-primary))] bg-[hsl(var(--color-primary)/0.06)] hover:bg-[hsl(var(--color-primary)/0.12)]'
-                          : 'text-[hsl(var(--color-foreground))] hover:bg-[hsl(var(--color-muted))]'
-                      }`}
+                      className="flex items-center justify-between px-4 py-3 text-base font-medium rounded-lg transition-colors text-[hsl(var(--color-foreground))] hover:bg-[hsl(var(--color-muted))]"
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       <span>{item.label}</span>
                     </Link>
                   </li>
-                );
-              })}
+              ))}
               {/* GitHub Link in Mobile Menu */}
               {siteConfig.links.github && <li>
                 <a

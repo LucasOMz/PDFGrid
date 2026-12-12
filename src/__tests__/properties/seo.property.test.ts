@@ -10,8 +10,6 @@ import {
   generateToolMetadata,
   generateHomeMetadata,
   generateToolsListMetadata,
-  generateAboutMetadata,
-  generateFaqMetadata,
   generatePrivacyMetadata,
   validateMetadata,
   getCanonicalUrl,
@@ -82,16 +80,6 @@ describe('SEO Property Tests', () => {
             const toolsValidation = validateMetadata(toolsMetadata);
             expect(toolsValidation.valid).toBe(true);
             
-            // Test about page metadata
-            const aboutMetadata = generateAboutMetadata(locale);
-            const aboutValidation = validateMetadata(aboutMetadata);
-            expect(aboutValidation.valid).toBe(true);
-            
-            // Test FAQ page metadata
-            const faqMetadata = generateFaqMetadata(locale);
-            const faqValidation = validateMetadata(faqMetadata);
-            expect(faqValidation.valid).toBe(true);
-            
             // Test privacy page metadata
             const privacyMetadata = generatePrivacyMetadata(locale);
             const privacyValidation = validateMetadata(privacyMetadata);
@@ -139,7 +127,7 @@ describe('SEO Property Tests', () => {
       fc.assert(
         fc.property(
           fc.constantFrom(...locales),
-          fc.constantFrom('/tools/merge-pdf', '/about', '/faq', ''),
+          fc.constantFrom('/tools/merge-pdf', '/privacy', '/workflow', ''),
           (locale, path) => {
             const metadata = generateBaseMetadata({
               locale,
@@ -343,7 +331,7 @@ describe('SEO Property Tests', () => {
       fc.assert(
         fc.property(
           fc.constantFrom(...locales),
-          fc.constantFrom('/tools/merge-pdf', '/about', '/faq', ''),
+          fc.constantFrom('/tools/merge-pdf', '/privacy', '/workflow', ''),
           (locale, path) => {
             const url = getCanonicalUrl(locale, path);
             

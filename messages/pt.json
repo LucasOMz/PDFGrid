@@ -1474,8 +1474,8 @@
       "description": "Abra um PDF para editar ou escolha uma ferramenta para o que você precisa fazer.",
       "local": "Seus arquivos são processados no navegador.",
       "open": "Abrir PDF",
-      "drop": "ou arraste seus PDFs para cá",
-      "invalid": "Selecione um arquivo PDF.",
+      "drop": "ou arraste um PDF para cá",
+      "invalid": "Selecione um único arquivo PDF.",
       "quickTools": "Acesso rápido",
       "allTools": "Ver todas as ferramentas",
       "toolNames": {

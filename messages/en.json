@@ -1475,7 +1475,7 @@
       "local": "Files are processed in your browser.",
       "open": "Open PDF",
       "drop": "or drop your PDF here",
-      "invalid": "Choose a PDF file.",
+      "invalid": "Choose a single PDF file.",
       "quickTools": "Quick tools",
       "allTools": "All tools",
       "toolNames": {

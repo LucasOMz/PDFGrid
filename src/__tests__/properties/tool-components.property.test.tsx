@@ -214,7 +214,7 @@ describe('Tool Page Property Tests', () => {
    * 
    * For any tool page, the rendered content SHALL include: a description section, 
    * a how-to-use section with at least 3 steps, a use-cases section with at least 
-   * 3 scenarios, and an FAQ section with at least 3 questions.
+   * 3 scenarios.
    */
   describe('Property 7: Tool Page Content Completeness', () => {
     it('tool page contains all required sections with minimum content', () => {
@@ -254,12 +254,8 @@ describe('Tool Page Property Tests', () => {
             const useCasesGrid = screen.getByTestId('use-cases-grid');
             expect(useCasesGrid.children.length).toBeGreaterThanOrEqual(3);
             
-            // FAQ section should be present with at least 3 questions
-            const faq = screen.getByTestId('tool-page-faq');
-            expect(faq).toBeInTheDocument();
-            const faqList = screen.getByTestId('faq-list');
-            expect(faqList.children.length).toBeGreaterThanOrEqual(3);
-            
+            expect(screen.queryByTestId('tool-page-faq')).not.toBeInTheDocument();
+
             unmount();
             return true;
           }
