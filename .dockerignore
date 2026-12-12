@@ -58,7 +58,6 @@ nix
 extension
 *.zip
 /26449165860005284932.pdf
-public/images/workflow-editor-screenshot.png
 next-env.d.ts
 *.tsbuildinfo
 public/libreoffice-wasm/soffice.wasm
