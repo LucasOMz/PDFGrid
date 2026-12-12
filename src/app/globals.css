@@ -6,6 +6,8 @@
   --color-primary: 159 37% 25%;
   --color-primary-foreground: 0 0% 100%;
   --color-primary-hover: 159 38% 19%;
+  --color-brand-surface: 152 24% 94%;
+  --color-brand-line: 153 18% 79%;
   
   /* Secondary Colors */
   --color-secondary: 40 15% 90%;
@@ -84,6 +86,8 @@
   --color-primary: 157 35% 64%;
   --color-primary-foreground: 155 29% 12%;
   --color-primary-hover: 157 35% 72%;
+  --color-brand-surface: 153 15% 16%;
+  --color-brand-line: 153 13% 32%;
   
   --color-secondary: 151 11% 22%;
   --color-secondary-foreground: 45 19% 93%;
@@ -135,6 +139,9 @@ select option {
   /* Colors */
   --color-primary: hsl(var(--color-primary));
   --color-primary-foreground: hsl(var(--color-primary-foreground));
+  --color-primary-hover: hsl(var(--color-primary-hover));
+  --color-brand-surface: hsl(var(--color-brand-surface));
+  --color-brand-line: hsl(var(--color-brand-line));
   --color-secondary: hsl(var(--color-secondary));
   --color-secondary-foreground: hsl(var(--color-secondary-foreground));
   --color-accent: hsl(var(--color-accent));
@@ -199,16 +206,8 @@ select option {
 }
 
 .glass-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4));
-  backdrop-filter: blur(5px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-}
-
-.dark .glass-card {
-  background: linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.4));
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  background-color: hsl(var(--color-card));
+  border-width: 1px;
 }
 
 /* Animations */

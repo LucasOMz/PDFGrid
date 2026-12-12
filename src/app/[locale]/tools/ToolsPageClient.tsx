@@ -111,10 +111,10 @@ export default function ToolsPageClient({ locale, localizedToolContent }: ToolsP
 
       <main className="flex-1">
         {/* Page Header */}
-        <section className="pt-28 pb-6">
+        <section className="border-b border-brand-line bg-brand-surface pt-28 pb-6">
           <div className="container mx-auto px-4 relative z-10">
             <div className="max-w-5xl mx-auto">
-              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+              <h1 className="text-3xl font-semibold tracking-tight text-primary sm:text-4xl">
                 {t('toolsPage.title')}
               </h1>
 

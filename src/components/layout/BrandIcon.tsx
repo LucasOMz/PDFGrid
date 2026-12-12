@@ -9,7 +9,7 @@ export function BrandIcon({ className }: { className: string }) {
       width={48}
       height={48}
       unoptimized
-      className={`shrink-0 rounded-md bg-white p-0.5 ${className}`}
+      className={`shrink-0 ${className}`}
     />
   );
 }

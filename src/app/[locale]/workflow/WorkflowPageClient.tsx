@@ -48,7 +48,7 @@ export default function WorkflowPageClient({ locale, workflowCopy }: WorkflowPag
     return (
         <div className="h-screen flex flex-col bg-[hsl(var(--color-background))]">
             {/* Compact Top Navigation Bar - 48px */}
-            <header className="h-12 flex-shrink-0 border-b border-[hsl(var(--color-border))] bg-[hsl(var(--color-background))] px-4 flex items-center justify-between">
+            <header className="flex h-12 shrink-0 items-center justify-between border-b border-brand-line bg-card px-4">
                 {/* Left: Logo and Title */}
                 <div className="flex items-center gap-3">
                     <Link

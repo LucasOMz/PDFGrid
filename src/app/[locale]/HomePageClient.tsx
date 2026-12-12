@@ -42,9 +42,9 @@ export default function HomePageClient({ locale, quickTools }: HomePageClientPro
     <div className="flex min-h-screen flex-col">
       <Header locale={locale} />
       <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-5xl flex-1 px-4 pb-14 pt-28 sm:px-6 sm:pt-32">
-        <section aria-labelledby="workspace-title" className="grid items-center gap-7 rounded-2xl border bg-card p-5 sm:p-9 md:grid-cols-[1fr_1.05fr] md:gap-10">
+        <section aria-labelledby="workspace-title" className="grid items-center gap-7 rounded-2xl border border-brand-line bg-brand-surface p-5 sm:p-9 md:grid-cols-[1fr_1.05fr] md:gap-10">
           <div>
-            <h1 id="workspace-title" className="max-w-md text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+            <h1 id="workspace-title" className="max-w-md text-4xl font-semibold leading-tight tracking-tight text-primary sm:text-5xl">
               {t('title')}
             </h1>
             <p className="mt-3 max-w-sm text-base leading-relaxed text-muted-foreground">{t('description')}</p>
@@ -55,12 +55,12 @@ export default function HomePageClient({ locale, quickTools }: HomePageClientPro
           </div>
 
           <div
-            className={`flex min-h-52 flex-col items-center justify-center rounded-xl border border-dashed px-4 py-7 text-center transition-colors ${dragging ? 'border-primary bg-primary/10' : 'border-primary/35 bg-muted'}`}
+            className={`flex min-h-52 flex-col items-center justify-center rounded-xl border border-dashed px-4 py-7 text-center transition-colors ${dragging ? 'border-primary bg-primary/10' : 'border-primary/45 bg-card'}`}
             onDragOver={event => { event.preventDefault(); setDragging(true); }}
             onDragLeave={event => { if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) setDragging(false); }}
             onDrop={dropFiles}
           >
-            <div className="mb-3 grid size-11 place-items-center rounded-lg bg-primary/10 text-primary">
+            <div className="mb-3 grid size-11 place-items-center rounded-lg border border-brand-line bg-brand-surface text-primary">
               <FileUp size={22} aria-hidden="true" />
             </div>
             <input
@@ -76,7 +76,7 @@ export default function HomePageClient({ locale, quickTools }: HomePageClientPro
             <button
               type="button"
               onClick={() => picker.current?.click()}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 font-semibold text-primary-foreground hover:brightness-110"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
             >
               <FolderOpen size={18} aria-hidden="true" />
               {t('open')}
@@ -98,8 +98,10 @@ export default function HomePageClient({ locale, quickTools }: HomePageClientPro
             {quickTools.map(tool => {
               const Icon = tool.id === 'edit-pdf' ? SquarePen : getToolIcon(tool.icon);
               return (
-                <Link key={tool.id} href={`/${locale}/tools/${tool.slug}`} className="group flex min-h-24 flex-col items-start justify-between gap-3 rounded-xl border bg-card p-4 transition-colors hover:border-primary/45 hover:bg-muted">
-                  <Icon size={22} aria-hidden="true" className="text-primary" />
+                <Link key={tool.id} href={`/${locale}/tools/${tool.slug}`} className="flex min-h-24 flex-col items-start justify-between gap-3 rounded-xl border bg-card p-3.5 transition-colors hover:border-primary/45 hover:bg-brand-surface">
+                  <span className="grid size-9 place-items-center rounded-md bg-brand-surface text-primary">
+                    <Icon size={19} aria-hidden="true" />
+                  </span>
                   <span className="text-sm font-medium leading-snug">{tool.title || t(`toolNames.${tool.id}`)}</span>
                 </Link>
               );

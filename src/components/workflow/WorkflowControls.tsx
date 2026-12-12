@@ -150,7 +150,7 @@ export function WorkflowControls({
     const StatusIndicator = () => {
         if (executionState.status === 'running') {
             return (
-                <div className="flex items-center gap-1.5 px-2.5 py-1 bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 rounded-full text-xs font-medium whitespace-nowrap shrink-0">
+                <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-brand-line bg-brand-surface px-2.5 py-1 text-xs font-medium text-primary">
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                     <span>
                         {tWorkflow('running') || 'Running'} ({executionState.progress}%)

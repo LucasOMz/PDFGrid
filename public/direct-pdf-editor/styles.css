@@ -14,8 +14,9 @@
   --ecpanel-hover: #dedbd0;
   --ecline: #dedbd0;
   --ectext: #25312a;
-  --ecmuted: #64748b;
+  --ecmuted: #506257;
   --ecaccent: #285748;
+  --ecaccent-foreground: #ffffff;
   --ecaccent-hover: #214638;
   --ecaccent-light: rgba(40, 87, 72, 0.08);
   --ecaccent-border: rgba(40, 87, 72, 0.35);
@@ -55,8 +56,9 @@ html.dark #text-editor-app,
   --ecpanel-hover: #3e4b41;
   --ecline: #3e4b41;
   --ectext: #f7f5ef;
-  --ecmuted: #94a3b8;
+  --ecmuted: #a8b5ac;
   --ecaccent: #83ba9f;
+  --ecaccent-foreground: #16271f;
   --ecaccent-hover: #a4cfb7;
   --ecaccent-light: rgba(131, 186, 159, 0.15);
   --ecaccent-border: rgba(131, 186, 159, 0.4);

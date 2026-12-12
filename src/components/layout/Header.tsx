@@ -157,7 +157,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
 
   return (
     <header
-      className="fixed top-0 z-50 w-full border-b bg-card"
+      className="fixed top-0 z-50 w-full border-b border-brand-line bg-card"
       role="banner"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -166,7 +166,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
           <div className="flex flex-1 items-center gap-2">
             <Link
               href={`/${locale}`}
-              className="group flex items-center gap-2.5 text-xl font-bold text-[hsl(var(--color-foreground))] hover:opacity-90 transition-opacity"
+              className="flex items-center gap-2.5 rounded-lg text-xl font-semibold text-foreground transition-colors hover:text-primary"
               aria-label={`${t('brand')} - ${t('navigation.home')}`}
             >
               <BrandIcon className="size-9" />
@@ -187,7 +187,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="px-4 py-1.5 text-sm font-medium rounded-full transition-all inline-flex items-center gap-1.5 text-[hsl(var(--color-muted-foreground))] hover:text-[hsl(var(--color-foreground))] hover:bg-muted"
+                  className="inline-flex items-center rounded-md px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-brand-surface hover:text-primary"
                 >
                   <span>{item.label}</span>
                 </Link>

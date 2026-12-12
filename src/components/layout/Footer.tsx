@@ -14,7 +14,7 @@ export function Footer({ locale }: FooterProps) {
   const t = useTranslations('common');
 
   return (
-    <footer className="border-t bg-card" role="contentinfo">
+    <footer className="border-t border-brand-line bg-card" role="contentinfo">
       <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-5 gap-y-3 px-4 py-4 text-sm sm:px-6">
         <Link href={`/${locale}`} className="inline-flex items-center gap-2 font-semibold" data-testid="footer-brand-name">
           <BrandIcon className="size-6" />

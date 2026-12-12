@@ -19,7 +19,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: siteConfig.description,
     start_url: withBasePath('/'),
     display: 'standalone',
-    background_color: '#ffffff',
+    background_color: '#f7f5ef',
     theme_color: '#285748',
     orientation: 'portrait-primary',
     categories: ['productivity', 'utilities'],
