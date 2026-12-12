@@ -1430,10 +1430,10 @@ export const toolContentZhTW: Record<string, ToolContent> = {
 
   'psd-to-pdf': {
     title: 'PSD轉PDF',
-    metaDescription: '將Adobe Photoshop (PSD)文件轉換為PDF。保留圖層和高品質。',
-    keywords: ['psd轉pdf', '轉換psd', 'photoshop轉pdf', 'adobe psd轉pdf'],
+    metaDescription: '將PSD文件轉換為PDF。保留圖層和高品質。',
+    keywords: ['psd轉pdf', '轉換psd', 'photoshop轉pdf', 'psd轉pdf'],
     description: `
-      <p>直接在瀏覽器中將Adobe Photoshop (PSD)文件轉換為PDF格式。此工具處理覆雜的PSD文件，並在轉換過程中保持高品質的視覺效果。</p>
+      <p>直接在瀏覽器中將PSD文件轉換為PDF格式。此工具處理覆雜的PSD文件，並在轉換過程中保持高品質的視覺效果。</p>
       <p>非常適合設計師和藝術家與沒有安裝Photoshop的客戶或同事分享他們的作品。轉換生成乾淨、可視化的PDF文檔。</p>
       <p>所有處理都在本地完成，確保您的設計和作品保留在設備上，保持隱私和安全。</p>
     `,
@@ -1448,7 +1448,7 @@ export const toolContentZhTW: Record<string, ToolContent> = {
       { title: '列印準備', description: '將PSD設計轉換為PDF，以便列印服務更好地處理。', icon: 'printer' },
     ],
     faq: [
-      { question: '需要安裝Photoshop嗎？', answer: '不需要，此工具完全在瀏覽器中運行，無需Adobe Photoshop。' },
+      { question: '需要安裝Photoshop嗎？', answer: '不需要，此工具完全在瀏覽器中運行，無需PSD。' },
       { question: '圖層會保留嗎？', answer: '生成的PDF是用於查看的PSD扁平化版本。' },
       { question: '有文件大小限制嗎？', answer: '我們支援大文件，但非常大的高分辨率PSD可能需要更長的處理時間。' },
     ],
@@ -2684,7 +2684,7 @@ export const toolContentZhTW: Record<string, ToolContent> = {
         "交互式PDF",
         "表單連動"
     ],
-    "description": "\n        <p>可編程PDF表單邏輯設計艙是填補PDF高級交互空白的革新性工具。傳統的PDF表單都是死板的靜態欄位，而本工具能讓您的PDF表單像現代Web應用一樣具備動態交互邏輯。</p>\n        <p>通過基於 React Flow 構建的“毛玻璃發光節點”視覺化畫布，您的PDF表單欄位會變成可交互的邏輯節點。您可以通過拖拽連線，為它們定義各種觸發條件與行為動作（如：當複選框被勾選 ➜ 啟用原本禁用的輸入框 ➜ 自動計算總價並填充）。</p>\n        <p>設計完畢後，底層的 AcroJS 腳本注入引擎會將邏輯完全編譯為標準的 Acrobat JavaScript 並埋入 PDF 的交互表單字典 '/AA' 中，使該文檔在任意標準 PDF 閱讀器中均能生效。</p>\n      ",
+    "description": "\n        <p>可編程PDF表單邏輯設計艙是填補PDF高級交互空白的革新性工具。傳統的PDF表單都是死板的靜態欄位，而本工具能讓您的PDF表單像現代Web應用一樣具備動態交互邏輯。</p>\n        <p>通過基於 React Flow 構建的“毛玻璃發光節點”視覺化畫布，您的PDF表單欄位會變成可交互的邏輯節點。您可以通過拖拽連線，為它們定義各種觸發條件與行為動作（如：當複選框被勾選 ➜ 啟用原本禁用的輸入框 ➜ 自動計算總價並填充）。</p>\n        <p>設計完畢後，底層的 AcroJS 腳本注入引擎會將邏輯完全編譯為標準的 JavaScript 並埋入 PDF 的交互表單字典 '/AA' 中，使該文檔在任意標準 PDF 閱讀器中均能生效。</p>\n      ",
     "howToUse": [
         {
             "step": 1,
@@ -2726,7 +2726,7 @@ export const toolContentZhTW: Record<string, ToolContent> = {
         },
         {
             "question": "生成的交互邏輯在所有 PDF 閱讀器上都能運行嗎？",
-            "answer": "只要閱讀器遵循 Adobe PDF 標準並支持 Acrobat JavaScript（如 Adobe Reader, Foxit Reader, Chrome/Edge 瀏覽器內置閱讀器等），聯動邏輯均能完美執行。部分精簡版移動端閱讀器可能支持有限。"
+            "answer": "只要閱讀器遵循 PDF 標準並支持 JavaScript（如 Reader, Foxit Reader, Chrome/Edge 瀏覽器內置閱讀器等），聯動邏輯均能完美執行。部分精簡版移動端閱讀器可能支持有限。"
         },
         {
             "question": "會影響 PDF 的正常打印嗎？",

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { FileUploader } from '../FileUploader';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -22,6 +22,8 @@ export interface PDFReaderToolProps {
  * A full-featured PDF reader with automatic selection-to-clipboard synchronization.
  */
 export function PDFReaderTool({ className = '' }: PDFReaderToolProps) {
+    const ui = useTranslations('readerControls');
+    const locale = useLocale();
     const t = useTranslations('common');
     const tTools = useTranslations('tools');
 
@@ -219,8 +221,8 @@ export function PDFReaderTool({ className = '' }: PDFReaderToolProps) {
                 setPrintStatus({
                     type: 'success',
                     message: selectedPrinter
-                        ? `打印任务已成功发送到 "${selectedPrinter}"`
-                        : '打印任务已发送到系统默认打印机',
+                        ? ui("sentToPrinter", { v0: selectedPrinter })
+                        : ui("sentToDefault"),
                 });
                 setTimeout(() => {
                     setIsPrintModalOpen(false);
@@ -229,13 +231,13 @@ export function PDFReaderTool({ className = '' }: PDFReaderToolProps) {
             } else {
                 setPrintStatus({
                     type: 'error',
-                    message: res.error || '打印失败，请检查打印机状态或重试。',
+                    message: res.error || ui("printFailed"),
                 });
             }
         } catch (err: unknown) {
             setPrintStatus({
                 type: 'error',
-                message: err instanceof Error ? err.message : '打印执行出错',
+                message: err instanceof Error ? err.message : ui("printError"),
             });
         } finally {
             setIsPrinting(false);
@@ -296,17 +298,17 @@ export function PDFReaderTool({ className = '' }: PDFReaderToolProps) {
                                     size="sm"
                                     onClick={() => setAutoCopyEnabled(!autoCopyEnabled)}
                                     className="text-xs h-7 gap-1"
-                                    title={autoCopyEnabled ? "划选自动存入剪贴板 (已开启)" : "划选自动存入剪贴板 (已关闭)"}
+                                    title={autoCopyEnabled ? ui("autoCopyOn") : ui("autoCopyOff")}
                                 >
                                     <CopyCheck className={`w-3.5 h-3.5 ${autoCopyEnabled ? 'text-primary' : 'text-muted-foreground'}`} />
-                                    <span className="hidden sm:inline">选中文本自动复制</span>
+                                    <span className="hidden sm:inline">{ui("autoCopy")}</span>
                                 </Button>
 
                                 <Button
                                     variant="ghost"
                                     size="sm"
                                     onClick={handleTriggerPrint}
-                                    title="打印 (Ctrl+P)"
+                                    title={ui("printShortcut")}
                                 >
                                     <Printer className="w-4 h-4" />
                                 </Button>
@@ -324,7 +326,7 @@ export function PDFReaderTool({ className = '' }: PDFReaderToolProps) {
                     {copiedNotify && (
                         <div className="fixed bottom-6 right-6 z-50 px-3 py-2 rounded-lg bg-foreground text-background text-xs shadow-lg flex items-center gap-2 animate-in fade-in slide-in-from-bottom-2">
                             <CopyCheck className="w-3.5 h-3.5 text-emerald-400" />
-                            <span>已自动存入剪贴板: <strong>{copiedNotify}</strong></span>
+                            <span>{ui("copied")} <strong>{copiedNotify}</strong></span>
                         </div>
                     )}
 
@@ -335,7 +337,7 @@ export function PDFReaderTool({ className = '' }: PDFReaderToolProps) {
                     >
                         <iframe
                             ref={iframeRef}
-                            src={withBasePath(`/pdfjs-viewer/viewer.html?file=${encodeURIComponent(pdfUrl)}`)}
+                            src={withBasePath(`/pdfjs-viewer/viewer.html?file=${encodeURIComponent(pdfUrl)}#locale=${encodeURIComponent(locale === 'pt' ? 'pt-BR' : locale)}`)}
                             onLoad={handleIframeLoad}
                             className="w-full h-full absolute inset-0 border-0"
                             title={file.name}
@@ -346,30 +348,30 @@ export function PDFReaderTool({ className = '' }: PDFReaderToolProps) {
                     <Modal
                         isOpen={isPrintModalOpen}
                         onClose={() => !isPrinting && setIsPrintModalOpen(false)}
-                        title="打印文档"
+                        title={ui("printDocument")}
                         size="md"
                     >
                         <div className="space-y-4 py-2">
                             {isLoadingPrinters ? (
                                 <div className="flex flex-col items-center justify-center py-8 gap-3 text-muted-foreground">
                                     <Loader2 className="w-6 h-6 animate-spin text-primary" />
-                                    <span className="text-sm">正在检索系统可用打印机...</span>
+                                    <span className="text-sm">{ui("findingPrinters")}</span>
                                 </div>
                             ) : printers.length === 0 ? (
                                 <div className="space-y-3">
                                     <div className="p-4 rounded-lg bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/30 text-amber-800 dark:text-amber-200 text-sm flex items-start gap-3">
                                         <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
                                         <div>
-                                            <p className="font-medium">未检测到系统可用物理打印机</p>
+                                            <p className="font-medium">{ui("noPrinters")}</p>
                                             <p className="text-xs mt-1 text-amber-700 dark:text-amber-300">
-                                                请确保打印机已开启连接并已在 Windows 设置中添加，然后点击重新扫描。
+                                                {ui("checkPrinters")}
                                             </p>
                                         </div>
                                     </div>
                                     <div className="flex justify-end gap-2">
                                         <Button variant="outline" size="sm" onClick={loadPrinters}>
                                             <RefreshCw className="w-3.5 h-3.5 mr-1" />
-                                            重新扫描
+                                            {ui("rescan")}
                                         </Button>
                                     </div>
                                 </div>
@@ -377,7 +379,7 @@ export function PDFReaderTool({ className = '' }: PDFReaderToolProps) {
                                 <div className="space-y-4">
                                     <div>
                                         <label className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
-                                            选择打印机
+                                            {ui("selectPrinter")}
                                         </label>
                                         <select
                                             value={selectedPrinter}
@@ -387,13 +389,13 @@ export function PDFReaderTool({ className = '' }: PDFReaderToolProps) {
                                         >
                                             {printers.map((p) => (
                                                 <option key={p.name} value={p.name}>
-                                                    {p.name} {p.is_default ? ' (默认)' : ''}
+                                                    {p.name} {p.is_default ? ui("defaultPrinter") : ''}
                                                 </option>
                                             ))}
                                         </select>
                                         {selectedPrinter && (
                                             <p className="text-xs text-muted-foreground mt-1.5 truncate">
-                                                端口 / 连接: {printers.find((p) => p.name === selectedPrinter)?.port_name || '默认通道'}
+                                                {ui("connection")} {printers.find((p) => p.name === selectedPrinter)?.port_name || ui("defaultConnection")}
                                             </p>
                                         )}
                                     </div>
@@ -421,10 +423,10 @@ export function PDFReaderTool({ className = '' }: PDFReaderToolProps) {
                                             size="sm"
                                             onClick={loadPrinters}
                                             disabled={isPrinting}
-                                            title="刷新打印机列表"
+                                            title={ui("refreshList")}
                                         >
                                             <RefreshCw className="w-3.5 h-3.5 mr-1" />
-                                            刷新
+                                            {ui("refresh")}
                                         </Button>
                                         <div className="flex items-center gap-2">
                                             <Button
@@ -433,7 +435,7 @@ export function PDFReaderTool({ className = '' }: PDFReaderToolProps) {
                                                 onClick={() => setIsPrintModalOpen(false)}
                                                 disabled={isPrinting}
                                             >
-                                                取消
+                                                {ui("cancel")}
                                             </Button>
                                             <Button
                                                 variant="primary"
@@ -444,12 +446,12 @@ export function PDFReaderTool({ className = '' }: PDFReaderToolProps) {
                                                 {isPrinting ? (
                                                     <>
                                                         <Loader2 className="w-4 h-4 animate-spin mr-1" />
-                                                        正在打印...
+                                                        {ui("printing")}
                                                     </>
                                                 ) : (
                                                     <>
                                                         <Printer className="w-4 h-4 mr-1" />
-                                                        打印
+                                                        {ui("print")}
                                                     </>
                                                 )}
                                             </Button>

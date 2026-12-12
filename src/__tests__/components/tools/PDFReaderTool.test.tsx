@@ -6,12 +6,16 @@ import * as tauriBridge from '@/lib/tauri-bridge';
 
 // Mock next-intl
 vi.mock('next-intl', () => ({
+  useLocale: () => 'pt',
   useTranslations: () => (key: string) => {
     const translations: Record<string, string> = {
       'pdfReader.uploadLabel': 'Open PDF File',
       'pdfReader.uploadDescription': 'Open a PDF file to read and view.',
       'pdfReader.print': 'Print (Ctrl+P)',
       'pdfReader.printModalTitle': 'Print Document',
+      'printShortcut': 'Imprimir (Ctrl+P)',
+      'printDocument': 'Imprimir documento',
+      'defaultPrinter': '(padrão)',
     };
     return translations[key] || key;
   },
@@ -65,7 +69,7 @@ describe('PDFReaderTool', () => {
       expect(screen.getByText('sample.pdf')).toBeInTheDocument();
     });
 
-    const printBtn = screen.getByTitle('打印 (Ctrl+P)');
+    const printBtn = screen.getByTitle('Imprimir (Ctrl+P)');
     expect(printBtn).toBeInTheDocument();
   });
 
@@ -87,7 +91,7 @@ describe('PDFReaderTool', () => {
         expect(screen.getByText('sample.pdf')).toBeInTheDocument();
       });
 
-      const printBtn = screen.getByTitle('打印 (Ctrl+P)');
+      const printBtn = screen.getByTitle('Imprimir (Ctrl+P)');
       fireEvent.click(printBtn);
 
       expect(printSpy).toHaveBeenCalled();
@@ -112,12 +116,12 @@ describe('PDFReaderTool', () => {
       expect(screen.getByText('sample.pdf')).toBeInTheDocument();
     });
 
-    const printBtn = screen.getByTitle('打印 (Ctrl+P)');
+    const printBtn = screen.getByTitle('Imprimir (Ctrl+P)');
     fireEvent.click(printBtn);
 
     await waitFor(() => {
-      expect(screen.getByText('打印文档')).toBeInTheDocument();
-      expect(screen.getByText('HP LaserJet M14 (默认)')).toBeInTheDocument();
+      expect(screen.getByText('Imprimir documento')).toBeInTheDocument();
+      expect(screen.getByText('HP LaserJet M14 (padrão)')).toBeInTheDocument();
     });
   });
 
@@ -144,8 +148,8 @@ describe('PDFReaderTool', () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByText('打印文档')).toBeInTheDocument();
-      expect(screen.getByText('Office Printer (默认)')).toBeInTheDocument();
+      expect(screen.getByText('Imprimir documento')).toBeInTheDocument();
+      expect(screen.getByText('Office Printer (padrão)')).toBeInTheDocument();
     });
   });
 
@@ -219,8 +223,8 @@ describe('PDFReaderTool', () => {
 
     expect(preventDefaultSpy).toHaveBeenCalled();
     await waitFor(() => {
-      expect(screen.getByText('打印文档')).toBeInTheDocument();
-      expect(screen.getByText('HP LaserJet M14 (默认)')).toBeInTheDocument();
+      expect(screen.getByText('Imprimir documento')).toBeInTheDocument();
+      expect(screen.getByText('HP LaserJet M14 (padrão)')).toBeInTheDocument();
     });
   });
 
@@ -243,7 +247,7 @@ describe('PDFReaderTool', () => {
 
     expect(preventDefaultSpy).not.toHaveBeenCalled();
     expect(getPrintersSpy).not.toHaveBeenCalled();
-    expect(screen.queryByText('打印文档')).not.toBeInTheDocument();
+    expect(screen.queryByText('Imprimir documento')).not.toBeInTheDocument();
   });
 
   it('does not re-trigger loadPrinters when print modal is already open', async () => {
@@ -265,7 +269,7 @@ describe('PDFReaderTool', () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByText('打印文档')).toBeInTheDocument();
+      expect(screen.getByText('Imprimir documento')).toBeInTheDocument();
     });
     expect(getPrintersSpy).toHaveBeenCalledTimes(1);
 
@@ -310,7 +314,7 @@ describe('PDFReaderTool', () => {
       expect(screen.getByText('sample.pdf')).toBeInTheDocument();
     });
 
-    const printBtn = screen.getByTitle('打印 (Ctrl+P)');
+    const printBtn = screen.getByTitle('Imprimir (Ctrl+P)');
     fireEvent.click(printBtn);
 
     await waitFor(() => {
@@ -342,7 +346,7 @@ describe('PDFReaderTool', () => {
       expect(screen.getByText('sample.pdf')).toBeInTheDocument();
     });
 
-    const printBtn = screen.getByTitle('打印 (Ctrl+P)');
+    const printBtn = screen.getByTitle('Imprimir (Ctrl+P)');
     fireEvent.click(printBtn);
 
     await waitFor(() => {
@@ -368,7 +372,7 @@ describe('PDFReaderTool', () => {
       expect(screen.getByText('sample.pdf')).toBeInTheDocument();
     });
 
-    const printBtn = screen.getByTitle('打印 (Ctrl+P)');
+    const printBtn = screen.getByTitle('Imprimir (Ctrl+P)');
     fireEvent.click(printBtn);
 
     await waitFor(() => {

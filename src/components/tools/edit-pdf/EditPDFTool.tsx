@@ -6,6 +6,7 @@ import { FileUploader } from '../FileUploader';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { LegacyAnnotatorTool } from './LegacyAnnotatorTool';
+import { withBasePath } from '@/lib/utils/path';
 
 export interface EditPDFToolProps {
   className?: string;
@@ -154,7 +155,7 @@ export function EditPDFTool({ className = '' }: EditPDFToolProps) {
   // Listen for messages from direct editor iframe
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
-      const { type, fileName, sizeKb } = event.data || {};
+      const { type } = event.data || {};
       if (type === 'PDFGRID_EDITOR_READY') {
         sendThemeToIframe();
         sendPdfToIframe();
@@ -162,7 +163,7 @@ export function EditPDFTool({ className = '' }: EditPDFToolProps) {
         setIsEditorReady(true);
       } else if (type === 'PDFGRID_SAVE_SUCCESS') {
         setSavedNotice(
-          `${fileName || 'Document'} saved successfully! (${sizeKb ? sizeKb + ' KB' : 'downloaded'})`
+          locale === 'pt' ? 'PDF salvo.' : 'PDF saved.'
         );
         setTimeout(() => setSavedNotice(null), 6000);
       } else if (type === 'PDFGRID_EXIT_EDITOR') {
@@ -172,7 +173,7 @@ export function EditPDFTool({ className = '' }: EditPDFToolProps) {
 
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [handleClear, sendPdfToIframe, sendThemeToIframe]);
+  }, [handleClear, locale, sendPdfToIframe, sendThemeToIframe]);
 
   return (
     <div className={`space-y-6 ${className}`.trim()}>
@@ -185,24 +186,22 @@ export function EditPDFTool({ className = '' }: EditPDFToolProps) {
                 onClick={() => setEditMode('direct')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-all ${
                   editMode === 'direct'
-                    ? 'bg-blue-600 text-white shadow-sm font-semibold'
-                    : 'text-gray-600 dark:text-gray-300 hover:text-blue-600'
+                    ? 'bg-primary text-primary-foreground font-semibold'
+                    : 'text-muted-foreground hover:text-primary'
                 }`}
               >
-                <span>✦</span>
-                <span>{locale === 'zh' ? '直接编辑正文与图片' : 'Direct Content Edit'}</span>
+                  <span>{tTools('directEditMode')}</span>
               </button>
               <button
                 type="button"
                 onClick={() => setEditMode('annotator')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-all ${
                   editMode === 'annotator'
-                    ? 'bg-blue-600 text-white shadow-sm font-semibold'
-                    : 'text-gray-600 dark:text-gray-300 hover:text-blue-600'
+                    ? 'bg-primary text-primary-foreground font-semibold'
+                    : 'text-muted-foreground hover:text-primary'
                 }`}
               >
-                <span>✎</span>
-                <span>{locale === 'zh' ? '经典批注与涂鸦' : 'Classic Annotator'}</span>
+                  <span>{tTools('annotationMode')}</span>
               </button>
             </div>
           </div>
@@ -255,24 +254,22 @@ export function EditPDFTool({ className = '' }: EditPDFToolProps) {
                   onClick={() => setEditMode('direct')}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-all ${
                     editMode === 'direct'
-                      ? 'bg-blue-600 text-white shadow-sm font-semibold'
-                      : 'text-gray-600 dark:text-gray-300 hover:text-blue-600'
+                      ? 'bg-primary text-primary-foreground font-semibold'
+                      : 'text-muted-foreground hover:text-primary'
                   }`}
                 >
-                  <span>✦</span>
-                  <span>{locale === 'zh' ? '直接编辑正文与图片' : 'Direct Content Edit'}</span>
+                      <span>{tTools('directEditMode')}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setEditMode('annotator')}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-all ${
                     editMode === 'annotator'
-                      ? 'bg-blue-600 text-white shadow-sm font-semibold'
-                      : 'text-gray-600 dark:text-gray-300 hover:text-blue-600'
+                      ? 'bg-primary text-primary-foreground font-semibold'
+                      : 'text-muted-foreground hover:text-primary'
                   }`}
                 >
-                  <span>✎</span>
-                  <span>{locale === 'zh' ? '经典批注与涂鸦' : 'Classic Annotator'}</span>
+                      <span>{tTools('annotationMode')}</span>
                 </button>
               </div>
 
@@ -293,9 +290,9 @@ export function EditPDFTool({ className = '' }: EditPDFToolProps) {
             <div className="relative border border-[hsl(var(--color-border))] rounded-2xl overflow-hidden bg-[hsl(var(--color-card))] shadow-sm">
               <iframe
                 ref={iframeRef}
-                src={`/direct-pdf-editor/index.html?lang=${encodeURIComponent(locale || 'en')}`}
+                src={withBasePath(`/direct-pdf-editor/index.html?lang=${encodeURIComponent(locale || 'en')}`)}
                 className="w-full h-[820px] border-0"
-                title="PDF Editor"
+                title={locale === 'pt' ? 'Editor de PDF' : 'PDF Editor'}
                 sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"
                 allow="local-fonts"
                 onLoad={handleIframeLoad}
@@ -303,7 +300,7 @@ export function EditPDFTool({ className = '' }: EditPDFToolProps) {
               {!isEditorReady && (
                 <div className="absolute inset-0 flex items-center justify-center bg-white/80 dark:bg-gray-950/80 z-10 backdrop-blur-md">
                   <div className="text-center p-6 rounded-2xl bg-white dark:bg-gray-900 border border-[hsl(var(--color-border))] shadow-lg">
-                    <div className="animate-spin rounded-full h-9 w-9 border-2 border-blue-600 border-t-transparent mx-auto mb-3"></div>
+                    <div className="animate-spin rounded-full h-9 w-9 border-2 border-primary border-t-transparent mx-auto mb-3"></div>
                     <p className="text-sm font-semibold text-[hsl(var(--color-foreground))]">
                       {t('status.loading') || 'Loading...'}
                     </p>

@@ -1,5 +1,7 @@
 'use client';
 
+import { getPDFStudioCopy } from './PDFStudioCopy';
+
 import React, { useState, useCallback, useRef, useEffect, useLayoutEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -31,6 +33,7 @@ import { Card } from '@/components/ui/Card';
 import { StudioLeftRail } from './StudioLeftRail';
 import { StudioToolDrawer } from './StudioToolDrawer';
 import { StudioDirectEditor } from './StudioDirectEditor';
+import { takeStudioFiles } from '@/lib/pdf/studio-import';
 import {
   executeStudioOperation,
   executeStudioExport,
@@ -81,20 +84,14 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
 }) => {
   const router = useRouter();
   const validLocale = (locale as string) || 'en';
-  const isZh = validLocale.toLowerCase().startsWith('zh');
+  const copy = getPDFStudioCopy(validLocale);
   const isMac = checkIsMac();
 
   const closeDocTooltip = isTauri()
     ? isMac
-      ? isZh
-        ? '关闭文档 (Cmd+W)'
-        : 'Close document (Cmd+W)'
-      : isZh
-        ? '关闭文档 (Ctrl+F4 / Ctrl+W)'
-        : 'Close document (Ctrl+F4 or Ctrl+W)'
-    : isZh
-      ? '关闭文档 (Ctrl+F4)'
-      : 'Close document (Ctrl+F4)';
+      ? copy.closeMac
+      : copy.closeWindows
+    : copy.closeBrowser;
 
   // Multi-document states
   const [documents, setDocuments] = useState<StudioDocument[]>(() => {
@@ -259,7 +256,7 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
       );
 
       if (validPdfs.length === 0) {
-        notify('error', isZh ? '请选择有效的 PDF 文件' : 'Please select a valid PDF file');
+        notify('error', copy.invalidPdf);
         return;
       }
 
@@ -279,12 +276,10 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
       setActiveToolId(null);
       notify(
         'success',
-        isZh
-          ? `已成功载入 ${newDocs.length} 个 PDF 文档`
-          : `Successfully loaded ${newDocs.length} PDF document(s)`
+        copy.loaded(newDocs.length)
       );
     },
-    [notify, isZh]
+    [notify, copy]
   );
 
   const handleLoadFile = useCallback(
@@ -293,6 +288,11 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
     },
     [handleAddFiles]
   );
+
+  useEffect(() => {
+    const files = takeStudioFiles();
+    if (files.length) handleAddFiles(files);
+  }, [handleAddFiles]);
 
   const handleSelectDocument = useCallback((docId: string) => {
     activeDocIdRef.current = docId;
@@ -337,9 +337,7 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
       if (targetDoc.historyStack.length > 0) {
         if (
           !window.confirm(
-            isZh
-              ? `文档「${targetDoc.name}」包含未保存的修改，确定要关闭吗？`
-              : `Document "${targetDoc.name}" contains unsaved changes. Are you sure you want to close it?`
+            copy.confirmClose(targetDoc.name)
           )
         ) {
           return;
@@ -360,7 +358,7 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
       documentsRef.current = remaining;
       setDocuments(remaining);
     },
-    [isZh]
+    [copy]
   );
 
   useLayoutEffect(() => {
@@ -408,10 +406,10 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
         redoStack: [],
       } : doc));
       addStudioRecentTool('edit-pdf');
-      notify('success', isZh ? 'PDF 编辑已应用' : 'PDF edits applied to Studio');
+      notify('success', copy.editsApplied);
     }
     setEditSession(null);
-  }, [editSession, isZh, notify]);
+  }, [editSession, copy, notify]);
 
   // Apply a tool operation in-place on current active document
   const handleApplyTool = useCallback(
@@ -449,20 +447,18 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
         addStudioRecentTool(toolId);
         notify(
           'success',
-          isZh
-            ? `已就地应用「${toolName}」，可在左侧继续选择下一项操作`
-            : `Applied "${toolName}" in-place. Select another action on the left`
+          copy.operationApplied(toolName)
         );
       } catch (err: any) {
         notify(
           'error',
-          err?.message || (isZh ? '操作应用失败，请检查参数' : 'Failed to apply operation. Please check options')
+          err?.message || (copy.operationFailed)
         );
       } finally {
         setIsApplying(false);
       }
     },
-    [currentBlob, file, activeDoc, notify, validLocale, isZh]
+    [currentBlob, file, activeDoc, notify, validLocale, copy]
   );
 
   // Handle export/convert operation without altering central PDF viewer
@@ -480,17 +476,15 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
         addStudioRecentTool(toolId);
         notify(
           'success',
-          isZh
-            ? `转换导出完成，已触发下载「${filename}」`
-            : `Export completed, downloading "${filename}"`
+          copy.exportCompleted(filename)
         );
       } catch (err: any) {
-        notify('error', err?.message || (isZh ? '导出转换失败' : 'Export conversion failed'));
+        notify('error', err?.message || (copy.exportFailed));
       } finally {
         setIsApplying(false);
       }
     },
-    [currentBlob, file, notify, isZh]
+    [currentBlob, file, notify, copy]
   );
 
   // Undo last operation on active document
@@ -516,8 +510,8 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
         return doc;
       })
     );
-    notify('success', isZh ? `已撤销「${previousItem.action}」` : `Undone "${previousItem.action}"`);
-  }, [activeDoc, notify, isZh]);
+    notify('success', copy.undone(previousItem.action));
+  }, [activeDoc, notify, copy]);
 
   // Redo operation on active document
   const handleRedo = useCallback(() => {
@@ -542,17 +536,15 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
         return doc;
       })
     );
-    notify('success', isZh ? `已重做「${nextItem.action}」` : `Redone "${nextItem.action}"`);
-  }, [activeDoc, notify, isZh]);
+    notify('success', copy.redone(nextItem.action));
+  }, [activeDoc, notify, copy]);
 
   // Revert all changes on active document back to initial version
   const handleRevert = useCallback(() => {
     if (!activeDoc || activeDoc.historyStack.length === 0) return;
     if (
       window.confirm(
-        isZh
-          ? `确定要放弃文档「${activeDoc.name}」的所有更改，还原到最初上传的版本吗？`
-          : `Discard all changes to "${activeDoc.name}" and revert to the original version?`
+        copy.confirmRevert(activeDoc.name)
       )
     ) {
       setDocuments((prev) =>
@@ -572,10 +564,10 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
       setIsHistoryOpen(false);
       notify(
         'success',
-        isZh ? `已还原「${activeDoc.name}」至最初版本` : `Reverted "${activeDoc.name}" to original version`
+        copy.reverted(activeDoc.name)
       );
     }
-  }, [activeDoc, notify, isZh]);
+  }, [activeDoc, notify, copy]);
 
   // Batch Export all opened documents as a single ZIP archive
   const handleExportAllZip = useCallback(async () => {
@@ -594,17 +586,15 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
       await saveBlobFile(zipBlob, zipName);
       notify(
         'success',
-        isZh
-          ? `成功打包并导出全部 ${documents.length} 个文档`
-          : `Packaged and exported all ${documents.length} documents`
+        copy.batchExported(documents.length)
       );
     } catch (err: any) {
-      notify('error', err?.message || (isZh ? '打包导出失败' : 'Failed to package export'));
+      notify('error', err?.message || (copy.batchExportFailed));
     } finally {
       setIsApplying(false);
       setIsExportMenuOpen(false);
     }
-  }, [documents, notify, isZh]);
+  }, [documents, notify, copy]);
 
   // Export / Save final document
   const handleExport = useCallback(async () => {
@@ -616,13 +606,13 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
       if (isDownloaded) {
         notify(
           'success',
-          isZh ? `文档已保存并导出「${fileName}」` : `Document saved and exported as "${fileName}"`
+          copy.saved(fileName)
         );
       }
     } catch (err: any) {
-      notify('error', err?.message || (isZh ? '保存导出失败' : 'Failed to save and export document'));
+      notify('error', err?.message || (copy.saveFailed));
     }
-  }, [currentBlob, file, notify, isZh]);
+  }, [currentBlob, file, notify, copy]);
 
   // Print current in-memory document
   const handlePrint = useCallback(async () => {
@@ -633,7 +623,7 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
         const printers = await getSystemPrinters();
         if (printers.length > 0) {
           await printPdfFile(currentBlob, printers[0].name);
-          notify('success', isZh ? '已发送打印任务' : 'Print job sent');
+          notify('success', copy.printSent);
           return;
         }
       }
@@ -645,9 +635,9 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
         window.print();
       }
     } catch (err: any) {
-      notify('error', err?.message || (isZh ? '打印触发失败' : 'Failed to trigger print'));
+      notify('error', err?.message || (copy.printFailed));
     }
-  }, [currentBlob, notify, isZh]);
+  }, [currentBlob, notify, copy]);
 
   // Keyboard shortcuts (Ctrl+Z, Ctrl+Y, Ctrl+S, Ctrl+P, Escape, /, and tab cycling shortcuts)
   useEffect(() => {
@@ -837,7 +827,7 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
           <Link
             href={`/${locale}`}
             className="flex items-center gap-2 hover:opacity-80 transition-opacity shrink-0"
-            title={isZh ? '返回首页' : 'Home'}
+            title={copy.home}
           >
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[hsl(var(--color-primary))] to-[hsl(var(--color-accent))] shadow-sm">
               <Sparkles className="h-4 w-4 text-white" />
@@ -860,10 +850,10 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
                       ? 'bg-[hsl(var(--color-primary)/0.15)] text-[hsl(var(--color-primary))] hover:bg-[hsl(var(--color-primary)/0.25)]'
                       : 'bg-[hsl(var(--color-muted))] text-[hsl(var(--color-muted-foreground))]'
                   }`}
-                  title={isZh ? '查看操作历史记录' : 'View Action History'}
+                  title={copy.history}
                 >
                   <History className="w-2.5 h-2.5" />
-                  <span>+{historyStack.length} {isZh ? '操作' : 'action(s)'}</span>
+                  <span>+{historyStack.length} {copy.actions}</span>
                 </button>
               </div>
             </>
@@ -877,7 +867,7 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
               onClick={handleUndo}
               disabled={historyStack.length === 0}
               className="p-1.5 rounded-lg text-[hsl(var(--color-foreground))] hover:bg-[hsl(var(--color-background))] disabled:opacity-30 disabled:hover:bg-transparent transition-all"
-              title={isZh ? '撤销 (Ctrl+Z)' : 'Undo (Ctrl+Z)'}
+              title={copy.undo}
               aria-label="Undo"
             >
               <Undo2 className="w-4 h-4" />
@@ -886,7 +876,7 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
               onClick={handleRedo}
               disabled={redoStack.length === 0}
               className="p-1.5 rounded-lg text-[hsl(var(--color-foreground))] hover:bg-[hsl(var(--color-background))] disabled:opacity-30 disabled:hover:bg-transparent transition-all"
-              title={isZh ? '重做 (Ctrl+Y)' : 'Redo (Ctrl+Y)'}
+              title={copy.redo}
               aria-label="Redo"
             >
               <Redo2 className="w-4 h-4" />
@@ -897,10 +887,10 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
                 <button
                   onClick={handleRevert}
                   className="px-2 py-1 text-[11px] font-medium text-[hsl(var(--color-muted-foreground))] hover:text-red-500 rounded-lg hover:bg-[hsl(var(--color-background))] transition-all flex items-center gap-1"
-                  title={isZh ? '恢复至初始未编辑版本' : 'Revert to Initial Version'}
+                  title={copy.revertTooltip}
                 >
                   <RotateCcw className="w-3 h-3" />
-                  <span className="hidden md:inline">{isZh ? '还原初始' : 'Revert'}</span>
+                  <span className="hidden md:inline">{copy.revert}</span>
                 </button>
               </>
             )}
@@ -915,11 +905,11 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
                 variant="ghost"
                 size="sm"
                 onClick={handlePrint}
-                title={isZh ? '打印文档 (Ctrl+P)' : 'Print Document (Ctrl+P)'}
+                title={copy.printTooltip}
                 className="h-8 px-2.5 text-xs gap-1.5"
               >
                 <Printer className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">{isZh ? '打印' : 'Print'}</span>
+                <span className="hidden sm:inline">{copy.print}</span>
               </Button>
 
               {/* Split Export Button */}
@@ -928,17 +918,17 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
                   variant="primary"
                   size="sm"
                   onClick={handleExport}
-                  title={isZh ? '导出并保存最终 PDF (Ctrl+S)' : 'Save & Export Final PDF (Ctrl+S)'}
+                  title={copy.saveTooltip}
                   className="h-8 px-3 text-xs gap-1.5 rounded-r-none border-r border-white/20"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>{isZh ? '保存导出' : 'Save & Export'}</span>
+                  <span>{copy.save}</span>
                 </Button>
                 <button
                   type="button"
                   onClick={() => setIsExportMenuOpen((prev) => !prev)}
                   className="h-8 px-1.5 rounded-r-lg bg-[hsl(var(--color-primary))] text-white hover:bg-[hsl(var(--color-primary-hover))] transition-colors flex items-center justify-center border-l border-white/20"
-                  title={isZh ? '更多导出格式' : 'More Export Formats'}
+                  title={copy.moreExport}
                   aria-label="More export formats"
                 >
                   <ChevronDown className="w-3.5 h-3.5" />
@@ -955,7 +945,7 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
                       className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs text-left rounded-lg hover:bg-[hsl(var(--color-muted))] text-[hsl(var(--color-foreground))] font-medium transition-colors"
                     >
                       <Download className="w-3.5 h-3.5 text-[hsl(var(--color-primary))]" />
-                      <span>{isZh ? '保存修改后 PDF (Ctrl+S)' : 'Save Edited PDF (Ctrl+S)'}</span>
+                      <span>{copy.saveEdited}</span>
                     </button>
                     <button
                       onClick={() => {
@@ -964,8 +954,8 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
                       }}
                       className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs text-left rounded-lg hover:bg-[hsl(var(--color-muted))] text-[hsl(var(--color-foreground))] font-medium transition-colors"
                     >
-                      <FileType className="w-3.5 h-3.5 text-blue-500" />
-                      <span>{isZh ? '导出为 Word (.docx)' : 'Export as Word (.docx)'}</span>
+                      <FileType className="w-3.5 h-3.5 text-primary" />
+                      <span>{copy.exportWord}</span>
                     </button>
                     <button
                       onClick={() => {
@@ -975,7 +965,7 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
                       className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs text-left rounded-lg hover:bg-[hsl(var(--color-muted))] text-[hsl(var(--color-foreground))] font-medium transition-colors"
                     >
                       <ImageIcon className="w-3.5 h-3.5 text-amber-500" />
-                      <span>{isZh ? '导出为图片包 (.zip)' : 'Export as Images (.zip)'}</span>
+                      <span>{copy.exportImages}</span>
                     </button>
                     {documents.length > 1 && (
                       <>
@@ -986,9 +976,7 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>
-                            {isZh
-                              ? `打包导出全部文档 (${documents.length}篇 .zip)`
-                              : `Export All Documents (${documents.length} files .zip)`}
+                            {copy.exportAll(documents.length)}
                           </span>
                         </button>
                       </>
@@ -1002,7 +990,7 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
                       className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs text-left rounded-lg hover:bg-[hsl(var(--color-muted))] text-[hsl(var(--color-foreground))] font-medium transition-colors"
                     >
                       <Printer className="w-3.5 h-3.5 text-zinc-400" />
-                      <span>{isZh ? '原生打印 (Ctrl+P)' : 'Native Print (Ctrl+P)'}</span>
+                      <span>{copy.nativePrint}</span>
                     </button>
                   </div>
                 )}
@@ -1025,10 +1013,10 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
             <Link
               href={`/${locale}`}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[hsl(var(--color-border))] text-xs font-medium text-[hsl(var(--color-muted-foreground))] hover:text-[hsl(var(--color-foreground))] hover:bg-[hsl(var(--color-muted))] transition-all"
-              title={isZh ? '切换到经典工具网格模式' : 'Classic Tool Grid View'}
+              title={copy.catalogTooltip}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
-              <span>{isZh ? '经典网格视图' : 'Classic Grid View'}</span>
+              <span>{copy.catalog}</span>
             </Link>
           )}
         </div>
@@ -1039,7 +1027,7 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
             <div className="flex items-center justify-between pb-2 mb-2 border-b border-[hsl(var(--color-border))]">
               <div className="flex items-center gap-1.5 text-xs font-bold text-[hsl(var(--color-foreground))]">
                 <History className="w-3.5 h-3.5 text-[hsl(var(--color-primary))]" />
-                <span>{isZh ? '操作历史时间线' : 'Operation Timeline'}</span>
+                <span>{copy.timeline}</span>
               </div>
               <button
                 onClick={() => setIsHistoryOpen(false)}
@@ -1052,14 +1040,14 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
               <div className="flex items-center justify-between p-2 rounded-xl text-xs bg-[hsl(var(--color-muted)/0.3)]">
                 <div className="flex items-center gap-2 truncate">
                   <FileText className="w-3.5 h-3.5 text-[hsl(var(--color-muted-foreground))] shrink-0" />
-                  <span className="truncate font-medium">{file.name} ({isZh ? '初始' : 'Original'})</span>
+                  <span className="truncate font-medium">{file.name} ({copy.original})</span>
                 </div>
                 {historyStack.length > 0 && (
                   <button
                     onClick={handleRevert}
                     className="text-[10px] text-[hsl(var(--color-primary))] font-semibold hover:underline"
                   >
-                    {isZh ? '还原' : 'Revert'}
+                    {copy.revert}
                   </button>
                 )}
               </div>
@@ -1104,7 +1092,7 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
                       ? 'bg-[hsl(var(--color-card))] text-[hsl(var(--color-primary))] border-[hsl(var(--color-border))] shadow-xs font-semibold'
                       : 'bg-transparent text-[hsl(var(--color-muted-foreground))] border-transparent hover:bg-[hsl(var(--color-card)/0.6)] hover:text-[hsl(var(--color-foreground))]'
                   }`}
-                  title={isZh ? `文档: ${doc.name}${isModified ? ' (已修改)' : ''}` : `Document: ${doc.name}${isModified ? ' (Modified)' : ''}`}
+                  title={copy.documentTab(doc.name, isModified)}
                 >
                   <FileText
                     className={`w-3.5 h-3.5 shrink-0 ${
@@ -1115,7 +1103,7 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
                   {isModified && (
                     <span
                       className="w-1.5 h-1.5 rounded-full bg-[hsl(var(--color-primary))] shrink-0"
-                      title={isZh ? '有尚未保存的修改' : 'Unsaved changes'}
+                      title={copy.unsaved}
                     />
                   )}
                   <button
@@ -1138,10 +1126,10 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
               type="button"
               onClick={() => multiFileInputRef.current?.click()}
               className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-dashed border-[hsl(var(--color-border))] hover:border-[hsl(var(--color-primary))] hover:bg-[hsl(var(--color-primary)/0.08)] text-[hsl(var(--color-muted-foreground))] hover:text-[hsl(var(--color-primary))] text-xs font-medium transition-all"
-              title={isZh ? '打开或导入更多 PDF (支持多选)' : 'Open or import more PDFs (multi-select)'}
+              title={copy.importTooltip}
             >
               <Plus className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">{isZh ? '导入更多 PDF' : 'Import More PDFs'}</span>
+              <span className="hidden sm:inline">{copy.importMore}</span>
             </button>
             <input
               ref={multiFileInputRef}
@@ -1158,7 +1146,7 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
             />
             {documents.length > 1 && (
               <span className="text-[10px] font-medium text-[hsl(var(--color-muted-foreground))] px-1.5 py-0.5 rounded bg-[hsl(var(--color-muted))]">
-                {isZh ? `共 ${documents.length} 个文档` : `${documents.length} Documents`}
+                {copy.documentCount(documents.length)}
               </span>
             )}
           </div>
@@ -1185,7 +1173,7 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
               <iframe
                 ref={iframeRef}
                 onLoad={attachIframeListener}
-                src={withBasePath(`/pdfjs-viewer/viewer.html?file=${encodeURIComponent(pdfUrl)}`)}
+                src={withBasePath(`/pdfjs-viewer/viewer.html?file=${encodeURIComponent(pdfUrl)}#locale=${encodeURIComponent(validLocale === 'pt' ? 'pt-BR' : validLocale)}`)}
                 className="w-full h-full border-0 absolute inset-0"
                 title={file.name}
               />
@@ -1196,8 +1184,8 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
                   <div className="flex flex-col items-center gap-3 p-6 rounded-2xl bg-[hsl(var(--color-card)/0.95)] border border-[hsl(var(--color-border))] shadow-2xl">
                     <Loader2 className="w-8 h-8 text-[hsl(var(--color-primary))] animate-spin" />
                     <div className="text-center">
-                      <p className="text-xs font-bold text-[hsl(var(--color-foreground))]">{isZh ? '正在就地处理文档...' : 'Processing document in-place...'}</p>
-                      <p className="text-[10px] text-[hsl(var(--color-muted-foreground))] mt-0.5">{isZh ? '100% 浏览器内存安全运行，零网络上传' : '100% Client-side safe, zero network upload'}</p>
+                      <p className="text-xs font-bold text-[hsl(var(--color-foreground))]">{copy.processing}</p>
+                      <p className="text-[10px] text-[hsl(var(--color-muted-foreground))] mt-0.5">{copy.processingLocal}</p>
                     </div>
                   </div>
                 </div>
@@ -1232,18 +1220,16 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
               }}
             />
 
-            <div className="max-w-md w-full p-8 rounded-3xl border-2 border-dashed border-[hsl(var(--color-border))] bg-[hsl(var(--color-card)/0.4)] backdrop-blur-md flex flex-col items-center shadow-xl hover:border-[hsl(var(--color-primary))] transition-all duration-300 group">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[hsl(var(--color-primary)/0.2)] to-[hsl(var(--color-accent))] text-[hsl(var(--color-primary))] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <div className="max-w-md w-full p-8 rounded-2xl border border-dashed bg-card flex flex-col items-center hover:border-primary/50 transition-colors">
+              <div className="size-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4">
                 <Upload className="w-8 h-8" />
               </div>
 
               <h2 className="text-xl font-bold text-[hsl(var(--color-foreground))] mb-2">
-                {isZh ? '导入 PDF 开启 Studio 工作台' : 'Import PDF to Launch Studio Workspace'}
+                {copy.openTitle}
               </h2>
               <p className="text-xs text-[hsl(var(--color-muted-foreground))] mb-6 leading-relaxed">
-                {isZh
-                  ? '无需在不同工具页面反复跳转和重新上传。在单一视图中就地旋转、加水印、压缩、签名、提取页面，一气呵成。'
-                  : 'No more jumping between tools or re-uploading. Rotate, watermark, compress, sign, and organize pages seamlessly in a single in-place view.'}
+                {copy.openDescription}
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 w-full">
@@ -1251,10 +1237,10 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
                   variant="primary"
                   size="md"
                   onClick={() => fileInputRef.current?.click()}
-                  className="flex-1 gap-2 shadow-lg shadow-[hsl(var(--color-primary)/0.2)] text-xs font-semibold py-2.5"
+                  className="flex-1 gap-2 text-sm font-semibold py-2.5"
                 >
                   <FileText className="w-4 h-4" />
-                  <span>{isZh ? '选择 PDF 文件 (支持多选)' : 'Select PDF Files (Multi-Select)'}</span>
+                  <span>{copy.openButton}</span>
                 </Button>
 
                 <Link
@@ -1262,17 +1248,11 @@ export const PDFStudio: React.FC<PDFStudioProps> = ({
                   className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-[hsl(var(--color-border))] text-xs font-semibold text-[hsl(var(--color-muted-foreground))] hover:text-[hsl(var(--color-foreground))] hover:bg-[hsl(var(--color-muted))] transition-all"
                 >
                   <LayoutGrid className="w-4 h-4" />
-                  <span>{isZh ? '返回所有工具' : 'Back to All Tools'}</span>
+                  <span>{copy.backTools}</span>
                 </Link>
               </div>
 
-              <div className="mt-6 flex items-center gap-4 text-[11px] text-[hsl(var(--color-muted-foreground)/0.7)]">
-                <span>{isZh ? '支持拖拽多个 PDF 至此' : 'Drag & drop multiple PDFs here'}</span>
-                <span>•</span>
-                <span>{isZh ? '全本地纯离线处理' : '100% Offline & Private'}</span>
-                <span>•</span>
-                <span>{isZh ? '多标签快速切换' : 'Multi-Tab Document Switch'}</span>
-              </div>
+              <p className="mt-4 text-xs text-muted-foreground">{copy.drop}</p>
             </div>
           </div>
         )}

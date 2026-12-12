@@ -2818,7 +2818,7 @@ export const toolContentPt: Record<string, ToolContent> = {
       "PDF interativo",
       "dependências de campos"
     ],
-    "description": "\n        <p>O Designer de Lógica de Formulário Interativo é uma ferramenta pioneira que preenche uma enorme lacuna nos recursos do PDF: a criação de campos ativos e responsivos em vez de formulários planos e estáticos.</p>\n        <p>Por meio de nossa tela visual com \"nós de glassmorphism brilhantes\" (construídos em React Flow), os campos de formulário são representados como módulos conectados. Você pode arrastar links para definir relações: por exemplo, quando uma caixa de seleção é marcada ➜ ativar uma entrada de texto ➜ autocalcular valores e atualizar um campo total.</p>\n        <p>Depois de projetado, o mecanismo AcroJS compila a lógica em Acrobat JavaScript oficial e a injeta nos dicionários '/AA' (Ações Adicionais) do AcroForm. Os comportamentos interativos são executados nativamente em qualquer leitor de PDF padrão.</p>\n      ",
+    "description": "\n        <p>O Designer de Lógica de Formulário Interativo é uma ferramenta pioneira que preenche uma enorme lacuna nos recursos do PDF: a criação de campos ativos e responsivos em vez de formulários planos e estáticos.</p>\n        <p>Por meio de nossa tela visual com \"nós de glassmorphism brilhantes\" (construídos em React Flow), os campos de formulário são representados como módulos conectados. Você pode arrastar links para definir relações: por exemplo, quando uma caixa de seleção é marcada ➜ ativar uma entrada de texto ➜ autocalcular valores e atualizar um campo total.</p>\n        <p>Depois de projetado, o mecanismo AcroJS compila a lógica em JavaScript oficial e a injeta nos dicionários '/AA' (Ações Adicionais) do AcroForm. Os comportamentos interativos são executados nativamente em qualquer leitor de PDF padrão.</p>\n      ",
     "howToUse": [
       {
         "step": 1,
@@ -2860,7 +2860,7 @@ export const toolContentPt: Record<string, ToolContent> = {
       },
       {
         "question": "Essa lógica funcionará em qualquer leitor de PDF?",
-        "answer": "Ela funciona em todos os leitores de PDF que estejam em conformidade com os padrões da Adobe e que suportem Acrobat JavaScript (como Adobe Acrobat Reader, Foxit Reader e os principais navegadores). Leitores móveis minimalistas podem suportar apenas ações básicas."
+        "answer": "O suporte às regras depende do leitor de PDF e da execução de JavaScript. Leitores móveis minimalistas podem suportar apenas ações básicas."
       },
       {
         "question": "Isso afeta a impressão em papel?",
@@ -3153,7 +3153,7 @@ export const toolContentPt: Record<string, ToolContent> = {
     "faq": [
       {
         "question": "What are page labels vs page numbers?",
-        "answer": "Ordinary page numbers are visual text blocks rendered directly on the paper canvas (visible when printed). Page labels, however, are structural metadata injected into the PDF catalog. They control what is displayed underneath thumbnails and in the page lookup box inside software like Adobe Acrobat or Apple Preview."
+        "answer": "Os números de página fazem parte do conteúdo visível e aparecem na impressão. Os rótulos são metadados usados pelo leitor de PDF nas miniaturas e na busca por página."
       },
       {
         "question": "What happens if I leave the Page Range empty?",
@@ -4626,7 +4626,7 @@ export const toolContentPt: Record<string, ToolContent> = {
       },
       {
         "question": "Can standard hand-writing pens write in the scratchpad?",
-        "answer": "Yes. The new PDF pages are compiled natively. Popular tablet note-taking applications like Goodnotes, Notability, Xodo, and Acrobat can write, highlight, and doodle directly in the new grid space."
+        "answer": "Sim. Você pode escrever, destacar e desenhar no espaço em grade com um leitor de PDF que ofereça ferramentas de anotação."
       },
       {
         "question": "Are grid lines dark and distracting?",
@@ -5598,15 +5598,15 @@ export const toolContentPt: Record<string, ToolContent> = {
   },
   "psd-to-pdf": {
     "title": "Converter PSD para PDF",
-    "metaDescription": "Converta arquivos Adobe Photoshop (PSD) para o formato PDF. Suporta vários arquivos e preserva a qualidade da imagem.",
+    "metaDescription": "Converta arquivos PSD para o formato PDF. Suporta vários arquivos e preserva a qualidade da imagem.",
     "keywords": [
       "psd para pdf",
       "converter psd",
       "photoshop para pdf",
       "conversor psd",
-      "adobe psd para pdf"
+      "psd para pdf"
     ],
-    "description": "\n      <p>A ferramenta PSD para PDF converte arquivos do Adobe Photoshop (PSD) em documentos PDF. Esta ferramenta permite visualizar e compartilhar layouts em PSD sem a necessidade de ter o Photoshop instalado.</p>\n      <p>Você pode converter vários arquivos PSD de uma vez e combiná-los em um único documento PDF. A ferramenta processa cada arquivo PSD, renderizando as camadas visíveis em páginas PDF de alta qualidade.</p>\n      <p>Toda a conversão acontece localmente no seu navegador, garantindo que seus designs permaneçam privados e seguros.</p>\n    ",
+    "description": "\n      <p>A ferramenta PSD para PDF converte arquivos do PSD em documentos PDF. Esta ferramenta permite visualizar e compartilhar layouts em PSD sem a necessidade de ter o Photoshop instalado.</p>\n      <p>Você pode converter vários arquivos PSD de uma vez e combiná-los em um único documento PDF. A ferramenta processa cada arquivo PSD, renderizando as camadas visíveis em páginas PDF de alta qualidade.</p>\n      <p>Toda a conversão acontece localmente no seu navegador, garantindo que seus designs permaneçam privados e seguros.</p>\n    ",
     "howToUse": [
       {
         "step": 1,
@@ -5644,7 +5644,7 @@ export const toolContentPt: Record<string, ToolContent> = {
     "faq": [
       {
         "question": "Preciso do Photoshop instalado?",
-        "answer": "Não, esta ferramenta funciona totalmente no seu navegador sem a necessidade do Adobe Photoshop."
+        "answer": "A conversão é feita diretamente no navegador."
       },
       {
         "question": "As camadas são preservadas?",

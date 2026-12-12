@@ -27,7 +27,6 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [searchIndex, setSearchIndex] = useState<{ locale: Locale; tools: Record<string, { title: string; description: string }> }>();
   const localizedTools = searchIndex?.locale === locale ? searchIndex.tools : undefined;
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -52,15 +51,6 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
 
     return () => { active = false; };
   }, [isSearchOpen, locale, searchIndex?.locale]);
-
-  // Handle scroll effect
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   // Handle search query changes
   useEffect(() => {
@@ -160,23 +150,17 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
   };
 
   const navItems = [
-    { href: `/${locale}`, label: t('navigation.home') },
     { href: `/${locale}/studio`, label: 'Studio' },
     { href: `/${locale}/tools`, label: t('navigation.tools') },
     { href: `/${locale}/workflow`, label: t('navigation.workflow') || 'Workflow' },
-    { href: `/${locale}/about`, label: t('navigation.about') },
-    { href: `/${locale}/faq`, label: t('navigation.faq') },
   ];
 
   return (
     <header
-      className={`fixed top-0 z-50 w-full transition-all duration-300 ${scrolled
-        ? 'bg-[hsl(var(--color-background))]/80 backdrop-blur-md border-b border-[hsl(var(--color-border))/0.5] shadow-sm'
-        : 'bg-transparent border-transparent'
-        }`}
+      className="fixed top-0 z-50 w-full border-b bg-card"
       role="banner"
     >
-      <div className="container mx-auto px-4">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex h-20 items-center justify-between">
           {/* Logo and Brand */}
           <div className="flex flex-1 items-center gap-2">
@@ -185,9 +169,9 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
               className="group flex items-center gap-2.5 text-xl font-bold text-[hsl(var(--color-foreground))] hover:opacity-90 transition-opacity"
               aria-label={`${t('brand')} - ${t('navigation.home')}`}
             >
-              <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[hsl(var(--color-primary))] to-[hsl(var(--color-accent))] shadow-lg shadow-primary/25 transition-transform group-hover:scale-105">
+              <div className="relative flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                 <svg
-                  className="h-5 w-5 text-white"
+                  className="h-5 w-5"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -207,10 +191,10 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
 
           {/* Desktop Navigation */}
           <nav
-            className={`hidden md:flex items-center gap-1 rounded-full border border-[hsl(var(--color-border))/0.4] bg-[hsl(var(--color-background))/0.5] p-1.5 backdrop-blur-sm shadow-sm transition-all duration-300 ${isSearchOpen ? 'opacity-0 translate-y-[-10px] pointer-events-none' : 'opacity-100 translate-y-0'
+            className={`hidden md:flex items-center gap-2 transition-opacity ${isSearchOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
               }`}
             role="navigation"
-            aria-label="Main navigation"
+            aria-label={t('navigation.tools')}
           >
             {navItems.map((item) => {
               const isStudio = item.href.endsWith('/studio');
@@ -221,22 +205,17 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
                   className={`px-4 py-1.5 text-sm font-medium rounded-full transition-all inline-flex items-center gap-1.5 ${
                     isStudio
                       ? 'text-[hsl(var(--color-primary))] hover:bg-[hsl(var(--color-primary)/0.1)]'
-                      : 'text-[hsl(var(--color-muted-foreground))] hover:text-[hsl(var(--color-foreground))] hover:bg-[hsl(var(--color-muted))/0.5]'
+                      : 'text-[hsl(var(--color-muted-foreground))] hover:text-[hsl(var(--color-foreground))] hover:bg-muted'
                   }`}
                 >
                   <span>{item.label}</span>
-                  {isStudio && (
-                    <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[hsl(var(--color-primary))] text-white leading-none">
-                      NEW
-                    </span>
-                  )}
                 </Link>
               );
             })}
           </nav>
 
           {/* Right side actions */}
-          <div className="flex flex-1 items-center justify-end gap-3">
+          <div className="flex flex-1 items-center justify-end gap-1 sm:gap-3">
             {/* Search */}
             {showSearch && (
               <div className="relative" ref={searchContainerRef}>
@@ -252,14 +231,14 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
                         onKeyDown={handleKeyDown}
                         placeholder={t('search.placeholder') || 'Search tools...'}
                         className="w-full pl-10 pr-10 py-2.5 text-sm rounded-xl border border-[hsl(var(--color-border))] bg-[hsl(var(--color-background))] shadow-lg focus:outline-none focus:ring-2 focus:ring-[hsl(var(--color-primary))]"
-                        aria-label="Search tools"
+                        aria-label={t('search.placeholder')}
                         autoComplete="off"
                       />
                       <Button
                         variant="ghost"
                         size="sm"
                         onClick={handleSearchToggle}
-                        aria-label="Close search"
+                        aria-label={t('buttons.close')}
                         className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 p-0 hover:bg-transparent"
                       >
                         <X className="h-4 w-4 text-[hsl(var(--color-muted-foreground))]" aria-hidden="true" />
@@ -312,11 +291,10 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
                     variant="ghost"
                     size="sm"
                     onClick={handleSearchToggle}
-                    aria-label="Open search"
+                    aria-label={t('search.placeholder')}
                     className="relative text-[hsl(var(--color-muted-foreground))] hover:text-[hsl(var(--color-foreground))]"
                   >
                     <Search className="h-5 w-5" aria-hidden="true" />
-                    <span className="ml-2 hidden lg:inline-block text-xs text-[hsl(var(--color-muted-foreground))/0.5] border border-[hsl(var(--color-border))] rounded px-1.5 py-0.5">⌘K</span>
                   </Button>
                 )}
               </div>
@@ -359,7 +337,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
               size="sm"
               className="md:hidden"
               onClick={handleMobileMenuToggle}
-              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-label={t('navigation.tools')}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-menu"
             >
@@ -378,7 +356,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
             id="mobile-menu"
             className="md:hidden py-4 border-t border-[hsl(var(--color-border))] bg-[hsl(var(--color-background))] backdrop-blur-xl shadow-lg"
             role="navigation"
-            aria-label="Mobile navigation"
+            aria-label={t('navigation.tools')}
           >
             <ul className="flex flex-col gap-2 p-2">
               {navItems.map((item) => {
@@ -395,11 +373,6 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       <span>{item.label}</span>
-                      {isStudio && (
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[hsl(var(--color-primary))] text-white">
-                          NEW
-                        </span>
-                      )}
                     </Link>
                   </li>
                 );

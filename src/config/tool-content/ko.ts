@@ -3284,7 +3284,7 @@ export const toolContentKo: Record<string, ToolContent> = {
   },
   "form-logic-designer": {
     "title": "폼 로직 디자인",
-    "metaDescription": "글래스모피즘 노드 캔버스를 사용하여 대화형 로직을 설계하고 Acrobat JavaScript 코드를 PDF 양식에 주입합니다.",
+    "metaDescription": "글래스모피즘 노드 캔버스를 사용하여 대화형 로직을 설계하고 JavaScript 코드를 PDF 양식에 주입합니다.",
     "keywords": [
       "PDF 양식 로직",
       "AcroJS 주입",
@@ -3292,7 +3292,7 @@ export const toolContentKo: Record<string, ToolContent> = {
       "대화형 PDF",
       "필드 종속성"
     ],
-    "description": "\n        <p>프로그래밍 가능 PDF 양식 로직 디자이너는 기존의 정적인 양식 대신 활성화된 동적 필드를 생성하여 PDF 기능의 큰 공백을 메우는 혁신적인 도구입니다.</p>\n        <p>React Flow를 기반으로 구축된 \"글래스모피즘 발광 노드\" 비주얼 캔버스를 통해 PDF 양식 필드가 대화형 노드로 변환됩니다. 드래그 앤 드롭으로 선을 연결하여 트리거 조건과 동작(예: 체크박스가 선택되면 ➜ 비활성화된 입력 상자 활성화 ➜ 총 금액 자동 계산 및 입력)을 정의할 수 있습니다.</p>\n        <p>설계가 완료되면 AcroJS 엔진이 로직을 표준 Acrobat JavaScript로 컴파일하여 PDF의 대화형 양식 사전인 '/AA'에 주입합니다. 이에 따라 모든 표준 PDF 뷰어에서 연동 로직이 기본적으로 실행됩니다.</p>\n      ",
+    "description": "\n        <p>프로그래밍 가능 PDF 양식 로직 디자이너는 기존의 정적인 양식 대신 활성화된 동적 필드를 생성하여 PDF 기능의 큰 공백을 메우는 혁신적인 도구입니다.</p>\n        <p>React Flow를 기반으로 구축된 \"글래스모피즘 발광 노드\" 비주얼 캔버스를 통해 PDF 양식 필드가 대화형 노드로 변환됩니다. 드래그 앤 드롭으로 선을 연결하여 트리거 조건과 동작(예: 체크박스가 선택되면 ➜ 비활성화된 입력 상자 활성화 ➜ 총 금액 자동 계산 및 입력)을 정의할 수 있습니다.</p>\n        <p>설계가 완료되면 AcroJS 엔진이 로직을 표준 JavaScript로 컴파일하여 PDF의 대화형 양식 사전인 '/AA'에 주입합니다. 이에 따라 모든 표준 PDF 뷰어에서 연동 로직이 기본적으로 실행됩니다.</p>\n      ",
     "howToUse": [
       {
         "step": 1,
@@ -3334,7 +3334,7 @@ export const toolContentKo: Record<string, ToolContent> = {
       },
       {
         "question": "이 연동 로직이 모든 PDF 뷰어에서 실행되나요?",
-        "answer": "Adobe PDF 표준을 준수하고 Acrobat JavaScript를 지원하는 뷰어(예: Adobe Acrobat Reader, Foxit Reader, Chrome/Edge 브라우저 내장 리더 등)라면 모두 실행됩니다. 모바일 기기의 일부 경량 뷰어에서는 지원이 제한될 수 있습니다."
+        "answer": "PDF 표준을 준수하고 JavaScript를 지원하는 뷰어(예: PDF, Foxit Reader, Chrome/Edge 브라우저 내장 리더 등)라면 모두 실행됩니다. 모바일 기기의 일부 경량 뷰어에서는 지원이 제한될 수 있습니다."
       },
       {
         "question": "PDF 인쇄에 영향을 미치나요?",
@@ -3628,7 +3628,7 @@ export const toolContentKo: Record<string, ToolContent> = {
     "faq": [
       {
         "question": "What are page labels vs page numbers?",
-        "answer": "Ordinary page numbers are visual text blocks rendered directly on the paper canvas (visible when printed). Page labels, however, are structural metadata injected into the PDF catalog. They control what is displayed underneath thumbnails and in the page lookup box inside software like Adobe Acrobat or Apple Preview."
+        "answer": "Ordinary page numbers are visual text blocks rendered directly on the paper canvas (visible when printed). Page labels, however, are structural metadata injected into the PDF catalog. They control what is displayed underneath thumbnails and in the page lookup box inside software like PDF or Apple Preview."
       },
       {
         "question": "What happens if I leave the Page Range empty?",
@@ -5104,7 +5104,7 @@ export const toolContentKo: Record<string, ToolContent> = {
       },
       {
         "question": "Can standard hand-writing pens write in the scratchpad?",
-        "answer": "Yes. The new PDF pages are compiled natively. Popular tablet note-taking applications like Goodnotes, Notability, Xodo, and Acrobat can write, highlight, and doodle directly in the new grid space."
+        "answer": "Sim. Você pode escrever, destacar e desenhar no espaço em grade com um leitor de PDF que ofereça ferramentas de anotação."
       },
       {
         "question": "Are grid lines dark and distracting?",
@@ -5173,15 +5173,15 @@ export const toolContentKo: Record<string, ToolContent> = {
   },
   "psd-to-pdf": {
     "title": "PSD PDF 변환",
-    "metaDescription": "Adobe Photoshop (PSD) 파일을 PDF 형식으로 변환합니다. 여러 파일 변환을 지원하며 이미지 품질을 보존합니다.",
+    "metaDescription": "PSD 파일을 PDF 형식으로 변환합니다. 여러 파일 변환을 지원하며 이미지 품질을 보존합니다.",
     "keywords": [
       "psd pdf 변환",
       "psd 변환",
       "포토샵 pdf 변환",
       "psd 변환기",
-      "adobe psd pdf 변환"
+      "psd pdf 변환"
     ],
-    "description": "\n      <p>PSD PDF 변환 도구는 Adobe Photoshop(PSD) 파일을 PDF 문서로 변환합니다. Photoshop이 설치되어 있지 않아도 PSD 디자인을 확인하고 공유할 수 있습니다.</p>\n      <p>여러 PSD 파일을 한 번에 변환하여 단일 PDF 문서로 병합할 수 있습니다. 각 PSD 파일을 처리하여 표시되는 레이어를 고품질 PDF 페이지로 렌더링합니다.</p>\n      <p>모든 변환은 브라우저 내에서 로컬로 실행되므로 디자인이 외부로 유출되지 않고 안전하게 보호됩니다.</p>\n    ",
+    "description": "\n      <p>PSD PDF 변환 도구는 PSD(PSD) 파일을 PDF 문서로 변환합니다. Photoshop이 설치되어 있지 않아도 PSD 디자인을 확인하고 공유할 수 있습니다.</p>\n      <p>여러 PSD 파일을 한 번에 변환하여 단일 PDF 문서로 병합할 수 있습니다. 각 PSD 파일을 처리하여 표시되는 레이어를 고품질 PDF 페이지로 렌더링합니다.</p>\n      <p>모든 변환은 브라우저 내에서 로컬로 실행되므로 디자인이 외부로 유출되지 않고 안전하게 보호됩니다.</p>\n    ",
     "howToUse": [
       {
         "step": 1,
@@ -5219,7 +5219,7 @@ export const toolContentKo: Record<string, ToolContent> = {
     "faq": [
       {
         "question": "Photoshop이 설치되어 있어야 하나요?",
-        "answer": "아니요, 이 도구는 Adobe Photoshop 없이도 웹 브라우저에서 완전히 작동합니다."
+        "answer": "아니요, 이 도구는 PSD 없이도 웹 브라우저에서 완전히 작동합니다."
       },
       {
         "question": "레이어가 보존되나요?",
@@ -7703,7 +7703,7 @@ export const toolContentKo: Record<string, ToolContent> = {
       },
       {
         "question": "제가 올린 PDF에선 레이어가 감지되지 않습니다.",
-        "answer": "모든 PDF 파일에 레이어가 심어져 있는 것은 아닙니다. 설계용 캐드 프로그램이나 전문 벡터 일러스트레이터(Adobe Illustrator 등)에서 레이어 정보를 담아 출력한 PDF 파일에만 OCG 레이어가 존재합니다."
+        "answer": "모든 PDF 파일에 레이어가 심어져 있는 것은 아닙니다. 설계용 캐드 프로그램이나 전문 벡터 일러스트레이터(PDF 등)에서 레이어 정보를 담아 출력한 PDF 파일에만 OCG 레이어가 존재합니다."
       },
       {
         "question": "레이어 설정을 변경하면 원본 개체 데이터가 유실되나요?",

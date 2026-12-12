@@ -1,6 +1,6 @@
 import type { Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { localeConfig, type Locale, locales } from '@/lib/i18n/config';
 import { fontVariablesFor } from '@/lib/fonts';
@@ -20,8 +20,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0f172a' },
+    { media: '(prefers-color-scheme: light)', color: '#f7f5ef' },
+    { media: '(prefers-color-scheme: dark)', color: '#161d19' },
   ],
 };
 
@@ -43,7 +43,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   // Get messages for the locale
-  const messages = await getMessages();
+  const [messages, t] = await Promise.all([getMessages(), getTranslations('common.navigation')]);
 
   // Get direction for the locale
   const direction = localeConfig[locale as Locale]?.direction || 'ltr';
@@ -51,7 +51,7 @@ export default async function LocaleLayout({
   return (
     <NextIntlClientProvider messages={messages}>
       <div lang={locale} dir={direction} className={`${fontVariablesFor(direction)} min-h-screen bg-background text-foreground antialiased font-sans`}>
-        <SkipLink targetId="main-content">Skip to main content</SkipLink>
+        <SkipLink targetId="main-content">{t('skipToContent')}</SkipLink>
         {children}
       </div>
     </NextIntlClientProvider>

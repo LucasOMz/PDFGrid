@@ -2,36 +2,36 @@
 
 /* PDFGrid Design System - CSS Variables for Theming */
 :root {
-  /* Primary Colors - Deep Blue/Indigo for trust and modern tech feel */
-  --color-primary: 226 71% 55%; /* #3b82f6 - slightly more vibrant */
+  /* Primary Colors */
+  --color-primary: 159 37% 25%;
   --color-primary-foreground: 0 0% 100%;
-  --color-primary-hover: 226 71% 45%;
+  --color-primary-hover: 159 38% 19%;
   
-  /* Secondary Colors - Slate for neutral elements */
-  --color-secondary: 215 20% 90%;
-  --color-secondary-foreground: 215 25% 15%;
-  --color-secondary-hover: 215 20% 80%;
+  /* Secondary Colors */
+  --color-secondary: 40 15% 90%;
+  --color-secondary-foreground: 155 20% 15%;
+  --color-secondary-hover: 43 14% 85%;
   
-  /* Accent Colors - Teal/Cyan for highlights */
-  --color-accent: 172 66% 50%;
+  /* Accent Colors */
+  --color-accent: 38 32% 37%;
   --color-accent-foreground: 0 0% 100%;
   
   /* Background Colors */
-  --color-background: 210 40% 98%; /* Slightly off-white for depth */
-  --color-foreground: 222 47% 11%;
+  --color-background: 43 24% 96%;
+  --color-foreground: 156 20% 14%;
   
   /* Muted Colors */
-  --color-muted: 210 40% 96%;
-  --color-muted-foreground: 215 16% 47%;
+  --color-muted: 45 21% 93%;
+  --color-muted-foreground: 154 10% 35%;
   
   /* Card Colors */
-  --color-card: 0 0% 100%;
-  --color-card-foreground: 222 47% 11%;
+  --color-card: 45 33% 99%;
+  --color-card-foreground: 156 20% 14%;
   
   /* Border Colors */
-  --color-border: 214 32% 91%;
-  --color-input: 214 32% 91%;
-  --color-ring: 226 71% 55%;
+  --color-border: 42 15% 85%;
+  --color-input: 42 15% 85%;
+  --color-ring: 159 37% 25%;
   
   /* Destructive Colors */
   --color-destructive: 0 84% 60%;
@@ -81,29 +81,29 @@
 /* Dark Mode Theme */
 .dark {
   color-scheme: dark;
-  --color-primary: 226 71% 60%;
-  --color-primary-foreground: 222 47% 11%;
-  --color-primary-hover: 226 71% 70%;
+  --color-primary: 157 35% 64%;
+  --color-primary-foreground: 155 29% 12%;
+  --color-primary-hover: 157 35% 72%;
   
-  --color-secondary: 215 20% 20%;
-  --color-secondary-foreground: 210 40% 98%;
-  --color-secondary-hover: 215 20% 30%;
+  --color-secondary: 151 11% 22%;
+  --color-secondary-foreground: 45 19% 93%;
+  --color-secondary-hover: 151 11% 28%;
   
-  --color-accent: 172 66% 50%;
-  --color-accent-foreground: 222 47% 11%;
+  --color-accent: 39 39% 69%;
+  --color-accent-foreground: 155 29% 12%;
   
-  --color-background: 222 47% 7%; /* Darker background for more contrast */
-  --color-foreground: 210 40% 98%;
+  --color-background: 150 12% 10%;
+  --color-foreground: 45 19% 94%;
   
-  --color-muted: 217 33% 13%;
-  --color-muted-foreground: 215 20% 65%;
+  --color-muted: 148 10% 16%;
+  --color-muted-foreground: 144 9% 68%;
   
-  --color-card: 222 47% 10%;
-  --color-card-foreground: 210 40% 98%;
+  --color-card: 150 10% 14%;
+  --color-card-foreground: 45 19% 94%;
   
-  --color-border: 217 33% 15%;
-  --color-input: 217 33% 15%;
-  --color-ring: 226 71% 60%;
+  --color-border: 150 9% 25%;
+  --color-input: 150 9% 25%;
+  --color-ring: 157 35% 64%;
 }
 
 /* Base Styles */
@@ -131,7 +131,7 @@ select option {
 }
 
 /* Utility Classes using CSS Variables */
-@theme {
+@theme inline {
   /* Colors */
   --color-primary: hsl(var(--color-primary));
   --color-primary-foreground: hsl(var(--color-primary-foreground));
@@ -233,10 +233,7 @@ select option {
 
 /* Gradient Text */
 .text-gradient {
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-image: linear-gradient(to right, hsl(var(--color-primary)), hsl(var(--color-accent)));
+  color: hsl(var(--color-primary));
 }
 
 /* Screen reader only utility */

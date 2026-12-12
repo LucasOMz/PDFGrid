@@ -828,10 +828,10 @@ export const toolContentId: Record<string, ToolContent> = {
 
   'psd-to-pdf': {
     title: 'PSD ke PDF',
-    metaDescription: 'Konversi file Adobe Photoshop (PSD) ke format PDF. Mendukung beberapa file sekaligus dan mempertahankan kualitas gambar.',
-    keywords: ['psd ke pdf', 'konversi psd', 'photoshop ke pdf', 'konverter psd', 'adobe psd ke pdf'],
+    metaDescription: 'Konversi file PSD ke format PDF. Mendukung beberapa file sekaligus dan mempertahankan kualitas gambar.',
+    keywords: ['psd ke pdf', 'konversi psd', 'photoshop ke pdf', 'konverter psd', 'psd ke pdf'],
     description: `
-      <p>PSD ke PDF mengonversi file Adobe Photoshop (PSD) menjadi dokumen PDF. Alat ini memungkinkan Anda melihat dan membagikan desain PSD tanpa perlu menginstal program Photoshop.</p>
+      <p>PSD ke PDF mengonversi file PSD menjadi dokumen PDF. Alat ini memungkinkan Anda melihat dan membagikan desain PSD tanpa perlu menginstal program Photoshop.</p>
       <p>Anda dapat mengonversi beberapa file PSD sekaligus dan menggabungkannya menjadi satu dokumen PDF. Alat ini memproses setiap file PSD, merender lapisan (layer) yang terlihat ke dalam halaman PDF berkualitas tinggi.</p>
       <p>Semua konversi terjadi secara lokal di browser Anda, memastikan desain Anda tetap privat dan aman.</p>
     `,
@@ -846,7 +846,7 @@ export const toolContentId: Record<string, ToolContent> = {
       { title: 'Persiapan Cetak', description: 'Konversi desain ke dalam bentuk PDF untuk keperluan pencetakan.', icon: 'printer' },
     ],
     faq: [
-      { question: 'Apakah saya perlu menginstal Photoshop?', answer: 'Tidak, alat ini berfungsi sepenuhnya di browser Anda tanpa memerlukan Adobe Photoshop.' },
+      { question: 'Apakah saya perlu menginstal Photoshop?', answer: 'Tidak, alat ini berfungsi sepenuhnya di browser Anda tanpa memerlukan PSD.' },
       { question: 'Apakah lapisan (layer) dipertahankan?', answer: 'Alat ini merender file PSD berdasarkan status tampilannya saat ini (gambar komposit). Lapisan (layer) individu akan diratakan (flattened) di dalam PDF.' },
       { question: 'Berapa ukuran file maksimum?', answer: 'Anda dapat mengunggah file hingga 100MB per file. File PSD berukuran besar mungkin memerlukan waktu lebih lama untuk diproses.' },
     ],
@@ -2623,7 +2623,7 @@ export const toolContentId: Record<string, ToolContent> = {
         "PDF interaktif",
         "dependensi bidang"
     ],
-    "description": "\n        <p>Desainer Logika Formulir Interaktif adalah alat pelopor yang mengisi celah besar dalam kemampuan PDF: membuat bidang aktif dan responsif, bukan formulir yang datar dan statis.</p>\n        <p>Melalui kanvas visual kami yang menampilkan \"simpul glassmorphism menyala\" (dibangun di atas React Flow), bidang formulir direpresentasikan sebagai modul yang terhubung. Anda dapat menyeret tautan untuk menentukan hubungan: misal, saat kotak centang dicentang ➜ aktifkan input teks ➜ hitung nilai secara otomatis dan perbarui bidang total.</p>\n        <p>Setelah dirancang, mesin AcroJS menyusun logika tersebut ke dalam Acrobat JavaScript resmi dan menginjeksikannya ke dalam kamus '/AA' (Tindakan Tambahan) dari AcroForm. Perilaku interaktif tersebut kemudian dijalankan secara asli di dalam pembaca PDF standar apa pun.</p>\n      ",
+    "description": "\n        <p>Desainer Logika Formulir Interaktif adalah alat pelopor yang mengisi celah besar dalam kemampuan PDF: membuat bidang aktif dan responsif, bukan formulir yang datar dan statis.</p>\n        <p>Melalui kanvas visual kami yang menampilkan \"simpul glassmorphism menyala\" (dibangun di atas React Flow), bidang formulir direpresentasikan sebagai modul yang terhubung. Anda dapat menyeret tautan untuk menentukan hubungan: misal, saat kotak centang dicentang ➜ aktifkan input teks ➜ hitung nilai secara otomatis dan perbarui bidang total.</p>\n        <p>Setelah dirancang, mesin AcroJS menyusun logika tersebut ke dalam JavaScript resmi dan menginjeksikannya ke dalam kamus '/AA' (Tindakan Tambahan) dari AcroForm. Perilaku interaktif tersebut kemudian dijalankan secara asli di dalam pembaca PDF standar apa pun.</p>\n      ",
     "howToUse": [
         {
             "step": 1,
@@ -2665,7 +2665,7 @@ export const toolContentId: Record<string, ToolContent> = {
         },
         {
             "question": "Apakah logika ini akan berjalan di semua pembaca PDF?",
-            "answer": "Ini berjalan pada semua pembaca PDF yang mematuhi standar Adobe PDF dan mendukung Acrobat JavaScript (seperti Adobe Acrobat Reader, Foxit Reader, dan peramban web utama). Pembaca seluler minimalis mungkin hanya mendukung tindakan dasar."
+            "answer": "Ini berjalan pada semua pembaca PDF yang mematuhi standar PDF dan mendukung JavaScript (seperti PDF, Foxit Reader, dan peramban web utama). Pembaca seluler minimalis mungkin hanya mendukung tindakan dasar."
         },
         {
             "question": "Apakah ini memengaruhi pencetakan kertas?",

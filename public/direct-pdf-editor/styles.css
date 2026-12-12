@@ -8,19 +8,19 @@
 :root,
 #text-editor-app {
   /* Default: Modern Clean Light Theme */
-  --ecbg: #f8fafc;
+  --ecbg: #f7f5ef;
   --ecpanel: #ffffff;
-  --ecpanel2: #f1f5f9;
-  --ecpanel-hover: #e2e8f0;
-  --ecline: #e2e8f0;
-  --ectext: #0f172a;
+  --ecpanel2: #eeece4;
+  --ecpanel-hover: #dedbd0;
+  --ecline: #dedbd0;
+  --ectext: #25312a;
   --ecmuted: #64748b;
-  --ecaccent: #2563eb;
-  --ecaccent-hover: #1d4ed8;
-  --ecaccent-light: rgba(37, 99, 235, 0.08);
-  --ecaccent-border: rgba(37, 99, 235, 0.35);
-  --ecstage: #f1f5f9;
-  --ecborder: #e2e8f0;
+  --ecaccent: #285748;
+  --ecaccent-hover: #214638;
+  --ecaccent-light: rgba(40, 87, 72, 0.08);
+  --ecaccent-border: rgba(40, 87, 72, 0.35);
+  --ecstage: #eeece4;
+  --ecborder: #dedbd0;
   --ecshadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --ecshadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
   --ecshadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
@@ -49,19 +49,19 @@
 html.dark #text-editor-app,
 #text-editor-app.dark {
   color-scheme: dark;
-  --ecbg: #090d16;
-  --ecpanel: #0f172a;
-  --ecpanel2: #1e293b;
-  --ecpanel-hover: #334155;
-  --ecline: #334155;
-  --ectext: #f8fafc;
+  --ecbg: #161d19;
+  --ecpanel: #25312a;
+  --ecpanel2: #2a362f;
+  --ecpanel-hover: #3e4b41;
+  --ecline: #3e4b41;
+  --ectext: #f7f5ef;
   --ecmuted: #94a3b8;
-  --ecaccent: #3b82f6;
-  --ecaccent-hover: #60a5fa;
-  --ecaccent-light: rgba(59, 130, 246, 0.15);
-  --ecaccent-border: rgba(59, 130, 246, 0.4);
-  --ecstage: #020617;
-  --ecborder: #334155;
+  --ecaccent: #83ba9f;
+  --ecaccent-hover: #a4cfb7;
+  --ecaccent-light: rgba(131, 186, 159, 0.15);
+  --ecaccent-border: rgba(131, 186, 159, 0.4);
+  --ecstage: #111713;
+  --ecborder: #3e4b41;
   --ecshadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
   --ecshadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
   --ecshadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
@@ -2455,7 +2455,7 @@ html.dark #text-editor-app,
   color: #ffffff !important;
   border-color: var(--ecaccent) !important;
   font-weight: 600 !important;
-  box-shadow: 0 1px 2px 0 rgba(37, 99, 235, 0.2) !important;
+  box-shadow: 0 1px 2px 0 rgba(40, 87, 72, 0.2) !important;
 }
 
 #text-editor-app #save:hover:not(:disabled) {
@@ -2619,7 +2619,7 @@ html.dark #text-editor-app #tools.segmented button.on,
 #text-editor-app #spellbar input:focus {
   outline: none;
   border-color: var(--ecaccent);
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 2px rgba(40, 87, 72, 0.15);
 }
 
 #text-editor-app .toggles button {

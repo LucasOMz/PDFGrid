@@ -4257,7 +4257,7 @@ export const toolContentJa: Record<string, ToolContent> = {
       "psd 閲覧",
       "psd 変換 フリー"
     ],
-    "description": "\n      <p>PSDをPDFに変換ツールは、Adobe Photoshopファイルを高品質なPDFドキュメントに変換します。デザインの確認用や印刷用として、PSDを汎用性の高いPDF形式に素早く出力できます。</p>\n      <p>Photoshopを持っていない人でもデザインを確認できるようになり、配布や共有が容易になります。</p>\n      <p>WebAssembly技術によりブラウザ内で高速に処理されるため、大きなファイルでも安全に変換可能です。</p>\n    ",
+    "description": "\n      <p>PSDをPDFに変換ツールは、PSDファイルを高品質なPDFドキュメントに変換します。デザインの確認用や印刷用として、PSDを汎用性の高いPDF形式に素早く出力できます。</p>\n      <p>Photoshopを持っていない人でもデザインを確認できるようになり、配布や共有が容易になります。</p>\n      <p>WebAssembly技術によりブラウザ内で高速に処理されるため、大きなファイルでも安全に変換可能です。</p>\n    ",
     "howToUse": [
       {
         "step": 1,
@@ -5580,7 +5580,7 @@ export const toolContentJa: Record<string, ToolContent> = {
       "インタラクティブPDF",
       "フィールド依存関係"
     ],
-    "description": "\n        <p>インタラクティブPDFフォームロジックデザイナーは、フラットで静的なフォームの代わりに、アクティブで応答性の高いフィールドを作成するという、PDF機能の大きなギャップを埋める革新的なツールです。</p>\n        <p>React Flowをベースにした「グラスモフィズム発光ノード」ビジュアルキャンバスを通じて、フォームフィールドを論理ノードとして表現します。ドラッグ＆ドロップで接続線を引くだけで、トリガー条件とアクション（例：チェックボックスがオンになったら ➜ テキスト入力を有効にする ➜ 自動的に計算して合計フィールドを更新する）を簡単に定義できます。</p>\n        <p>設計完了後、バックエンドのAcroJSエンジンがロジックを標準のAcrobat JavaScriptにコンパイルし、PDFのインタラクティブフォーム辞書である「/AA」（Additional Actions）に注入します。これにより、すべての標準的なPDFリーダーで動的な連動ロジックがネイティブに動作します。</p>\n      ",
+    "description": "\n        <p>インタラクティブPDFフォームロジックデザイナーは、フラットで静的なフォームの代わりに、アクティブで応答性の高いフィールドを作成するという、PDF機能の大きなギャップを埋める革新的なツールです。</p>\n        <p>React Flowをベースにした「グラスモフィズム発光ノード」ビジュアルキャンバスを通じて、フォームフィールドを論理ノードとして表現します。ドラッグ＆ドロップで接続線を引くだけで、トリガー条件とアクション（例：チェックボックスがオンになったら ➜ テキスト入力を有効にする ➜ 自動的に計算して合計フィールドを更新する）を簡単に定義できます。</p>\n        <p>設計完了後、バックエンドのAcroJSエンジンがロジックを標準のJavaScriptにコンパイルし、PDFのインタラクティブフォーム辞書である「/AA」（Additional Actions）に注入します。これにより、すべての標準的なPDFリーダーで動的な連動ロジックがネイティブに動作します。</p>\n      ",
     "howToUse": [
       {
         "step": 1,
@@ -5622,7 +5622,7 @@ export const toolContentJa: Record<string, ToolContent> = {
       },
       {
         "question": "このロジックはすべてのPDFリーダーで動作しますか？",
-        "answer": "Adobe PDF標準に準拠し、Acrobat JavaScriptをサポートするすべてのPDFリーダー（Adobe Acrobat Reader、Foxit Reader、主要ブラウザの組み込みリーダーなど）で動作します。一部の軽量なモバイル用リーダーでは、動作が制限される場合があります。"
+        "answer": "PDF標準に準拠し、JavaScriptをサポートするすべてのPDFリーダー（PDF、Foxit Reader、主要ブラウザの組み込みリーダーなど）で動作します。一部の軽量なモバイル用リーダーでは、動作が制限される場合があります。"
       },
       {
         "question": "印刷結果に影響はありますか？",
@@ -5916,7 +5916,7 @@ export const toolContentJa: Record<string, ToolContent> = {
     "faq": [
       {
         "question": "What are page labels vs page numbers?",
-        "answer": "Ordinary page numbers are visual text blocks rendered directly on the paper canvas (visible when printed). Page labels, however, are structural metadata injected into the PDF catalog. They control what is displayed underneath thumbnails and in the page lookup box inside software like Adobe Acrobat or Apple Preview."
+        "answer": "Ordinary page numbers are visual text blocks rendered directly on the paper canvas (visible when printed). Page labels, however, are structural metadata injected into the PDF catalog. They control what is displayed underneath thumbnails and in the page lookup box inside software like PDF or Apple Preview."
       },
       {
         "question": "What happens if I leave the Page Range empty?",
@@ -7402,7 +7402,7 @@ export const toolContentJa: Record<string, ToolContent> = {
       },
       {
         "question": "Can standard hand-writing pens write in the scratchpad?",
-        "answer": "Yes. The new PDF pages are compiled natively. Popular tablet note-taking applications like Goodnotes, Notability, Xodo, and Acrobat can write, highlight, and doodle directly in the new grid space."
+        "answer": "Sim. Você pode escrever, destacar e desenhar no espaço em grade com um leitor de PDF que ofereça ferramentas de anotação."
       },
       {
         "question": "Are grid lines dark and distracting?",

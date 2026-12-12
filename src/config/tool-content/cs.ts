@@ -1898,15 +1898,15 @@ export const toolContentCs: Record<string, ToolContent> = {
   },
   "psd-to-pdf": {
     "title": "PSD do PDF",
-    "metaDescription": "Převeďte soubory Adobe Photoshop (PSD) do formátu PDF. Podporuje více souborů a zachovává kvalitu obrázků.",
+    "metaDescription": "Převeďte soubory PSD do formátu PDF. Podporuje více souborů a zachovává kvalitu obrázků.",
     "keywords": [
       "psd do pdf",
       "převést psd",
       "photoshop do pdf",
       "převodník psd",
-      "adobe psd do pdf"
+      "psd do pdf"
     ],
-    "description": "\n      <p>Nástroj PSD do PDF převede soubory Adobe Photoshop (PSD) na PDF dokumenty. Umožňuje zobrazit a sdílet návrhy v PSD bez nutnosti mít nainstalovaný Photoshop.</p>\n      <p>Můžete převést více souborů PSD najednou a spojit je do jednoho PDF dokumentu. Nástroj zpracuje každý soubor PSD a vykreslí viditelné vrstvy do vysoce kvalitních stránek PDF.</p>\n      <p>Veškerý převod probíhá lokálně ve vašem prohlížeči, takže vaše návrhy zůstávají v soukromí a v bezpečí.</p>\n    ",
+    "description": "\n      <p>Nástroj PSD do PDF převede soubory PSD na PDF dokumenty. Umožňuje zobrazit a sdílet návrhy v PSD bez nutnosti mít nainstalovaný Photoshop.</p>\n      <p>Můžete převést více souborů PSD najednou a spojit je do jednoho PDF dokumentu. Nástroj zpracuje každý soubor PSD a vykreslí viditelné vrstvy do vysoce kvalitních stránek PDF.</p>\n      <p>Veškerý převod probíhá lokálně ve vašem prohlížeči, takže vaše návrhy zůstávají v soukromí a v bezpečí.</p>\n    ",
     "howToUse": [
       {
         "step": 1,
@@ -1944,7 +1944,7 @@ export const toolContentCs: Record<string, ToolContent> = {
     "faq": [
       {
         "question": "Musím mít nainstalovaný Photoshop?",
-        "answer": "Ne, tento nástroj funguje zcela ve vašem prohlížeči a Adobe Photoshop nevyžaduje."
+        "answer": "Ne, tento nástroj funguje zcela ve vašem prohlížeči a PSD nevyžaduje."
       },
       {
         "question": "Zůstanou vrstvy zachovány?",
@@ -4164,7 +4164,7 @@ export const toolContentCs: Record<string, ToolContent> = {
     "faq": [
       {
         "question": "Jaký je rozdíl mezi popisky stránek a čísly stránek?",
-        "answer": "Běžná čísla stránek jsou viditelné textové bloky vykreslené přímo na ploše stránky (jsou vidět i při tisku). Popisky stránek jsou naopak strukturální metadata vložená do katalogu PDF. Určují, co se zobrazuje pod miniaturami a v poli pro vyhledání stránky v aplikacích jako Adobe Acrobat nebo Apple Preview."
+        "answer": "Běžná čísla stránek jsou viditelné textové bloky vykreslené přímo na ploše stránky (jsou vidět i při tisku). Popisky stránek jsou naopak strukturální metadata vložená do katalogu PDF. Určují, co se zobrazuje pod miniaturami a v poli pro vyhledání stránky v aplikacích jako PDF nebo Apple Preview."
       },
       {
         "question": "Co se stane, když nechám rozsah stránek prázdný?",
@@ -6704,7 +6704,7 @@ export const toolContentCs: Record<string, ToolContent> = {
       "interaktivní PDF",
       "závislosti polí"
     ],
-    "description": "\n      <p>Návrhář interaktivní logiky formulářů je průkopnický nástroj, který zaplňuje velkou mezeru ve schopnostech PDF: místo plochých, mrtvých formulářů vytváří aktivní a reagující pole.</p>\n      <p>Na vizuálním plátně se „zářícími uzly z matného skla“ (postaveném na React Flow) jsou pole formuláře znázorněna jako propojené moduly. Přetažením spojnic definujete vztahy: např. po zaškrtnutí zaškrtávacího políčka ➜ povolit textové pole ➜ automaticky vypočítat hodnoty a aktualizovat pole s celkovým součtem.</p>\n      <p>Po dokončení návrhu engine AcroJS zkompiluje logiku do oficiálního Acrobat JavaScriptu a vloží ji do slovníků '/AA' (Additional Actions) formuláře AcroForm. Interaktivní chování se pak spouští nativně v libovolné standardní čtečce PDF.</p>\n    ",
+    "description": "\n      <p>Návrhář interaktivní logiky formulářů je průkopnický nástroj, který zaplňuje velkou mezeru ve schopnostech PDF: místo plochých, mrtvých formulářů vytváří aktivní a reagující pole.</p>\n      <p>Na vizuálním plátně se „zářícími uzly z matného skla“ (postaveném na React Flow) jsou pole formuláře znázorněna jako propojené moduly. Přetažením spojnic definujete vztahy: např. po zaškrtnutí zaškrtávacího políčka ➜ povolit textové pole ➜ automaticky vypočítat hodnoty a aktualizovat pole s celkovým součtem.</p>\n      <p>Po dokončení návrhu engine AcroJS zkompiluje logiku do oficiálního JavaScriptu a vloží ji do slovníků '/AA' (Additional Actions) formuláře AcroForm. Interaktivní chování se pak spouští nativně v libovolné standardní čtečce PDF.</p>\n    ",
     "howToUse": [
       {
         "step": 1,
@@ -6746,7 +6746,7 @@ export const toolContentCs: Record<string, ToolContent> = {
       },
       {
         "question": "Bude tato logika fungovat v jakékoli čtečce PDF?",
-        "answer": "Funguje ve všech čtečkách PDF, které dodržují standardy Adobe PDF a podporují Acrobat JavaScript (např. Adobe Acrobat Reader, Foxit Reader a hlavní webové prohlížeče). Jednodušší mobilní čtečky mohou podporovat pouze základní akce."
+        "answer": "Funguje ve všech čtečkách PDF, které dodržují standardy PDF a podporují JavaScript (např. PDF, Foxit Reader a hlavní webové prohlížeče). Jednodušší mobilní čtečky mohou podporovat pouze základní akce."
       },
       {
         "question": "Ovlivní to tisk na papír?",
@@ -7951,7 +7951,7 @@ export const toolContentCs: Record<string, ToolContent> = {
       },
       {
         "question": "Lze do plochy pro poznámky psát běžnými digitálními pery?",
-        "answer": "Ano. Nové stránky PDF jsou vytvořeny nativně. Oblíbené aplikace pro psaní poznámek na tabletu, jako jsou Goodnotes, Notability, Xodo a Acrobat, mohou do nové mřížky přímo psát, zvýrazňovat i kreslit."
+        "answer": "Ano. Nové stránky PDF jsou vytvořeny nativně. Oblíbené aplikace pro psaní poznámek na tabletu, jako jsou Goodnotes, Notability, Xodo a , mohou do nové mřížky přímo psát, zvýrazňovat i kreslit."
       },
       {
         "question": "Nejsou čáry mřížky tmavé a rušivé?",

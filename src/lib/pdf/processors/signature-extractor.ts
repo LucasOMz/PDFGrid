@@ -88,7 +88,7 @@ export async function scanPdfForSignatures(
 
           if (isDigitalSig) {
             typeLabel = 'digital_signature';
-            title = `Page ${pageNum} - Digital Signature (${annot.fieldName || 'Adobe Sign'})`;
+            title = `Page ${pageNum} - Digital Signature${annot.fieldName ? ` (${annot.fieldName})` : ''}`;
           } else if (isStamp) {
             typeLabel = 'stamp';
             title = `Page ${pageNum} - Signature Stamp`;

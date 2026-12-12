@@ -4205,7 +4205,7 @@ export const toolContentDe: Record<string, ToolContent> = {
       "interaktives PDF",
       "Feldabhängigkeiten"
     ],
-    "description": "\n        <p>Der Interaktive Formularlogik-Designer ist ein zukunftsweisendes Tool, das eine große Lücke in den PDF-Funktionen schließt: Die Erstellung aktiver, reaktionsfähiger Felder anstelle von flachen, statischen Formularen.</p>\n        <p>Über unsere visuelle Leinwand mit \"leuchtenden Milchglasknoten\" (basierend auf React Flow) werden Formularfelder als verbundene Module dargestellt. Sie können Verbindungen ziehen, um Beziehungen zu definieren: z. B. wenn ein Kontrollkästchen aktiviert ist ➜ Texteingabe aktivieren ➜ Werte automatisch berechnen und ein Gesamtfeld aktualisieren.</p>\n        <p>Nach dem Entwurf kompiliert die AcroJS-Engine die Logik in offizielles Acrobat JavaScript und injiziert es in die '/AA'-Wörterbücher (Zusätzliche Aktionen) des AcroForm. Die interaktiven Verhaltensweisen werden nativ in jedem Standard-PDF-Reader ausgeführt.</p>\n      ",
+    "description": "\n        <p>Der Interaktive Formularlogik-Designer ist ein zukunftsweisendes Tool, das eine große Lücke in den PDF-Funktionen schließt: Die Erstellung aktiver, reaktionsfähiger Felder anstelle von flachen, statischen Formularen.</p>\n        <p>Über unsere visuelle Leinwand mit \"leuchtenden Milchglasknoten\" (basierend auf React Flow) werden Formularfelder als verbundene Module dargestellt. Sie können Verbindungen ziehen, um Beziehungen zu definieren: z. B. wenn ein Kontrollkästchen aktiviert ist ➜ Texteingabe aktivieren ➜ Werte automatisch berechnen und ein Gesamtfeld aktualisieren.</p>\n        <p>Nach dem Entwurf kompiliert die AcroJS-Engine die Logik in offizielles JavaScript und injiziert es in die '/AA'-Wörterbücher (Zusätzliche Aktionen) des AcroForm. Die interaktiven Verhaltensweisen werden nativ in jedem Standard-PDF-Reader ausgeführt.</p>\n      ",
     "howToUse": [
       {
         "step": 1,
@@ -4247,7 +4247,7 @@ export const toolContentDe: Record<string, ToolContent> = {
       },
       {
         "question": "Funktioniert diese Logik auf jedem PDF-Reader?",
-        "answer": "Sie läuft auf allen PDF-Readern, die den Adobe-PDF-Standards entsprechen und Acrobat JavaScript unterstützen (wie Adobe Acrobat Reader, Foxit Reader und gängige Webbrowser). Minimalistische mobile Reader unterstützen möglicherweise nur grundlegende Aktionen."
+        "answer": "Sie läuft auf allen PDF-Readern, die den -PDF-Standards entsprechen und JavaScript unterstützen (wie PDF, Foxit Reader und gängige Webbrowser). Minimalistische mobile Reader unterstützen möglicherweise nur grundlegende Aktionen."
       },
       {
         "question": "Beeinflusst dies den Papierdruck?",
@@ -4540,7 +4540,7 @@ export const toolContentDe: Record<string, ToolContent> = {
     "faq": [
       {
         "question": "What are page labels vs page numbers?",
-        "answer": "Ordinary page numbers are visual text blocks rendered directly on the paper canvas (visible when printed). Page labels, however, are structural metadata injected into the PDF catalog. They control what is displayed underneath thumbnails and in the page lookup box inside software like Adobe Acrobat or Apple Preview."
+        "answer": "Ordinary page numbers are visual text blocks rendered directly on the paper canvas (visible when printed). Page labels, however, are structural metadata injected into the PDF catalog. They control what is displayed underneath thumbnails and in the page lookup box inside software like PDF or Apple Preview."
       },
       {
         "question": "What happens if I leave the Page Range empty?",
@@ -6019,7 +6019,7 @@ export const toolContentDe: Record<string, ToolContent> = {
       },
       {
         "question": "Can standard hand-writing pens write in the scratchpad?",
-        "answer": "Yes. The new PDF pages are compiled natively. Popular tablet note-taking applications like Goodnotes, Notability, Xodo, and Acrobat can write, highlight, and doodle directly in the new grid space."
+        "answer": "Sim. Você pode escrever, destacar e desenhar no espaço em grade com um leitor de PDF que ofereça ferramentas de anotação."
       },
       {
         "question": "Are grid lines dark and distracting?",
@@ -6148,16 +6148,16 @@ export const toolContentDe: Record<string, ToolContent> = {
   },
   "psd-to-pdf": {
     "title": "PSD in PDF",
-    "metaDescription": "Konvertieren Sie Adobe Photoshop-Dateien (PSD) in das PDF-Format. Unterstützt mehrere Dateien und bewahrt die Bildqualität.",
+    "metaDescription": "Konvertieren Sie PSD-Dateien (PSD) in das PDF-Format. Unterstützt mehrere Dateien und bewahrt die Bildqualität.",
     "keywords": [
       "psd in pdf",
       "psd konvertieren",
       "photoshop in pdf",
       "psd-konverter",
-      "adobe psd in pdf",
+      "psd in pdf",
       "psd zu pdf"
     ],
-    "description": "\n      <p>„PSD in PDF“ konvertiert Adobe Photoshop-Dateien (PSD) in PDF-Dokumente. Mit diesem Tool können Sie PSD-Designs anzeigen und teilen, ohne dass Photoshop installiert sein muss.</p>\n      <p>Sie können mehrere PSD-Dateien gleichzeitig konvertieren und in einem einzigen PDF-Dokument zusammenfassen. Das Tool verarbeitet jede PSD-Datei und rendert die sichtbaren Ebenen in qualitativ hochwertige PDF-Seiten.</p>\n      <p>Die gesamte Konvertierung erfolgt lokal in Ihrem Browser, wodurch sichergestellt wird, dass Ihre Designs privat und geschützt bleiben.</p>\n    ",
+    "description": "\n      <p>„PSD in PDF“ konvertiert PSD-Dateien (PSD) in PDF-Dokumente. Mit diesem Tool können Sie PSD-Designs anzeigen und teilen, ohne dass Photoshop installiert sein muss.</p>\n      <p>Sie können mehrere PSD-Dateien gleichzeitig konvertieren und in einem einzigen PDF-Dokument zusammenfassen. Das Tool verarbeitet jede PSD-Datei und rendert die sichtbaren Ebenen in qualitativ hochwertige PDF-Seiten.</p>\n      <p>Die gesamte Konvertierung erfolgt lokal in Ihrem Browser, wodurch sichergestellt wird, dass Ihre Designs privat und geschützt bleiben.</p>\n    ",
     "howToUse": [
       {
         "step": 1,
@@ -6195,7 +6195,7 @@ export const toolContentDe: Record<string, ToolContent> = {
     "faq": [
       {
         "question": "Muss Photoshop installiert sein?",
-        "answer": "Nein, dieses Tool läuft vollständig in Ihrem Browser, ohne dass Adobe Photoshop erforderlich ist."
+        "answer": "Nein, dieses Tool läuft vollständig in Ihrem Browser, ohne dass PSD erforderlich ist."
       },
       {
         "question": "Bleiben die Ebenen erhalten?",

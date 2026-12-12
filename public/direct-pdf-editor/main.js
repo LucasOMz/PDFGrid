@@ -1,12 +1,14 @@
 // Direct PDF Editor Controller
 import * as appModule from './app.js';
 import { setupFormatDock, setupFindSheet } from './dock.js';
+import { portugueseLabels } from './portuguese.js';
 window.appModule = appModule;
 
 // URL params and locale setup
 const urlParams = new URLSearchParams(window.location.search);
 const currentLang = (urlParams.get('lang') || navigator.language || 'en').toLowerCase();
 const isZh = currentLang.startsWith('zh');
+const isPt = currentLang.startsWith('pt');
 
 // Translations
 const I18N = {
@@ -82,9 +84,44 @@ const I18N = {
   }
 };
 
-const t = isZh ? I18N.zh : I18N.en;
+const t = isPt ? {
+  back: portugueseLabels.tipBackToUpload,
+  open: portugueseLabels.open,
+  export: portugueseLabels.export,
+  undo: portugueseLabels.tipUndoZ,
+  redo: portugueseLabels.tipRedoZ,
+  editAll: 'Editar conteúdo',
+  editText: 'Editar texto',
+  editImages: 'Editar imagens',
+  editShapes: 'Editar formas',
+  addText: portugueseLabels.addText,
+  find: portugueseLabels.tipFindAndReplace,
+  docInfo: portugueseLabels.tipDocumentProperties,
+  fitPage: portugueseLabels.tipFitPage,
+  fitWidth: 'Ajustar à largura',
+  saved: 'Arquivo salvo.',
+  loading: 'Carregando editor…',
+  errLoad: 'Não foi possível abrir o PDF.',
+} : isZh ? I18N.zh : I18N.en;
 
 function applyI18n() {
+  if (isPt) {
+    document.documentElement.lang = 'pt-BR';
+    document.title = portugueseLabels.name;
+    for (const [attribute, target] of [
+      ['data-i18n', 'textContent'],
+      ['data-i18n-title', 'title'],
+      ['data-i18n-placeholder', 'placeholder'],
+    ]) {
+      for (const element of document.querySelectorAll('[' + attribute + ']')) {
+        const key = element.getAttribute(attribute).split('.').pop();
+        if (portugueseLabels[key]) element[target] = portugueseLabels[key];
+      }
+    }
+    const editLabel = document.getElementById('editLabel');
+    if (editLabel) editLabel.textContent = t.editAll;
+    return;
+  }
   if (!isZh) return;
   const exitBtn = document.getElementById('exitEditor');
   if (exitBtn) exitBtn.title = t.back;
@@ -147,9 +184,9 @@ function menuItem(label, checked, onPick, icon) {
 }
 
 const SCOPES = [
-  ['text', isZh ? '编辑文本' : 'Edit Text', 'ph-text-t'],
-  ['image', isZh ? '编辑图片' : 'Edit Images', 'ph-image'],
-  ['shape', isZh ? '编辑形状' : 'Edit Shapes', 'ph-shapes'],
+  ['text', isPt ? t.editText : isZh ? '编辑文本' : 'Edit Text', 'ph-text-t'],
+  ['image', t.editImages, 'ph-image'],
+  ['shape', t.editShapes, 'ph-shapes'],
 ];
 
 function setupEditMenu() {
@@ -168,8 +205,8 @@ function setupEditMenu() {
     scopeSel.value = value;
     scopeSel.dispatchEvent(new Event('change'));
     label.textContent = picked.has('all')
-      ? (isZh ? '编辑全部' : 'Edit All')
-      : (isZh ? '编辑 ' : 'Edit ') +
+      ? (t.editAll)
+      : (isZh ? '编辑 ' : isPt ? 'Editar ' : 'Edit ') +
         SCOPES.filter(([k]) => picked.has(k))
           .map(([, l]) => l.replace(/^(编辑|Edits*)/, ''))
           .join(' + ');
@@ -199,7 +236,7 @@ function setupEditMenu() {
       menu.replaceChildren();
       menu.appendChild(
         menuItem(
-          isZh ? '编辑全部' : 'Edit All',
+          t.editAll,
           picked.has('all'),
           () => {
             picked = new Set(['all']);
@@ -349,7 +386,7 @@ function setupDocPanel() {
     title.textContent = t.docInfo;
     const x = document.createElement('button');
     x.className = 'btn icon';
-    x.title = 'Close';
+    x.title = isPt ? portugueseLabels.tipClose : 'Close';
     const xi = document.createElement('i');
     xi.className = 'ph ph-x';
     x.appendChild(xi);
@@ -665,7 +702,7 @@ async function init() {
     const label = document.querySelector('label[for="file"]');
     if (label) label.hidden = true;
     const saveLabel = document.querySelector('#save span');
-    if (saveLabel) saveLabel.textContent = 'Apply to Studio';
+    if (saveLabel) saveLabel.textContent = isPt ? 'Aplicar no Studio' : 'Apply to Studio';
   }
 
   try {

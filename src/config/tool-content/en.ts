@@ -830,10 +830,10 @@ export const toolContentEn: Record<string, ToolContent> = {
 
   'psd-to-pdf': {
     title: 'PSD to PDF',
-    metaDescription: 'Convert Adobe Photoshop (PSD) files to PDF format. Supports multiple files and preserves image quality.',
-    keywords: ['psd to pdf', 'convert psd', 'photoshop to pdf', 'psd converter', 'adobe psd to pdf'],
+    metaDescription: 'Convert PSD files to PDF format. Supports multiple files and preserves image quality.',
+    keywords: ['psd to pdf', 'convert psd', 'photoshop to pdf', 'psd converter', 'psd to pdf'],
     description: `
-      <p>PSD to PDF converts Adobe Photoshop (PSD) files into PDF documents. This tool allows you to view and share PSD designs without needing Photoshop installed.</p>
+      <p>PSD to PDF converts PSD files into PDF documents. This tool allows you to view and share PSD designs without needing Photoshop installed.</p>
       <p>You can convert multiple PSD files at once and combine them into a single PDF document. The tool processes each PSD file, rendering the visible layers into high-quality PDF pages.</p>
       <p>All conversion happens locally in your browser, ensuring your designs remain private and secure.</p>
     `,
@@ -848,7 +848,7 @@ export const toolContentEn: Record<string, ToolContent> = {
       { title: 'Print Preparation', description: 'Convert designs to PDF for printing purposes.', icon: 'printer' },
     ],
     faq: [
-      { question: 'Do I need Photoshop installed?', answer: 'No, this tool works entirely in your browser without requiring Adobe Photoshop.' },
+      { question: 'Do I need Photoshop installed?', answer: 'No, this tool works entirely in your browser without requiring PSD.' },
       { question: 'Are layers preserved?', answer: 'The tool renders the visible state of the PSD (composite image). Individual layers are flattened in the PDF.' },
       { question: 'What is the maximum file size?', answer: 'You can upload files up to 100MB each. Large PSD files may take a moment to process.' },
     ],
@@ -1819,7 +1819,7 @@ export const toolContentEn: Record<string, ToolContent> = {
       { title: 'Custom Alternating Layouts', description: 'Apply highly specific page range indexing to odd/even sequences or non-contiguous sections with maximum freedom.', icon: 'shuffle' },
     ],
     faq: [
-      { question: 'What are page labels vs page numbers?', answer: 'Ordinary page numbers are visual text blocks rendered directly on the paper canvas (visible when printed). Page labels, however, are structural metadata injected into the PDF catalog. They control what is displayed underneath thumbnails and in the page lookup box inside software like Adobe Acrobat or Apple Preview.' },
+      { question: 'What are page labels vs page numbers?', answer: 'Ordinary page numbers are visual text blocks rendered directly on the paper canvas (visible when printed). Page labels, however, are structural metadata injected into the PDF catalog. They control what is displayed underneath thumbnails and in the page lookup box inside software like PDF or Apple Preview.' },
       { question: 'What happens if I leave the Page Range empty?', answer: 'Leaving the page range empty causes the rule to apply globally to all pages of the document.' },
       { question: 'How are overlapping rules handled?', answer: 'Rules are evaluated sequentially in the order they are listed. If a page range of a later rule overlaps with an earlier one, the later rule takes priority and overrides the label for that page.' },
     ],
@@ -2911,7 +2911,7 @@ export const toolContentEn: Record<string, ToolContent> = {
     description: `
       <p>Interactive Form Logic Designer is a pioneering tool that fills a massive gap in PDF capabilities: creating active, responsive fields instead of flat, dead forms.</p>
       <p>Through our visual canvas featuring "glowing glassmorphic nodes" (built on React Flow), form fields are represented as connected modules. You can drag links to define relationships: e.g., when a checkbox is checked ➜ enable a text input ➜ auto-calculate values and update a total field.</p>
-      <p>Once designed, the AcroJS engine compiles the logic into official Acrobat JavaScript and injects it into the '/AA' (Additional Actions) dictionaries of the AcroForm. The interactive behaviors are then executed natively inside any standard PDF reader.</p>
+      <p>Once designed, the AcroJS engine compiles the logic into official JavaScript and injects it into the '/AA' (Additional Actions) dictionaries of the AcroForm. The interactive behaviors are then executed natively inside any standard PDF reader.</p>
     `,
     howToUse: [
       { step: 1, title: 'Upload Interactive PDF', description: 'Provide a PDF file that already has active form fields (AcroForm).' },
@@ -2925,7 +2925,7 @@ export const toolContentEn: Record<string, ToolContent> = {
     ],
     faq: [
       { question: 'Do I need a PDF with pre-existing fields?', answer: 'Yes. This tool is designed to bind logical rules to existing fields. If your PDF does not have interactive fields, use our Form Creator tool to add inputs and check boxes first.' },
-      { question: 'Will this logic run on any PDF reader?', answer: 'It runs on all PDF readers that comply with Adobe PDF standards and support Acrobat JavaScript (such as Adobe Acrobat Reader, Foxit Reader, and major web browsers). Minimalist mobile readers might support basic actions only.' },
+      { question: 'Will this logic run on any PDF reader?', answer: 'It runs on all PDF readers that comply with PDF standards and support JavaScript (such as PDF, Foxit Reader, and major web browsers). Minimalist mobile readers might support basic actions only.' },
       { question: 'Does this affect paper printing?', answer: 'Not at all. The injected scripts only run on-screen during form completion. When printing, the current state of fields is printed statically without any node visualization.' },
     ],
   },
@@ -3426,7 +3426,7 @@ export const toolContentEn: Record<string, ToolContent> = {
     ],
     faq: [
       { question: 'Will this squish my original PDF text?', answer: 'Not at all. The algorithm expands the paper dimension outwards. The original content retains its layout, fonts, and resolution; we simply stretch the white space on the borders and draw grids on them.' },
-      { question: 'Can standard hand-writing pens write in the scratchpad?', answer: 'Yes. The new PDF pages are compiled natively. Popular tablet note-taking applications like Goodnotes, Notability, Xodo, and Acrobat can write, highlight, and doodle directly in the new grid space.' },
+      { question: 'Can standard hand-writing pens write in the scratchpad?', answer: 'Sim. Você pode escrever, destacar e desenhar no espaço em grade com um leitor de PDF que ofereça ferramentas de anotação.' },
       { question: 'Are grid lines dark and distracting?', answer: 'We curated three subtle, eye-friendly colors (soft blue-gray, warm brown, and glowing green). The lines are thin and gentle, serving as guides without distracting you from the original page content.' },
     ],
   },

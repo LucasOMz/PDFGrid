@@ -17,6 +17,8 @@ vi.mock('next-intl', () => ({
         'uploadDescription': 'Drag and drop a PDF file here, or click to browse.',
         'saveDownload': 'Save & Download',
         'saveError': 'Failed to save PDF',
+        'directEditMode': 'Edit text and images',
+        'annotationMode': 'Annotate PDF',
       },
     };
     return translations[namespace]?.[key] || key;
@@ -207,7 +209,7 @@ describe('EditPDFTool', () => {
       });
 
       // Switch to Classic Annotator
-      const annotatorBtn = screen.getByText('Classic Annotator');
+      const annotatorBtn = screen.getByText('Annotate PDF');
       fireEvent.click(annotatorBtn);
 
       // Verify file is still present and file uploader is NOT shown
@@ -217,7 +219,7 @@ describe('EditPDFTool', () => {
       });
 
       // Switch back to Direct Content Edit
-      const directBtn = screen.getByText('Direct Content Edit');
+      const directBtn = screen.getByText('Edit text and images');
       fireEvent.click(directBtn);
 
       // Verify file is still present and file uploader is NOT shown

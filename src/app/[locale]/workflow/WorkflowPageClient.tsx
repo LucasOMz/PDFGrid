@@ -3,22 +3,19 @@
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { Home, Wrench, HelpCircle, FileText, GitBranch } from 'lucide-react';
+import { Home, Wrench, HelpCircle, GitBranch } from 'lucide-react';
 import { type Locale } from '@/lib/i18n/config';
 
-// 动态导入 WorkflowEditor 以避免 SSR 问题（ReactFlow 需要 window 对象）
+function WorkflowLoading() {
+    const t = useTranslations('common.status');
+    return <div className="grid h-full place-items-center text-muted-foreground" role="status">{t('loading')}</div>;
+}
+
 const WorkflowEditor = dynamic(
     () => import('@/components/workflow/WorkflowEditor').then(mod => mod.WorkflowEditor),
     {
         ssr: false,
-        loading: () => (
-            <div className="flex items-center justify-center h-full">
-                <div className="flex flex-col items-center gap-4">
-                    <div className="w-10 h-10 border-3 border-[hsl(var(--color-primary))] border-t-transparent rounded-full animate-spin" />
-                    <p className="text-[hsl(var(--color-muted-foreground))]">Loading workflow editor...</p>
-                </div>
-            </div>
-        )
+        loading: WorkflowLoading,
     }
 );
 
@@ -40,9 +37,9 @@ export default function WorkflowPageClient({ locale }: WorkflowPageClientProps) 
                         href={`/${locale}`}
                         className="flex items-center gap-2 text-[hsl(var(--color-foreground))] hover:text-[hsl(var(--color-primary))] transition-colors"
                     >
-                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[hsl(var(--color-primary))] to-[hsl(var(--color-accent))] shadow-sm">
+                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary">
                             <svg
-                                className="h-4 w-4 text-white"
+                                className="h-4 w-4 text-primary-foreground"
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 stroke="currentColor"
@@ -82,13 +79,6 @@ export default function WorkflowPageClient({ locale }: WorkflowPageClientProps) 
                     >
                         <Wrench className="w-3.5 h-3.5" />
                         <span className="hidden md:inline">{t('navigation.tools')}</span>
-                    </Link>
-                    <Link
-                        href={`/${locale}/about`}
-                        className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[hsl(var(--color-muted-foreground))] hover:text-[hsl(var(--color-foreground))] hover:bg-[hsl(var(--color-muted))] rounded-md transition-colors"
-                    >
-                        <FileText className="w-3.5 h-3.5" />
-                        <span className="hidden md:inline">{t('navigation.about')}</span>
                     </Link>
                     <Link
                         href={`/${locale}/faq`}

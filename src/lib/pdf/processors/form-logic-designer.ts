@@ -66,7 +66,7 @@ export class FormLogicDesignerProcessor extends BasePDFProcessor {
         );
       }
 
-      this.updateProgress(45, 'Compiling node rules into Acrobat JS (AcroJS)...');
+      this.updateProgress(45, 'Compiling form rules into JavaScript...');
       
       // Group rules by source field to inject consolidated scripts
       const rulesBySource: Record<string, FormLogicRule[]> = {};

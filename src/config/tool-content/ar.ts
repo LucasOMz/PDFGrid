@@ -1880,7 +1880,7 @@ export const toolContentAr: Record<string, ToolContent> = {
   },
   "psd-to-pdf": {
     "title": "تحويل PSD إلى PDF",
-    "metaDescription": "تحويل ملفات Adobe Photoshop (PSD) إلى صيغة PDF. يدعم ملفات متعددة ويحافظ على جودة الصورة.",
+    "metaDescription": "تحويل ملفات PSD إلى صيغة PDF. يدعم ملفات متعددة ويحافظ على جودة الصورة.",
     "keywords": [
       "تحويل psd لـ pdf",
       "محول فوتوشوب لـ pdf",
@@ -5790,7 +5790,7 @@ export const toolContentAr: Record<string, ToolContent> = {
       "PDF تفاعلي",
       "تبعيات الحقول"
     ],
-    "description": "\n        <p>مصمم منطق النماذج التفاعلية هو أداة رائدة تملأ فجوة هائلة في إمكانيات ملفات PDF: إنشاء حقول نشطة ومتجاوبة بدلاً من النماذج المسطحة والجامدة.</p>\n        <p>من خلال لوحتنا المرئية التي تتميز بـ \"عقد شبه شفافة متوهجة\" (المبنية على React Flow)، يتم تمثيل حقول النموذج كوحدات متصلة. يمكنك سحب الروابط لتحديد العلاقات: على سبيل المثال، عند تحديد مربع اختيار ➜ تمكين إدخال نصي ➜ حساب القيم تلقائيًا وتحديث حقل الإجمالي.</p>\n        <p>بمجرد التصميم، يقوم محرك AcroJS بتجميع المنطق في لغة Acrobat JavaScript الرسمية وحقنه في قواميس '/AA' (الإجراءات الإضافية) لـ AcroForm. يتم بعد ذلك تنفيذ السلوكيات التفاعلية محليًا داخل أي قارئ PDF قياسي.</p>\n      ",
+    "description": "\n        <p>مصمم منطق النماذج التفاعلية هو أداة رائدة تملأ فجوة هائلة في إمكانيات ملفات PDF: إنشاء حقول نشطة ومتجاوبة بدلاً من النماذج المسطحة والجامدة.</p>\n        <p>من خلال لوحتنا المرئية التي تتميز بـ \"عقد شبه شفافة متوهجة\" (المبنية على React Flow)، يتم تمثيل حقول النموذج كوحدات متصلة. يمكنك سحب الروابط لتحديد العلاقات: على سبيل المثال، عند تحديد مربع اختيار ➜ تمكين إدخال نصي ➜ حساب القيم تلقائيًا وتحديث حقل الإجمالي.</p>\n        <p>بمجرد التصميم، يقوم محرك AcroJS بتجميع المنطق في لغة JavaScript الرسمية وحقنه في قواميس '/AA' (الإجراءات الإضافية) لـ AcroForm. يتم بعد ذلك تنفيذ السلوكيات التفاعلية محليًا داخل أي قارئ PDF قياسي.</p>\n      ",
     "howToUse": [
       {
         "step": 1,
@@ -5832,7 +5832,7 @@ export const toolContentAr: Record<string, ToolContent> = {
       },
       {
         "question": "هل سيعمل هذا المنطق على أي قارئ PDF؟",
-        "answer": "يعمل على جميع قراء PDF الذين يتوافقون مع معايير Adobe PDF ويدعمون Acrobat JavaScript (مثل Adobe Acrobat Reader و Foxit Reader ومتصفحات الويب الرئيسية). قد تدعم قراء الأجهزة المحمولة البسيطة الإجراءات الأساسية فقط."
+        "answer": "يعمل على جميع قراء PDF الذين يتوافقون مع معايير PDF ويدعمون JavaScript (مثل PDF و Foxit Reader ومتصفحات الويب الرئيسية). قد تدعم قراء الأجهزة المحمولة البسيطة الإجراءات الأساسية فقط."
       },
       {
         "question": "هل يؤثر هذا على الطباعة الورقية؟",
@@ -6125,7 +6125,7 @@ export const toolContentAr: Record<string, ToolContent> = {
     "faq": [
       {
         "question": "What are page labels vs page numbers?",
-        "answer": "Ordinary page numbers are visual text blocks rendered directly on the paper canvas (visible when printed). Page labels, however, are structural metadata injected into the PDF catalog. They control what is displayed underneath thumbnails and in the page lookup box inside software like Adobe Acrobat or Apple Preview."
+        "answer": "Ordinary page numbers are visual text blocks rendered directly on the paper canvas (visible when printed). Page labels, however, are structural metadata injected into the PDF catalog. They control what is displayed underneath thumbnails and in the page lookup box inside software like PDF or Apple Preview."
       },
       {
         "question": "What happens if I leave the Page Range empty?",
@@ -7590,7 +7590,7 @@ export const toolContentAr: Record<string, ToolContent> = {
       },
       {
         "question": "Can standard hand-writing pens write in the scratchpad?",
-        "answer": "Yes. The new PDF pages are compiled natively. Popular tablet note-taking applications like Goodnotes, Notability, Xodo, and Acrobat can write, highlight, and doodle directly in the new grid space."
+        "answer": "Sim. Você pode escrever, destacar e desenhar no espaço em grade com um leitor de PDF que ofereça ferramentas de anotação."
       },
       {
         "question": "Are grid lines dark and distracting?",

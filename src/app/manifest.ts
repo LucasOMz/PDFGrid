@@ -20,7 +20,7 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: withBasePath('/'),
     display: 'standalone',
     background_color: '#ffffff',
-    theme_color: '#3b82f6',
+    theme_color: '#285748',
     orientation: 'portrait-primary',
     categories: ['productivity', 'utilities'],
     icons: [

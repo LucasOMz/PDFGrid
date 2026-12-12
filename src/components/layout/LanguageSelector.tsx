@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button';
 
 export interface LanguageSelectorProps {
   currentLocale: Locale;
+  position?: 'above' | 'below';
 }
 
 // Storage key for language preference
@@ -36,7 +37,7 @@ export function getLanguagePreference(): Locale | null {
   return null;
 }
 
-export const LanguageSelector: React.FC<LanguageSelectorProps> = ({ currentLocale }) => {
+export const LanguageSelector: React.FC<LanguageSelectorProps> = ({ currentLocale, position = 'below' }) => {
   const t = useTranslations('common.buttons');
   const router = useRouter();
   const pathname = usePathname();
@@ -46,6 +47,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({ currentLocal
   const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const currentConfig = localeConfig[currentLocale];
+  const portugueseNames = currentLocale === 'pt' ? new Intl.DisplayNames(['pt-BR'], { type: 'language' }) : null;
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -174,7 +176,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({ currentLocal
       {/* Dropdown */}
       {isOpen && (
         <div
-          className="absolute top-full right-0 mt-1 w-48 py-1 bg-[hsl(var(--color-background))] border border-[hsl(var(--color-border))] rounded-[var(--radius-lg)] shadow-lg z-50"
+          className={`absolute end-0 z-50 max-h-[65vh] w-52 overflow-y-auto rounded-lg border bg-card py-1 shadow-lg ${position === 'above' ? 'bottom-full mb-1' : 'top-full mt-1'}`}
           role="listbox"
           aria-label={t('selectLanguage')}
           aria-activedescendant={focusedIndex >= 0 ? `language-option-${locales[focusedIndex]}` : undefined}
@@ -204,10 +206,8 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({ currentLocal
                 dir={config.direction}
               >
                 <span className="flex items-center gap-2">
-                  <span>{config.nativeName}</span>
-                  <span className="text-xs text-[hsl(var(--color-muted-foreground))]">
-                    ({config.name})
-                  </span>
+                  <span>{portugueseNames?.of(locale) || config.nativeName}</span>
+                  {!portugueseNames && <span className="text-xs text-muted-foreground">({config.name})</span>}
                 </span>
                 {isSelected && (
                   <Check className="h-4 w-4" aria-hidden="true" />

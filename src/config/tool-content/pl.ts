@@ -705,9 +705,9 @@ export const toolContentPl: Record<string, ToolContent> = {
 
   'psd-to-pdf': {
     title: "PSD do PDF",
-    metaDescription: "Konwertuj pliki Adobe Photoshop (PSD) do formatu PDF. Obsługuje wiele plików i zachowuje jakość obrazu.",
-    keywords: ["psd do pdf", "przekonwertuj psd", "photoshop do pdf", "konwerter PSD", "adobe psd do pdf"],
-    description: "\n      <p>PSD na PDF konwertuje pliki programu Adobe Photoshop (PSD) na dokumenty PDF. To narzędzie umożliwia przeglądanie i udostępnianie projektów PSD bez konieczności instalowania programu Photoshop.</p>\n      <p>Możesz konwertować wiele plików PSD jednocześnie i łączyć je w jeden dokument PDF. Narzędzie przetwarza każdy plik PSD, renderując widoczne warstwy w wysokiej jakości strony PDF.</p>\n      <p>Wszystkie konwersje odbywają się lokalnie w Twojej przeglądarce, dzięki czemu Twoje projekty pozostają prywatne i bezpieczne.</p>\n    ",
+    metaDescription: "Konwertuj pliki PSD do formatu PDF. Obsługuje wiele plików i zachowuje jakość obrazu.",
+    keywords: ["psd do pdf", "przekonwertuj psd", "photoshop do pdf", "konwerter PSD", "psd do pdf"],
+    description: "\n      <p>PSD na PDF konwertuje pliki programu PSD na dokumenty PDF. To narzędzie umożliwia przeglądanie i udostępnianie projektów PSD bez konieczności instalowania programu Photoshop.</p>\n      <p>Możesz konwertować wiele plików PSD jednocześnie i łączyć je w jeden dokument PDF. Narzędzie przetwarza każdy plik PSD, renderując widoczne warstwy w wysokiej jakości strony PDF.</p>\n      <p>Wszystkie konwersje odbywają się lokalnie w Twojej przeglądarce, dzięki czemu Twoje projekty pozostają prywatne i bezpieczne.</p>\n    ",
     howToUse: [
       { step: 1, title: "Prześlij pliki PSD", description: "Przeciągnij i upuść pliki PSD lub PSB lub kliknij, aby wybrać je ze swojego urządzenia." },
       { step: 2, title: "Ułóż kolejność", description: "Przeciągnij i upuść miniatury plików, aby ułożyć je w żądanej kolejności." },
@@ -719,7 +719,7 @@ export const toolContentPl: Record<string, ToolContent> = {
       { title: "Przygotowanie do druku", description: "Konwertuj projekty do formatu PDF w celu drukowania.", icon: 'printer' },
     ],
     faq: [
-      { question: "Czy muszę mieć zainstalowany Photoshop?", answer: "Nie, to narzędzie działa całkowicie w przeglądarce i nie wymaga programu Adobe Photoshop." },
+      { question: "Czy muszę mieć zainstalowany Photoshop?", answer: "Nie, to narzędzie działa całkowicie w przeglądarce i nie wymaga programu PSD." },
       { question: "Czy warstwy są zachowane?", answer: "Narzędzie renderuje widoczny stan PSD (obraz złożony). Poszczególne warstwy w pliku PDF są spłaszczane." },
       { question: "Jaki jest maksymalny rozmiar pliku?", answer: "Możesz przesyłać pliki o rozmiarze do 100MB każdy. Przetworzenie dużych plików PSD może zająć chwilę." },
     ],
@@ -1542,7 +1542,7 @@ export const toolContentPl: Record<string, ToolContent> = {
       { title: "Niestandardowe układy naprzemienne", description: "Stosuj bardzo szczegółowe indeksowanie zakresów stron do sekwencji nieparzystych/parzystych lub nieciągłych sekcji z maksymalną swobodą.", icon: 'shuffle' },
     ],
     faq: [
-      { question: "Czym są etykiety stron i numery stron?", answer: "Zwykłe numery stron to wizualne bloki tekstu renderowane bezpośrednio na papierowym płótnie (widoczne po wydrukowaniu). Etykiety stron to jednak metadane strukturalne wprowadzone do katalogu PDF. Kontrolują zawartość wyświetlaną pod miniaturami oraz w polu wyszukiwania strony w oprogramowaniu takim jak Adobe Acrobat lub Apple Preview." },
+      { question: "Czym są etykiety stron i numery stron?", answer: "Zwykłe numery stron to wizualne bloki tekstu renderowane bezpośrednio na papierowym płótnie (widoczne po wydrukowaniu). Etykiety stron to jednak metadane strukturalne wprowadzone do katalogu PDF. Kontrolują zawartość wyświetlaną pod miniaturami oraz w polu wyszukiwania strony w oprogramowaniu takim jak PDF lub Apple Preview." },
       { question: "Co się stanie, jeśli pozostawię zakres stron pusty?", answer: "Pozostawienie pustego zakresu stron powoduje, że reguła zostanie zastosowana globalnie do wszystkich stron dokumentu." },
       { question: "Jak obsługiwane są nakładające się reguły?", answer: "Reguły są oceniane sekwencyjnie w kolejności, w jakiej są wymienione. Jeśli zakres stron późniejszej reguły pokrywa się z wcześniejszą, późniejsza reguła ma pierwszeństwo i zastępuje etykietę tej strony." },
     ],
@@ -2465,7 +2465,7 @@ export const toolContentPl: Record<string, ToolContent> = {
     title: "Projektant logiki formularzy",
     metaDescription: "Projektuj dynamiczne zachowania na płótnie węzłów w stylu glassmorphism i wstawiaj interaktywną logikę AcroJS do formularzy PDF.",
     keywords: ["Logika formularza PDF", "Dodawanie AcroJS", "przepływ węzła", "interaktywny plik PDF", "zależności pól"],
-    description: "\n      <p>Interaktywny projektant logiki formularzy to pionierskie narzędzie, które wypełnia ogromną lukę w możliwościach plików PDF: tworzy aktywne, responsywne pola zamiast płaskich, martwych formularzy.</p>\n      <p>Dzięki naszemu płótnu wizualnemu zawierającemu „świecące węzły szklanomorficzne” (zbudowanego na platformie React Flow) pola formularzy są reprezentowane jako połączone moduły. Możesz przeciągać linki, aby zdefiniować relacje: np. gdy pole wyboru jest zaznaczone ➜ włącz wprowadzanie tekstu ➜ automatycznie obliczaj wartości i aktualizuj pole sumy.</p>\n      <p>Po zaprojektowaniu silnik AcroJS tworzy logikę do oficjalnego kodu JavaScript programu Acrobat i wstawia ją do słowników „/AA” (akcje dodatkowe) formatu AcroForm. Interaktywne zachowania są następnie wykonywane natywnie w dowolnym standardowym czytniku plików PDF.</p>\n    ",
+    description: "\n      <p>Interaktywny projektant logiki formularzy to pionierskie narzędzie, które wypełnia ogromną lukę w możliwościach plików PDF: tworzy aktywne, responsywne pola zamiast płaskich, martwych formularzy.</p>\n      <p>Dzięki naszemu płótnu wizualnemu zawierającemu „świecące węzły szklanomorficzne” (zbudowanego na platformie React Flow) pola formularzy są reprezentowane jako połączone moduły. Możesz przeciągać linki, aby zdefiniować relacje: np. gdy pole wyboru jest zaznaczone ➜ włącz wprowadzanie tekstu ➜ automatycznie obliczaj wartości i aktualizuj pole sumy.</p>\n      <p>Po zaprojektowaniu silnik AcroJS tworzy logikę do oficjalnego kodu JavaScript programu i wstawia ją do słowników „/AA” (akcje dodatkowe) formatu AcroForm. Interaktywne zachowania są następnie wykonywane natywnie w dowolnym standardowym czytniku plików PDF.</p>\n    ",
     howToUse: [
       { step: 1, title: "Prześlij interaktywny plik PDF", description: "Podaj plik PDF, który ma już aktywne pola formularza (AcroForm)." },
       { step: 2, title: "Zaplanuj logikę na płótnie", description: "Połącz pola jako węzły. Połącz zdarzenia wyjściowe (zmiana, rozmycie) z działaniami docelowymi (pokaż, ukryj, oblicz, wyłącz)." },
@@ -2478,7 +2478,7 @@ export const toolContentPl: Record<string, ToolContent> = {
     ],
     faq: [
       { question: "Czy potrzebuję pliku PDF z wcześniej istniejącymi polami?", answer: "Tak. To narzędzie służy do wiązania reguł logicznych z istniejącymi polami. Jeśli Twój plik PDF nie zawiera pól interaktywnych, skorzystaj z naszego narzędzia Kreator formularzy, aby najpierw dodać dane wejściowe i pola wyboru." },
-      { question: "Czy ta logika będzie działać na dowolnym czytniku plików PDF?", answer: "Działa na wszystkich czytnikach PDF zgodnych ze standardami Adobe PDF i obsługujących Acrobat JavaScript (takich jak Adobe Acrobat Reader, Foxit Reader i główne przeglądarki internetowe). Minimalistyczne czytniki mobilne mogą obsługiwać tylko podstawowe działania." },
+      { question: "Czy ta logika będzie działać na dowolnym czytniku plików PDF?", answer: "Działa na wszystkich czytnikach PDF zgodnych ze standardami PDF i obsługujących JavaScript (takich jak PDF, Foxit Reader i główne przeglądarki internetowe). Minimalistyczne czytniki mobilne mogą obsługiwać tylko podstawowe działania." },
       { question: "Czy ma to wpływ na drukowanie na papierze?", answer: "Wcale nie. Dodane skrypty działają na ekranie tylko podczas wypełniania formularza. Podczas drukowania bieżący stan pól jest drukowany statycznie, bez wizualizacji węzłów." },
     ],
   },
@@ -2899,7 +2899,7 @@ export const toolContentPl: Record<string, ToolContent> = {
     ],
     faq: [
       { question: "Czy to zniekształci mój oryginalny tekst PDF?", answer: "Wcale nie. Algorytm rozszerza wymiar papieru na zewnątrz. Oryginalna treść zachowuje swój układ, czcionki i rozdzielczość; po prostu rozciągamy białą przestrzeń na granicach i rysujemy na nich siatki." },
-      { question: "Czy można pisać w notatniku zwykłym długopisem?", answer: "Tak. Nowe strony PDF są tworzone natywnie. Popularne aplikacje do robienia notatek na tabletach, takie jak Goodnotes, Notability, Xodo i Acrobat, umożliwiają pisanie, wyróżnianie i bazgranie bezpośrednio w nowej przestrzeni siatki." },
+      { question: "Czy można pisać w notatniku zwykłym długopisem?", answer: "Tak. Nowe strony PDF są tworzone natywnie. Popularne aplikacje do robienia notatek na tabletach, takie jak Goodnotes, Notability, Xodo i , umożliwiają pisanie, wyróżnianie i bazgranie bezpośrednio w nowej przestrzeni siatki." },
       { question: "Czy linie siatki są ciemne i rozpraszają uwagę?", answer: "Wybraliśmy trzy subtelne, przyjazne dla oka kolory (miękki niebieskoszary, ciepły brąz i świecąca zieleń). Linie są cienkie i delikatne, służą jako wskazówki, nie odrywając Cię od oryginalnej zawartości strony." },
     ],
   },

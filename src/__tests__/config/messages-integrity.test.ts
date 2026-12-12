@@ -42,6 +42,19 @@ function getRichTextTags(message: string): string[] {
 }
 
 describe('message catalog integrity', () => {
+  it('provides a complete Portuguese catalog without Chinese interface text', () => {
+    const english = JSON.parse(readFileSync(join(messagesDir, 'en.json'), 'utf8')) as MessageCatalog;
+    const portuguese = JSON.parse(readFileSync(join(messagesDir, 'pt.json'), 'utf8')) as MessageCatalog;
+
+    expect(getNestedValue(portuguese, 'home.workspace.open')).toBe('Abrir PDF');
+    for (const [path] of getStringLeaves(english)) {
+      expect(getNestedValue(portuguese, path), path).toEqual(expect.any(String));
+    }
+    for (const [path, text] of getStringLeaves(portuguese)) {
+      expect(text, path).not.toMatch(/\p{Script=Han}/u);
+    }
+  });
+
   it('keeps Polish messages structurally and token-compatible with English', () => {
     const english = JSON.parse(readFileSync(join(messagesDir, 'en.json'), 'utf8')) as MessageCatalog;
     const polish = JSON.parse(readFileSync(join(messagesDir, 'pl.json'), 'utf8')) as MessageCatalog;

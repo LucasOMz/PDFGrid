@@ -1891,15 +1891,15 @@ export const toolContentIt: Record<string, ToolContent> = {
   },
   "psd-to-pdf": {
     "title": "PSD in PDF",
-    "metaDescription": "Converti file Adobe Photoshop (PSD) in formato PDF. Supporta più file e preserva la qualità delle immagini.",
+    "metaDescription": "Converti file PSD in formato PDF. Supporta più file e preserva la qualità delle immagini.",
     "keywords": [
       "psd in pdf",
       "converti psd",
       "photoshop in pdf",
       "convertitore psd",
-      "adobe psd in pdf"
+      "psd in pdf"
     ],
-    "description": "\n      <p>PSD in PDF converte file Adobe Photoshop (PSD) in documenti PDF. Questo strumento ti permette di visualizzare e condividere i design PSD senza avere Photoshop installato.</p>\n      <p>Puoi convertire più file PSD contemporaneamente e combinarli in un unico documento PDF. Lo strumento elabora ogni PSD renderizzando i livelli visibili in pagine PDF di alta qualità.</p>\n      <p>Tutta la conversione avviene localmente nel tuo browser, garantendo che i tuoi design restino privati e sicuri.</p>\n    ",
+    "description": "\n      <p>PSD in PDF converte file PSD in documenti PDF. Questo strumento ti permette di visualizzare e condividere i design PSD senza avere Photoshop installato.</p>\n      <p>Puoi convertire più file PSD contemporaneamente e combinarli in un unico documento PDF. Lo strumento elabora ogni PSD renderizzando i livelli visibili in pagine PDF di alta qualità.</p>\n      <p>Tutta la conversione avviene localmente nel tuo browser, garantendo che i tuoi design restino privati e sicuri.</p>\n    ",
     "howToUse": [
       {
         "step": 1,
@@ -1937,7 +1937,7 @@ export const toolContentIt: Record<string, ToolContent> = {
     "faq": [
       {
         "question": "Serve avere Photoshop installato?",
-        "answer": "No, questo strumento funziona interamente nel browser senza richiedere Adobe Photoshop."
+        "answer": "No, questo strumento funziona interamente nel browser senza richiedere PSD."
       },
       {
         "question": "I livelli vengono preservati?",
@@ -5936,7 +5936,7 @@ export const toolContentIt: Record<string, ToolContent> = {
       "PDF interattivo",
       "dipendenze campi"
     ],
-    "description": "\n        <p>Il Progettista Logico di Moduli Interattivi è uno strumento pionieristico che colma una grande lacuna nelle funzionalità PDF: la creazione di campi attivi e reattivi invece di moduli piatti e statici.</p>\n        <p>Attraverso la nostra tela visiva con \"nodi in stile glassmorphic luminosi\" (basata su React Flow), i campi del modulo sono rappresentati come moduli collegati. È possibile trascinare i collegamenti per definire le relazioni: ad es., quando una casella di controllo viene selezionata ➜ abilitare un inserimento di testo ➜ calcolare automaticamente i valori e aggiornare un campo totale.</p>\n        <p>Una volta progettato, il motore AcroJS compila la logica in Acrobat JavaScript ufficiale e la inietta nei dizionari '/AA' (Azioni Aggiuntive) dell'AcroForm. I comportamenti interattivi vengono eseguiti nativamente in qualsiasi lettore PDF standard.</p>\n      ",
+    "description": "\n        <p>Il Progettista Logico di Moduli Interattivi è uno strumento pionieristico che colma una grande lacuna nelle funzionalità PDF: la creazione di campi attivi e reattivi invece di moduli piatti e statici.</p>\n        <p>Attraverso la nostra tela visiva con \"nodi in stile glassmorphic luminosi\" (basata su React Flow), i campi del modulo sono rappresentati come moduli collegati. È possibile trascinare i collegamenti per definire le relazioni: ad es., quando una casella di controllo viene selezionata ➜ abilitare un inserimento di testo ➜ calcolare automaticamente i valori e aggiornare un campo totale.</p>\n        <p>Una volta progettato, il motore AcroJS compila la logica in JavaScript ufficiale e la inietta nei dizionari '/AA' (Azioni Aggiuntive) dell'AcroForm. I comportamenti interattivi vengono eseguiti nativamente in qualsiasi lettore PDF standard.</p>\n      ",
     "howToUse": [
       {
         "step": 1,
@@ -5978,7 +5978,7 @@ export const toolContentIt: Record<string, ToolContent> = {
       },
       {
         "question": "Questa logica funzionerà su qualsiasi lettore PDF?",
-        "answer": "Funziona su tutti i lettori PDF conformi agli standard Adobe e che supportano Acrobat JavaScript (come Adobe Acrobat Reader, Foxit Reader e i principali browser web). I lettori mobili minimalisti potrebbero supportare solo azioni di base."
+        "answer": "Funziona su tutti i lettori PDF conformi agli standard e che supportano JavaScript (come PDF, Foxit Reader e i principali browser web). I lettori mobili minimalisti potrebbero supportare solo azioni di base."
       },
       {
         "question": "Questo influisce sulla stampa su carta?",
@@ -6271,7 +6271,7 @@ export const toolContentIt: Record<string, ToolContent> = {
     "faq": [
       {
         "question": "What are page labels vs page numbers?",
-        "answer": "Ordinary page numbers are visual text blocks rendered directly on the paper canvas (visible when printed). Page labels, however, are structural metadata injected into the PDF catalog. They control what is displayed underneath thumbnails and in the page lookup box inside software like Adobe Acrobat or Apple Preview."
+        "answer": "Ordinary page numbers are visual text blocks rendered directly on the paper canvas (visible when printed). Page labels, however, are structural metadata injected into the PDF catalog. They control what is displayed underneath thumbnails and in the page lookup box inside software like PDF or Apple Preview."
       },
       {
         "question": "What happens if I leave the Page Range empty?",
@@ -7746,7 +7746,7 @@ export const toolContentIt: Record<string, ToolContent> = {
       },
       {
         "question": "Can standard hand-writing pens write in the scratchpad?",
-        "answer": "Yes. The new PDF pages are compiled natively. Popular tablet note-taking applications like Goodnotes, Notability, Xodo, and Acrobat can write, highlight, and doodle directly in the new grid space."
+        "answer": "Sim. Você pode escrever, destacar e desenhar no espaço em grade com um leitor de PDF que ofereça ferramentas de anotação."
       },
       {
         "question": "Are grid lines dark and distracting?",

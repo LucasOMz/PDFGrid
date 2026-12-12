@@ -4808,7 +4808,7 @@ export const toolContentFr: Record<string, ToolContent> = {
       "PDF interactif",
       "dépendances de champs"
     ],
-    "description": "\n        <p>Le Concepteur Logique de Formulaire Interactif est un outil pionnier qui comble un manque majeur dans les fonctionnalités PDF : la création de champs actifs et réactifs au lieu de formulaires plats et statiques.</p>\n        <p>Grâce à notre canevas visuel doté de \"nœuds effet verre dépoli lumineux\" (basé sur React Flow), les champs de formulaire sont représentés comme des modules connectés. Vous pouvez faire glisser des liens pour définir des relations : ex., lorsqu'une case est cochée ➜ activer une saisie de texte ➜ calculer automatiquement les valeurs et mettre à jour un champ total.</p>\n        <p>Une fois conçu, le moteur AcroJS compile la logique en Acrobat JavaScript officiel et l'injecte dans les dictionnaires '/AA' (Actions Additionnelles) de l'AcroForm. Les comportements interactifs s'exécutent nativement dans tout lecteur PDF standard.</p>\n      ",
+    "description": "\n        <p>Le Concepteur Logique de Formulaire Interactif est un outil pionnier qui comble un manque majeur dans les fonctionnalités PDF : la création de champs actifs et réactifs au lieu de formulaires plats et statiques.</p>\n        <p>Grâce à notre canevas visuel doté de \"nœuds effet verre dépoli lumineux\" (basé sur React Flow), les champs de formulaire sont représentés comme des modules connectés. Vous pouvez faire glisser des liens pour définir des relations : ex., lorsqu'une case est cochée ➜ activer une saisie de texte ➜ calculer automatiquement les valeurs et mettre à jour un champ total.</p>\n        <p>Une fois conçu, le moteur AcroJS compile la logique en JavaScript officiel et l'injecte dans les dictionnaires '/AA' (Actions Additionnelles) de l'AcroForm. Les comportements interactifs s'exécutent nativement dans tout lecteur PDF standard.</p>\n      ",
     "howToUse": [
       {
         "step": 1,
@@ -4850,7 +4850,7 @@ export const toolContentFr: Record<string, ToolContent> = {
       },
       {
         "question": "Cette logique fonctionnera-t-elle sur n'importe quel lecteur PDF ?",
-        "answer": "Elle fonctionne sur tous les lecteurs PDF conformes aux normes Adobe PDF et prenant en charge Acrobat JavaScript (tels qu'Adobe Acrobat Reader, Foxit Reader et les principaux navigateurs Web). Les lecteurs mobiles minimalistes peuvent ne prendre en charge que les actions de base."
+        "answer": "Elle fonctionne sur tous les lecteurs PDF conformes aux normes PDF et prenant en charge JavaScript (tels qu'PDF, Foxit Reader et les principaux navigateurs Web). Les lecteurs mobiles minimalistes peuvent ne prendre en charge que les actions de base."
       },
       {
         "question": "Cela affecte-t-il l'impression papier ?",
@@ -5143,7 +5143,7 @@ export const toolContentFr: Record<string, ToolContent> = {
     "faq": [
       {
         "question": "What are page labels vs page numbers?",
-        "answer": "Ordinary page numbers are visual text blocks rendered directly on the paper canvas (visible when printed). Page labels, however, are structural metadata injected into the PDF catalog. They control what is displayed underneath thumbnails and in the page lookup box inside software like Adobe Acrobat or Apple Preview."
+        "answer": "Ordinary page numbers are visual text blocks rendered directly on the paper canvas (visible when printed). Page labels, however, are structural metadata injected into the PDF catalog. They control what is displayed underneath thumbnails and in the page lookup box inside software like PDF or Apple Preview."
       },
       {
         "question": "What happens if I leave the Page Range empty?",
@@ -6617,7 +6617,7 @@ export const toolContentFr: Record<string, ToolContent> = {
       },
       {
         "question": "Can standard hand-writing pens write in the scratchpad?",
-        "answer": "Yes. The new PDF pages are compiled natively. Popular tablet note-taking applications like Goodnotes, Notability, Xodo, and Acrobat can write, highlight, and doodle directly in the new grid space."
+        "answer": "Sim. Você pode escrever, destacar e desenhar no espaço em grade com um leitor de PDF que ofereça ferramentas de anotação."
       },
       {
         "question": "Are grid lines dark and distracting?",
@@ -6685,15 +6685,15 @@ export const toolContentFr: Record<string, ToolContent> = {
   },
   "psd-to-pdf": {
     "title": "PSD en PDF",
-    "metaDescription": "Convertissez des fichiers Adobe Photoshop (PSD) au format PDF. Prend en charge plusieurs fichiers et préserve la qualité des images.",
+    "metaDescription": "Convertissez des fichiers PSD au format PDF. Prend en charge plusieurs fichiers et préserve la qualité des images.",
     "keywords": [
       "psd en pdf",
       "convertir psd",
       "photoshop en pdf",
       "convertisseur psd",
-      "adobe psd en pdf"
+      "psd en pdf"
     ],
-    "description": "\n      <p>L'outil PSD en PDF convertit les fichiers Adobe Photoshop (PSD) en documents PDF. Cet outil vous permet de visualiser et de partager des conceptions PSD sans avoir besoin d'installer Photoshop.</p>\n      <p>Vous pouvez convertir plusieurs fichiers PSD à la fois et les combiner en un seul document PDF. L'outil traite chaque fichier PSD en rendant les calques visibles dans des pages PDF de haute qualité.</p>\n      <p>Toute la conversion s'effectue localement dans votre navigateur, garantissant ainsi que vos conceptions restent privées et sécurisées.</p>\n    ",
+    "description": "\n      <p>L'outil PSD en PDF convertit les fichiers PSD en documents PDF. Cet outil vous permet de visualiser et de partager des conceptions PSD sans avoir besoin d'installer Photoshop.</p>\n      <p>Vous pouvez convertir plusieurs fichiers PSD à la fois et les combiner en un seul document PDF. L'outil traite chaque fichier PSD en rendant les calques visibles dans des pages PDF de haute qualité.</p>\n      <p>Toute la conversion s'effectue localement dans votre navigateur, garantissant ainsi que vos conceptions restent privées et sécurisées.</p>\n    ",
     "howToUse": [
       {
         "step": 1,
@@ -6731,7 +6731,7 @@ export const toolContentFr: Record<string, ToolContent> = {
     "faq": [
       {
         "question": "Dois-je installer Photoshop ?",
-        "answer": "Non, cet outil fonctionne entièrement dans votre navigateur sans nécessiter Adobe Photoshop."
+        "answer": "Non, cet outil fonctionne entièrement dans votre navigateur sans nécessiter PSD."
       },
       {
         "question": "Les calques sont-ils préservés ?",

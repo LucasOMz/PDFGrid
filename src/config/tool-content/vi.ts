@@ -1892,15 +1892,15 @@ export const toolContentVn: Record<string, ToolContent> = {
   },
   "psd-to-pdf": {
     "title": "PSD sang PDF",
-    "metaDescription": "Chuyển đổi tệp Adobe Photoshop (PSD) sang định dạng PDF. Hỗ trợ nhiều tệp và bảo toàn chất lượng hình ảnh.",
+    "metaDescription": "Chuyển đổi tệp PSD sang định dạng PDF. Hỗ trợ nhiều tệp và bảo toàn chất lượng hình ảnh.",
     "keywords": [
       "psd sang pdf",
       "chuyển đổi psd",
       "photoshop sang pdf",
       "trình chuyển đổi psd",
-      "adobe psd sang pdf"
+      "psd sang pdf"
     ],
-    "description": "\n      <p>PSD sang PDF chuyển đổi tệp Adobe Photoshop (PSD) thành tài liệu PDF chất lượng cao. Công cụ này cho phép bạn xem và chia sẻ thiết kế PSD mà không cần cài đặt Photoshop.</p>\n      <p>Bạn có thể chuyển đổi nhiều tệp PSD cùng lúc và kết hợp chúng thành một tài liệu PDF duy nhất. Công cụ xử lý từng tệp PSD, kết xuất các lớp hiển thị thành trang PDF chất lượng cao.</p>\n      <p>Tất cả chuyển đổi diễn ra cục bộ trong trình duyệt của bạn, đảm bảo thiết kế của bạn vẫn riêng tư và an toàn.</p>\n    ",
+    "description": "\n      <p>PSD sang PDF chuyển đổi tệp PSD thành tài liệu PDF chất lượng cao. Công cụ này cho phép bạn xem và chia sẻ thiết kế PSD mà không cần cài đặt Photoshop.</p>\n      <p>Bạn có thể chuyển đổi nhiều tệp PSD cùng lúc và kết hợp chúng thành một tài liệu PDF duy nhất. Công cụ xử lý từng tệp PSD, kết xuất các lớp hiển thị thành trang PDF chất lượng cao.</p>\n      <p>Tất cả chuyển đổi diễn ra cục bộ trong trình duyệt của bạn, đảm bảo thiết kế của bạn vẫn riêng tư và an toàn.</p>\n    ",
     "howToUse": [
       {
         "step": 1,
@@ -1938,7 +1938,7 @@ export const toolContentVn: Record<string, ToolContent> = {
     "faq": [
       {
         "question": "Tôi có cần cài đặt Photoshop không?",
-        "answer": "Không, công cụ này hoạt động hoàn toàn trong trình duyệt của bạn mà không yêu cầu Adobe Photoshop."
+        "answer": "Không, công cụ này hoạt động hoàn toàn trong trình duyệt của bạn mà không yêu cầu PSD."
       },
       {
         "question": "Lớp có được bảo toàn không?",
@@ -5798,7 +5798,7 @@ export const toolContentVn: Record<string, ToolContent> = {
       "PDF tương tác",
       "phụ thuộc trường"
     ],
-    "description": "\n        <p>Trình Thiết Kế Logic Biểu Mẫu Tương Tác là một công cụ tiên phong lấp đầy khoảng trống lớn trong các tính năng PDF: tạo các trường hoạt động, phản hồi thay vì các biểu mẫu phẳng, tĩnh.</p>\n        <p>Thông qua khung hình trực quan của chúng tôi với các \"nút giả kính phát sáng\" (được xây dựng trên React Flow), các trường biểu mẫu được biểu diễn dưới dạng các mô-đun được kết nối. Bạn có thể kéo các liên kết để xác định mối quan hệ: ví dụ: khi một hộp kiểm được tích ➜ kích hoạt một ô nhập văn bản ➜ tự động tính toán các giá trị và cập nhật trường tổng số.</p>\n        <p>Sau khi được thiết kế, công cụ AcroJS sẽ biên dịch logic thành Acrobat JavaScript chính thức và nhúng nó vào từ điển '/AA' (Hành động bổ sung) của AcroForm. Các hành vi tương tác sau đó được thực thi trực tiếp bên trong bất kỳ trình đọc PDF tiêu chuẩn nào.</p>\n      ",
+    "description": "\n        <p>Trình Thiết Kế Logic Biểu Mẫu Tương Tác là một công cụ tiên phong lấp đầy khoảng trống lớn trong các tính năng PDF: tạo các trường hoạt động, phản hồi thay vì các biểu mẫu phẳng, tĩnh.</p>\n        <p>Thông qua khung hình trực quan của chúng tôi với các \"nút giả kính phát sáng\" (được xây dựng trên React Flow), các trường biểu mẫu được biểu diễn dưới dạng các mô-đun được kết nối. Bạn có thể kéo các liên kết để xác định mối quan hệ: ví dụ: khi một hộp kiểm được tích ➜ kích hoạt một ô nhập văn bản ➜ tự động tính toán các giá trị và cập nhật trường tổng số.</p>\n        <p>Sau khi được thiết kế, công cụ AcroJS sẽ biên dịch logic thành JavaScript chính thức và nhúng nó vào từ điển '/AA' (Hành động bổ sung) của AcroForm. Các hành vi tương tác sau đó được thực thi trực tiếp bên trong bất kỳ trình đọc PDF tiêu chuẩn nào.</p>\n      ",
     "howToUse": [
       {
         "step": 1,
@@ -5840,7 +5840,7 @@ export const toolContentVn: Record<string, ToolContent> = {
       },
       {
         "question": "Logic này có chạy trên mọi trình đọc PDF không?",
-        "answer": "Nó chạy trên tất cả các trình đọc PDF tuân thủ tiêu chuẩn Adobe PDF và hỗ trợ Acrobat JavaScript (như Adobe Acrobat Reader, Foxit Reader và các trình duyệt web lớn). Trình đọc di động tối giản có thể chỉ hỗ trợ các hành động cơ bản."
+        "answer": "Nó chạy trên tất cả các trình đọc PDF tuân thủ tiêu chuẩn PDF và hỗ trợ JavaScript (như PDF, Foxit Reader và các trình duyệt web lớn). Trình đọc di động tối giản có thể chỉ hỗ trợ các hành động cơ bản."
       },
       {
         "question": "Điều này có ảnh hưởng đến việc in giấy không?",
@@ -6133,7 +6133,7 @@ export const toolContentVn: Record<string, ToolContent> = {
     "faq": [
       {
         "question": "What are page labels vs page numbers?",
-        "answer": "Ordinary page numbers are visual text blocks rendered directly on the paper canvas (visible when printed). Page labels, however, are structural metadata injected into the PDF catalog. They control what is displayed underneath thumbnails and in the page lookup box inside software like Adobe Acrobat or Apple Preview."
+        "answer": "Ordinary page numbers are visual text blocks rendered directly on the paper canvas (visible when printed). Page labels, however, are structural metadata injected into the PDF catalog. They control what is displayed underneath thumbnails and in the page lookup box inside software like PDF or Apple Preview."
       },
       {
         "question": "What happens if I leave the Page Range empty?",
@@ -7606,7 +7606,7 @@ export const toolContentVn: Record<string, ToolContent> = {
       },
       {
         "question": "Can standard hand-writing pens write in the scratchpad?",
-        "answer": "Yes. The new PDF pages are compiled natively. Popular tablet note-taking applications like Goodnotes, Notability, Xodo, and Acrobat can write, highlight, and doodle directly in the new grid space."
+        "answer": "Sim. Você pode escrever, destacar e desenhar no espaço em grade com um leitor de PDF que ofereça ferramentas de anotação."
       },
       {
         "question": "Are grid lines dark and distracting?",

@@ -1027,7 +1027,7 @@ export const toolContentZh: Record<string, ToolContent> = {
       { title: '特殊页码跳跃与奇偶映射', description: '为奇数页与偶数页或 disjoint 的页码段映射完全不同的前缀与编码，极富定制自由度。', icon: 'shuffle' },
     ],
     faq: [
-      { question: '什么是页面标签？它和普通的页码（Page Numbers）有什么区别？', answer: '普通的页码是在 PDF 页面内容层直接绘制的文本（打印可见）；而页面标签则是写入 PDF 字典的元数据（物理标签）。它决定了用户在使用 Adobe Acrobat 等 PDF 阅读器时，缩略图下方以及顶部页码跳转框内显示什么，更方便电子化检索。' },
+      { question: '什么是页面标签？它和普通的页码（Page Numbers）有什么区别？', answer: '普通的页码是在 PDF 页面内容层直接绘制的文本（打印可见）；而页面标签则是写入 PDF 字典的元数据（物理标签）。它决定了用户在使用 PDF 等 PDF 阅读器时，缩略图下方以及顶部页码跳转框内显示什么，更方便电子化检索。' },
       { question: '留空“页码范围”会发生什么？', answer: '如果您将页码范围留空，则该条规则将自动应用到文档的所有页面中。' },
       { question: '如果我不小心定义了重叠的页码规则，系统会如何处理？', answer: '我们的算法会按照规则的添加顺序进行最终覆盖，后添加的规则若与先前的规则范围重叠，会优先覆盖重叠的页面，其余部分继续正常保留。' },
     ],
@@ -1482,10 +1482,10 @@ export const toolContentZh: Record<string, ToolContent> = {
 
   'psd-to-pdf': {
     title: 'PSD转PDF',
-    metaDescription: '将Adobe Photoshop (PSD)文件转换为PDF。保留图层和高质量。',
-    keywords: ['psd转pdf', '转换psd', 'photoshop转pdf', 'adobe psd转pdf'],
+    metaDescription: '将PSD文件转换为PDF。保留图层和高质量。',
+    keywords: ['psd转pdf', '转换psd', 'photoshop转pdf', 'psd转pdf'],
     description: `
-      <p>直接在浏览器中将Adobe Photoshop (PSD)文件转换为PDF格式。此工具处理复杂的PSD文件，并在转换过程中保持高质量的视觉效果。</p>
+      <p>直接在浏览器中将PSD文件转换为PDF格式。此工具处理复杂的PSD文件，并在转换过程中保持高质量的视觉效果。</p>
       <p>非常适合设计师和艺术家与没有安装Photoshop的客户或同事分享他们的作品。转换生成干净、可视化的PDF文档。</p>
       <p>所有处理都在本地完成，确保您的设计和作品保留在设备上，保持私密和安全。</p>
     `,
@@ -1500,7 +1500,7 @@ export const toolContentZh: Record<string, ToolContent> = {
       { title: '打印准备', description: '将PSD设计转换为PDF，以便打印服务更好地处理。', icon: 'printer' },
     ],
     faq: [
-      { question: '需要安装Photoshop吗？', answer: '不需要，此工具完全在浏览器中运行，无需Adobe Photoshop。' },
+      { question: '需要安装Photoshop吗？', answer: '不需要，此工具完全在浏览器中运行，无需PSD。' },
       { question: '图层会保留吗？', answer: '生成的PDF是用于查看的PSD扁平化版本。' },
       { question: '有文件大小限制吗？', answer: '我们支持大文件，但非常大的高分辨率PSD可能需要更长的处理时间。' },
     ],
@@ -2964,7 +2964,7 @@ export const toolContentZh: Record<string, ToolContent> = {
     description: `
       <p>可编程PDF表单逻辑设计舱是填补PDF高级交互空白的革新性工具。传统的PDF表单都是死板的静态字段，而本工具能让您的PDF表单像现代Web应用一样具备动态交互逻辑。</p>
       <p>通过基于 React Flow 构建的“毛玻璃发光节点”可视化画布，您的PDF表单字段会变成可交互的逻辑节点。你可以通过拖拽连线，为它们定义各种触发条件与行为动作（如：当复选框被勾选 ➜ 启用原本禁用的输入框 ➜ 自动计算总价并填充）。</p>
-      <p>设计完毕后，底层的 AcroJS 脚本注入引擎会将逻辑完全编译为标准的 Acrobat JavaScript 并埋入 PDF 的交互表单字典 '/AA' 中，使该文档在任意标准 PDF 阅读器中均能生效。</p>
+      <p>设计完毕后，底层的 AcroJS 脚本注入引擎会将逻辑完全编译为标准的 JavaScript 并埋入 PDF 的交互表单字典 '/AA' 中，使该文档在任意标准 PDF 阅读器中均能生效。</p>
     `,
     howToUse: [
       { step: 1, title: '上传交互式PDF表单', description: '上传已包含交互表单字段（AcroForm）的PDF文件。' },
@@ -2978,7 +2978,7 @@ export const toolContentZh: Record<string, ToolContent> = {
     ],
     faq: [
       { question: '这需要我的 PDF 预先有表单字段吗？', answer: '是的。该工具用于为已有的 PDF 表单字段添加高级逻辑。如果您没有表单字段，可以先使用我们的表单创建工具添加输入框和复选框。' },
-      { question: '生成的交互逻辑在所有 PDF 阅读器上都能运行吗？', answer: '只要阅读器遵循 Adobe PDF 标准并支持 Acrobat JavaScript（如 Adobe Reader, Foxit Reader, Chrome/Edge 浏览器内置阅读器等），联动逻辑均能完美执行。部分精简版移动端阅读器可能支持有限。' },
+      { question: '生成的交互逻辑在所有 PDF 阅读器上都能运行吗？', answer: '只要阅读器遵循 PDF 标准并支持 JavaScript（如 Reader, Foxit Reader, Chrome/Edge 浏览器内置阅读器等），联动逻辑均能完美执行。部分精简版移动端阅读器可能支持有限。' },
       { question: '会影响 PDF 的正常打印吗？', answer: '完全不会。注入的脚本只在屏幕交互时运行，打印时会根据当前的表单内容静态度量打印，不包含任何连线痕迹。' },
     ],
   },
@@ -3479,7 +3479,7 @@ export const toolContentZh: Record<string, ToolContent> = {
     ],
     faq: [
       { question: '拼接草稿纸后，原来的文档内容会被挤压吗？', answer: '完全不会。算法是“向外拓宽页面物理尺寸”，而不是在原有页面内画网格。原本的书籍文字、排版和清晰度 100% 保持一模一样，只是画布边缘变宽了。' },
-      { question: '所有的手写笔（如 Apple Pencil）在拼接区都能写字吗？', answer: '是的。因为拼接后产生的是一个标准的 PDF 页面整体，任何支持标准 PDF 批注涂鸦的阅读软件（如 Goodnotes、Notability、Acrobat Reader、Xodo 等）都可以完美把拼接区当作原生可书写区域。' },
+      { question: '所有的手写笔（如 Apple Pencil）在拼接区都能写字吗？', answer: '是的。因为拼接后产生的是一个标准的 PDF 页面整体，任何支持标准 PDF 批注涂鸦的阅读软件（如 Goodnotes、Notability、PDF、Xodo 等）都可以完美把拼接区当作原生可书写区域。' },
       { question: '可以自定义网格的颜色和线条粗细吗？', answer: '支持。我们精心调配了浅蓝灰色、淡雅棕色和三维晶莹绿三种护眼网格线条，您可以根据阅读习惯自由挑选，线条细腻柔和，绝对不抢正文的视觉。' },
     ],
   },

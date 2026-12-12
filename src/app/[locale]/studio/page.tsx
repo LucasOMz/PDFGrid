@@ -16,12 +16,13 @@ export async function generateMetadata({ params }: StudioPageProps): Promise<Met
   const { locale } = await params;
   const validLocale = locales.includes(locale as Locale) ? (locale as Locale) : 'en';
   const isZh = validLocale === 'zh';
+  const isPt = validLocale === 'pt';
 
   return generateBaseMetadata({
     locale: validLocale,
     path: '/studio',
-    title: isZh ? 'PDFGrid Studio - 紧凑一体化 PDF 编辑工作台' : 'PDFGrid Studio - All-in-One Compact PDF Editor Workspace',
-    description: isZh
+    title: isPt ? 'PDFGrid Studio — Editor de PDF' : isZh ? 'PDFGrid Studio - 紧凑一体化 PDF 编辑工作台' : 'PDFGrid Studio - All-in-One Compact PDF Editor Workspace',
+    description: isPt ? 'Abra, edite, organize e exporte PDFs direto no navegador.' : isZh
       ? '全新紧凑单视窗工作台：集中查看、就地链式编辑、旋转、水印、压缩与统一导出，无需反复上传跳转。'
       : 'Compact all-in-one PDF workspace: view, edit, rotate, watermark, compress, and export in a single view without re-uploading.',
   });
