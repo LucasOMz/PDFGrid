@@ -269,45 +269,9 @@ docker compose --profile dev up web-dev
 
 ## 🚀 Publicação em produção
 
-O PDFGrid usa exportação estática (`output: 'export'`) e pode ser publicado em plataformas de hospedagem estática sem um servidor Node.js. Consulte as instruções completas no [guia de publicação](DEPLOYMENT.md).
+O PDFGrid é distribuído como imagem Docker. A automação do GitHub publica a imagem no GitHub Container Registry. Para compilar e executar a partir do repositório, siga a seção [Executar com Docker](#executar-com-docker).
 
-### Início rápido
-
-1. Gere os arquivos estáticos na pasta `out`.
-   ```bash
-   npm run build
-   ```
-
-2. Publique na plataforma escolhida.
-   - **Vercel** (recomendado) — `vercel --prod`
-   - **Netlify** — `netlify deploy --prod --dir=out`
-   - **GitHub Pages** — envie as alterações para a branch `main` para acionar o GitHub Actions.
-   - **Cloudflare Pages** — `wrangler pages deploy out`
-   - **Docker + Nginx** — `docker compose up -d --build`
-
-### Arquivos de configuração por plataforma
-
-| Arquivo | Plataforma |
-|---------|------------|
-| `vercel.json` | Vercel |
-| `netlify.toml` | Netlify |
-| `.github/workflows/deploy.yml` | GitHub Pages |
-| `public/_headers` | Cloudflare Pages e Netlify |
-| `docker-compose.yml` e `nginx.conf` | Docker e hospedagem própria |
-| `.htaccess` | Apache |
-
-### Observações
-
-- **Cabeçalhos.** Use as configurações de segurança e cache fornecidas para a plataforma escolhida.
-- **Imagens.** A exportação estática usa `images: { unoptimized: true }`.
-- **WebAssembly.** A hospedagem deve servir os arquivos com os tipos MIME corretos.
-- **Subcaminho.** Defina a variável de ambiente `BASE_PATH` durante a compilação para publicar a aplicação em um subdiretório.
-
-### Verificar a publicação
-
-- Abra páginas em idiomas diferentes, como `/pt` e `/en`.
-- Confirme que as páginas das ferramentas carregam.
-- Teste uma operação de processamento de PDF com WebAssembly.
+Após publicar, abra a página inicial e teste uma operação em PDF. Se a instalação usar um subcaminho, informe `BASE_PATH` na compilação.
 
 ## 🤝 Como contribuir
 
