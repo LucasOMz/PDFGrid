@@ -45,6 +45,7 @@ export function SignatureExtractorModal({
   const [error, setError] = useState<string | null>(null);
 
   // PDF Document & Page info
+  const pdfInputRef = useRef<HTMLInputElement>(null);
   const pdfDocRef = useRef<any>(null);
   const [pageCount, setPageCount] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -370,11 +371,11 @@ export function SignatureExtractorModal({
       size="xl"
       className="!max-w-5xl"
     >
-      <div className="space-y-4 max-h-[80vh] overflow-y-auto pr-1">
+      <div className="max-h-[75dvh] space-y-4 overflow-y-auto">
         {/* Step 1: Upload signed PDF */}
         {!file && (
-          <div className="py-8 px-4 text-center border-2 border-dashed border-[hsl(var(--color-border))] rounded-[var(--radius-lg)] hover:border-blue-500 transition-colors bg-[hsl(var(--color-muted)/0.2)]">
-            <div className="w-16 h-16 mx-auto mb-4 flex items-center justify-center rounded-full bg-blue-100 text-blue-600">
+          <div className="py-8 px-4 text-center border-2 border-dashed rounded-xl border-brand-line bg-brand-surface">
+            <div className="w-16 h-16 mx-auto mb-4 flex items-center justify-center rounded-xl border border-brand-line bg-card text-primary">
               <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
                   strokeLinecap="round"
@@ -391,35 +392,31 @@ export function SignatureExtractorModal({
               {ui("extractHelp")}
             </p>
 
-            <label className="inline-flex">
-              <input
-                type="file"
-                accept="application/pdf,.pdf"
-                className="hidden"
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  if (f) handleFileChange(f);
-                }}
-              />
-              <span className="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-md)] bg-blue-600 text-white font-medium hover:bg-blue-700 shadow-sm transition">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                </svg>
-                {ui("chooseSigned")}
-              </span>
-            </label>
+            <input
+              ref={pdfInputRef}
+              type="file"
+              accept="application/pdf,.pdf"
+              className="hidden"
+              onChange={(e) => {
+                const selectedFile = e.target.files?.[0];
+                if (selectedFile) handleFileChange(selectedFile);
+              }}
+            />
+            <Button variant="primary" onClick={() => pdfInputRef.current?.click()}>
+              {ui("chooseSigned")}
+            </Button>
           </div>
         )}
 
         {/* Error / Status Messages */}
         {error && (
-          <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-sm rounded-[var(--radius-md)]">
+          <div className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-foreground">
             {error}
           </div>
         )}
         {statusMessage && (
-          <div className="p-3 bg-green-50 border border-green-200 text-green-700 text-sm rounded-[var(--radius-md)] flex items-center gap-2">
-            <svg className="w-5 h-5 text-green-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <div className="flex items-center gap-2 rounded-md border border-brand-line bg-brand-surface p-3 text-sm text-foreground">
+            <svg className="w-5 h-5 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
             <span>{statusMessage}</span>
@@ -441,7 +438,7 @@ export function SignatureExtractorModal({
               </div>
 
               {/* Page navigation */}
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Button
                   variant="ghost"
                   size="sm"
@@ -474,9 +471,9 @@ export function SignatureExtractorModal({
 
             {/* Detected zones pill list */}
             {detectedZones.length > 0 && (
-              <div className="p-3 bg-blue-50/70 border border-blue-200 rounded-[var(--radius-md)]">
-                <div className="flex items-center gap-2 text-xs font-medium text-blue-800 mb-2">
-                  <svg className="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="rounded-md border border-brand-line bg-brand-surface p-3">
+                <div className="flex items-center gap-2 text-xs font-medium text-primary mb-2">
+                  <svg className="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                   <span>{ui("foundStart")} {detectedZones.length} {ui("foundEnd")}</span>
@@ -489,8 +486,8 @@ export function SignatureExtractorModal({
                       onClick={() => handleSelectZone(z)}
                       className={`text-xs px-2.5 py-1 rounded-full border transition flex items-center gap-1.5 ${
                         z.pageNumber === currentPage
-                          ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                          : 'bg-white text-blue-700 border-blue-300 hover:bg-blue-100'
+                          ? 'border-primary bg-primary text-primary-foreground'
+                          : 'border-brand-line bg-card text-foreground hover:bg-muted'
                       }`}
                     >
                       <span>📍</span>
@@ -505,22 +502,22 @@ export function SignatureExtractorModal({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
               {/* Left Column: Canvas & Crop selection (8 cols) */}
               <div className="lg:col-span-7 flex flex-col space-y-2">
-                <div className="flex items-center justify-between text-xs text-[hsl(var(--color-muted-foreground))]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                   <span>{ui("drawBox")}</span>
-                  <span className="text-[11px] bg-amber-50 text-amber-700 px-2 py-0.5 rounded border border-amber-200">
+                  <span className="rounded border border-brand-line bg-brand-surface px-2 py-0.5 text-[11px] text-primary">
                     {ui("tightBox")}
                   </span>
                 </div>
 
                 <div
                   ref={canvasContainerRef}
-                  className="relative border border-[hsl(var(--color-border))] rounded-[var(--radius-md)] overflow-auto bg-gray-100 max-h-[460px] flex items-center justify-center select-none"
+                  className="relative border border-[hsl(var(--color-border))] rounded-[var(--radius-md)] overflow-auto bg-muted max-h-[460px] flex items-center justify-center select-none"
                   style={{ minHeight: '340px' }}
                 >
                   {isLoading && (
-                    <div className="absolute inset-0 bg-white/70 backdrop-blur-xs flex items-center justify-center z-20">
-                      <div className="flex items-center gap-2 text-sm text-blue-600">
-                        <svg className="animate-spin h-5 w-5 text-blue-600" viewBox="0 0 24 24" fill="none">
+                    <div className="absolute inset-0 bg-card/90 flex items-center justify-center z-20">
+                      <div className="flex items-center gap-2 text-sm text-primary">
+                        <svg className="animate-spin h-5 w-5 text-primary" viewBox="0 0 24 24" fill="none">
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
                         </svg>
@@ -541,7 +538,7 @@ export function SignatureExtractorModal({
                     {/* Crop Overlay Rect */}
                     {cropRect && displayCanvasRef.current && (
                       <div
-                        className="absolute border-2 border-dashed border-blue-500 bg-blue-500/15 pointer-events-none transition-all shadow-[0_0_0_9999px_rgba(0,0,0,0.35)]"
+                        className="absolute border-2 border-dashed border-primary bg-primary/15 pointer-events-none transition-all shadow-[0_0_0_9999px_rgba(0,0,0,0.35)]"
                         style={{
                           left: `${(cropRect.x / displayCanvasRef.current.width) * 100}%`,
                           top: `${(cropRect.y / displayCanvasRef.current.height) * 100}%`,
@@ -549,7 +546,7 @@ export function SignatureExtractorModal({
                           height: `${(cropRect.height / displayCanvasRef.current.height) * 100}%`,
                         }}
                       >
-                        <span className="absolute -top-5 left-0 text-[10px] bg-blue-600 text-white px-1.5 py-0.5 rounded shadow">
+                        <span className="absolute -top-5 left-0 text-[10px] bg-primary text-primary-foreground px-1.5 py-0.5 rounded shadow">
                           {ui("selection")}
                         </span>
                       </div>
@@ -567,7 +564,7 @@ export function SignatureExtractorModal({
                         {ui("preview")}
                       </h4>
                       {isExtracting && (
-                        <span className="text-[11px] text-blue-600 animate-pulse">{ui("processing")}</span>
+                        <span className="text-[11px] text-primary animate-pulse">{ui("processing")}</span>
                       )}
                     </div>
 
@@ -591,7 +588,7 @@ export function SignatureExtractorModal({
                           className="max-h-full max-w-full object-contain drop-shadow-sm select-none"
                         />
                       ) : (
-                        <span className="text-xs text-gray-400">{ui("selectPreview")}</span>
+                        <span className="rounded-md border bg-card px-2 py-1 text-center text-xs text-muted-foreground">{ui("selectPreview")}</span>
                       )}
                     </div>
 
@@ -618,10 +615,11 @@ export function SignatureExtractorModal({
                         <button
                           type="button"
                           onClick={() => setColorMode('original')}
+                          aria-pressed={colorMode === 'original'}
                           className={`p-1.5 rounded border text-left transition flex items-center gap-1.5 ${
                             colorMode === 'original'
-                              ? 'border-blue-500 bg-blue-50 text-blue-700 font-medium'
-                              : 'border-[hsl(var(--color-border))] hover:bg-gray-50'
+                              ? 'border-primary bg-brand-surface font-medium text-primary'
+                              : 'border-border text-foreground hover:bg-muted'
                           }`}
                         >
                           <span className="w-3 h-3 rounded-full bg-gradient-to-tr from-blue-500 to-red-500 inline-block" />
@@ -631,10 +629,11 @@ export function SignatureExtractorModal({
                         <button
                           type="button"
                           onClick={() => setColorMode('black')}
+                          aria-pressed={colorMode === 'black'}
                           className={`p-1.5 rounded border text-left transition flex items-center gap-1.5 ${
                             colorMode === 'black'
-                              ? 'border-blue-500 bg-blue-50 text-blue-700 font-medium'
-                              : 'border-[hsl(var(--color-border))] hover:bg-gray-50'
+                              ? 'border-primary bg-brand-surface font-medium text-primary'
+                              : 'border-border text-foreground hover:bg-muted'
                           }`}
                         >
                           <span className="w-3 h-3 rounded-full bg-gray-900 inline-block" />
@@ -644,10 +643,11 @@ export function SignatureExtractorModal({
                         <button
                           type="button"
                           onClick={() => setColorMode('blue')}
+                          aria-pressed={colorMode === 'blue'}
                           className={`p-1.5 rounded border text-left transition flex items-center gap-1.5 ${
                             colorMode === 'blue'
-                              ? 'border-blue-500 bg-blue-50 text-blue-700 font-medium'
-                              : 'border-[hsl(var(--color-border))] hover:bg-gray-50'
+                              ? 'border-primary bg-brand-surface font-medium text-primary'
+                              : 'border-border text-foreground hover:bg-muted'
                           }`}
                         >
                           <span className="w-3 h-3 rounded-full bg-blue-800 inline-block" />
@@ -657,10 +657,11 @@ export function SignatureExtractorModal({
                         <button
                           type="button"
                           onClick={() => setColorMode('seal_red')}
+                          aria-pressed={colorMode === 'seal_red'}
                           className={`p-1.5 rounded border text-left transition flex items-center gap-1.5 ${
                             colorMode === 'seal_red'
-                              ? 'border-blue-500 bg-blue-50 text-blue-700 font-medium'
-                              : 'border-[hsl(var(--color-border))] hover:bg-gray-50'
+                              ? 'border-primary bg-brand-surface font-medium text-primary'
+                              : 'border-border text-foreground hover:bg-muted'
                           }`}
                         >
                           <span className="w-3 h-3 rounded-full bg-red-600 inline-block" />
@@ -674,7 +675,7 @@ export function SignatureExtractorModal({
                       <div>
                         <div className="flex justify-between text-xs text-[hsl(var(--color-muted-foreground))] mb-1">
                           <span>{ui("threshold")}</span>
-                          <span className="font-mono text-gray-700">{threshold}</span>
+                          <span className="font-mono text-foreground">{threshold}</span>
                         </div>
                         <input
                           type="range"
@@ -683,14 +684,14 @@ export function SignatureExtractorModal({
                           step="1"
                           value={threshold}
                           onChange={(e) => setThreshold(Number(e.target.value))}
-                          className="w-full accent-blue-600"
+                          className="w-full accent-primary"
                         />
                       </div>
 
                       <div>
                         <div className="flex justify-between text-xs text-[hsl(var(--color-muted-foreground))] mb-1">
                           <span>{ui("smoothness")}</span>
-                          <span className="font-mono text-gray-700">{smoothness}</span>
+                          <span className="font-mono text-foreground">{smoothness}</span>
                         </div>
                         <input
                           type="range"
@@ -699,7 +700,7 @@ export function SignatureExtractorModal({
                           step="1"
                           value={smoothness}
                           onChange={(e) => setSmoothness(Number(e.target.value))}
-                          className="w-full accent-blue-600"
+                          className="w-full accent-primary"
                         />
                       </div>
                     </div>

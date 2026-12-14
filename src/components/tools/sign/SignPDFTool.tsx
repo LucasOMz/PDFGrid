@@ -2,6 +2,7 @@
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { FileText, Info, PenLine, Upload } from 'lucide-react';
 import { FileUploader } from '../FileUploader';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -312,78 +313,11 @@ export function SignPDFTool({ className = '' }: SignPDFToolProps) {
 
   return (
     <div className={`space-y-6 ${className}`.trim()}>
-      {/* Quick Action Header: Signature Extractor & Library */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-4 bg-gradient-to-r from-blue-50/90 via-indigo-50/80 to-sky-50/80 border border-blue-200 rounded-[var(--radius-lg)] shadow-xs">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-sm flex-shrink-0">
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-            </svg>
-          </div>
-          <div>
-            <h3 className="text-sm font-semibold text-gray-900 flex items-center gap-2">
-              <span>{ui("extractTitle")}</span>
-              <span className="text-[10px] font-normal px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">
-                {ui("signedPdf")}
-              </span>
-            </h3>
-            <p className="text-xs text-gray-600 mt-0.5">
-              {ui("extractDescription")}
-            </p>
-          </div>
-        </div>
-
-        <input
-          ref={imageInputRef}
-          type="file"
-          accept="image/png,image/jpeg,image/webp,image/svg+xml"
-          className="hidden"
-          onChange={handleQuickImageUpload}
-        />
-
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setIsLibraryOpen(true)}
-            className="text-xs bg-white hover:bg-gray-50 flex items-center gap-1.5"
-          >
-            <span>{ui("library")}</span>
-            {savedSignatureCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-blue-100 text-blue-700 font-medium">
-                {savedSignatureCount}
-              </span>
-            )}
-          </Button>
-
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => imageInputRef.current?.click()}
-            className="text-xs bg-white hover:bg-gray-50 flex items-center gap-1.5 border-blue-300 text-blue-700"
-          >
-            <span>{ui("importImage")}</span>
-          </Button>
-
-          <Button
-            variant="primary"
-            size="sm"
-            onClick={() => setIsExtractorOpen(true)}
-            className="text-xs flex items-center gap-1.5 shadow-sm bg-blue-600 hover:bg-blue-700"
-          >
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-            </svg>
-            <span>{ui("extractAction")}</span>
-          </Button>
-        </div>
-      </div>
-
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm rounded-[var(--radius-md)] flex items-center justify-between shadow-xs animate-in fade-in duration-200">
+        <div className="p-3 border border-brand-line bg-brand-surface text-foreground text-sm rounded-[var(--radius-md)] flex items-center justify-between shadow-xs animate-in fade-in duration-200">
           <div className="flex items-center gap-2">
-            <svg className="w-5 h-5 text-emerald-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="w-5 h-5 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
             <span>{toastMessage}</span>
@@ -391,7 +325,7 @@ export function SignPDFTool({ className = '' }: SignPDFToolProps) {
           <button
             type="button"
             onClick={() => setToastMessage(null)}
-            className="text-emerald-600 hover:text-emerald-900 text-xs px-2"
+            className="rounded-md px-2 py-1 text-muted-foreground hover:bg-card hover:text-primary"
           >
             ✕
           </button>
@@ -412,10 +346,48 @@ export function SignPDFTool({ className = '' }: SignPDFToolProps) {
         />
       )}
 
+      <section aria-labelledby="signature-assets-heading" className="flex flex-col gap-4 rounded-xl border border-brand-line bg-brand-surface p-4 xl:flex-row xl:items-center xl:justify-between">
+        <div className="flex min-w-0 items-start gap-3">
+          <div className="grid size-10 shrink-0 place-items-center rounded-lg border border-brand-line bg-card text-primary">
+            <PenLine size={19} aria-hidden="true" />
+          </div>
+          <div>
+            <h3 id="signature-assets-heading" className="text-sm font-semibold text-foreground">{ui("extractTitle")}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">{ui("extractDescription")}</p>
+          </div>
+        </div>
+
+        <input
+          ref={imageInputRef}
+          type="file"
+          accept="image/png,image/jpeg,image/webp,image/svg+xml"
+          className="hidden"
+          onChange={handleQuickImageUpload}
+        />
+
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+          <Button variant="outline" size="sm" onClick={() => setIsLibraryOpen(true)} className="inline-flex min-h-10 items-center justify-center gap-2">
+            <span>{ui("library")}</span>
+            {savedSignatureCount > 0 && (
+              <span className="rounded-full bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary">
+                {savedSignatureCount}
+              </span>
+            )}
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => imageInputRef.current?.click()} className="min-h-10">
+            {ui("importImage")}
+          </Button>
+          <Button variant="primary" size="sm" onClick={() => setIsExtractorOpen(true)} className="inline-flex min-h-10 items-center justify-center gap-2">
+            <Upload size={15} aria-hidden="true" />
+            {ui("extractAction")}
+          </Button>
+        </div>
+      </section>
+
       {/* Error Message */}
       {error && (
         <div
-          className="p-4 rounded-[var(--radius-md)] bg-red-50 border border-red-200 text-red-700"
+          className="rounded-md border border-destructive/40 bg-destructive/10 p-4 text-foreground"
           role="alert"
         >
           <p className="text-sm">{error}</p>
@@ -427,14 +399,11 @@ export function SignPDFTool({ className = '' }: SignPDFToolProps) {
         <>
           {/* File Info & Clear Button */}
           <Card variant="outlined">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <svg className="w-8 h-8 text-red-500" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" />
-                  <path d="M14 2v6h6" fill="white" />
-                </svg>
-                <div>
-                  <p className="text-sm font-medium text-[hsl(var(--color-foreground))]">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-3">
+                <FileText className="size-7 shrink-0 text-primary" aria-hidden="true" />
+                <div className="min-w-0">
+                  <p className="break-all text-sm font-medium text-foreground">
                     {signState.file.name}
                   </p>
                   <p className="text-xs text-[hsl(var(--color-muted-foreground))]">
@@ -454,14 +423,12 @@ export function SignPDFTool({ className = '' }: SignPDFToolProps) {
           </Card>
 
           {/* Instructions */}
-          <Card variant="outlined" className="bg-blue-50 border-blue-200">
+          <div className="rounded-xl border border-brand-line bg-brand-surface p-4">
             <div className="flex gap-3">
-              <svg className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <div className="text-sm text-blue-700">
+              <Info className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+              <div className="text-sm text-foreground">
                 <p className="font-medium mb-1">{tTools('signPdf.instructionsTitle') || 'How to Sign'}</p>
-                <ol className="list-decimal list-inside space-y-1 text-blue-600">
+                <ol className="list-inside list-decimal space-y-1 text-muted-foreground">
                   <li>{tTools('signPdf.instruction1') || ui("instructionTools")}</li>
                   <li>{tTools('signPdf.instruction2') || ui("instructionInput")}</li>
                   <li>{tTools('signPdf.instruction3') || ui("instructionPlace")}</li>
@@ -469,7 +436,7 @@ export function SignPDFTool({ className = '' }: SignPDFToolProps) {
                 </ol>
               </div>
             </div>
-          </Card>
+          </div>
 
           {/* PDF.js Viewer Iframe */}
           <div className="border border-[hsl(var(--color-border))] rounded-[var(--radius-lg)] overflow-hidden">
@@ -478,18 +445,18 @@ export function SignPDFTool({ className = '' }: SignPDFToolProps) {
               ref={iframeRef}
               src={`${VIEWER_HTML}#locale=${encodeURIComponent(locale === 'pt' ? 'pt-BR' : locale)}`}
               onLoad={handleIframeLoad}
-              className="w-full bg-gray-100"
-              style={{ height: '600px', border: 'none' }}
-              title="PDF Signature Editor"
+              className="block h-[70dvh] min-h-96 w-full border-0 bg-muted"
+              title={locale === 'pt' ? 'Editor de assinatura de PDF' : 'PDF Signature Editor'}
             />
           </div>
 
           {/* Save Button */}
           <Card variant="outlined">
-            <div className="flex gap-4">
+            <div className="flex justify-end">
               <Button
                 variant="primary"
-                size="lg"
+                size="md"
+                className="w-full sm:w-auto"
                 onClick={handleSave}
                 disabled={!signState.viewerReady || isProcessing}
                 loading={isProcessing}
