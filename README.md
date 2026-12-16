@@ -74,6 +74,27 @@ Clique em **Abrir PDF** na página inicial para carregar um arquivo diretamente 
 
 </details>
 
+### Assinatura com certificado A3 físico
+
+A ferramenta **Assinatura digital** (`/pt/tools/digital-sign-pdf/`) usa o cartão com leitor ou o token USB conectado ao computador Windows do usuário. O PDFGrid continua executando no Docker. O dispositivo precisa de um driver que disponibilize o certificado RSA no repositório pessoal do Windows.
+
+1. Abra o PDF, escolha **Certificado A3 físico** e baixe o auxiliar para Windows. No Windows PowerShell, abra a pasta onde o arquivo foi salvo e execute:
+
+   ```powershell
+   .\pdfgrid-a3.ps1 -Mode Certificate
+   ```
+
+2. Escolha o certificado do cartão ou token. Importe `pdfgrid-a3-certificado.json` no PDFGrid, clique em **Assinar PDF** e baixe a solicitação na mesma pasta.
+3. Execute o comando abaixo. Confira o nome do documento, confirme no auxiliar e informe o PIN se o driver solicitar.
+
+   ```powershell
+   .\pdfgrid-a3.ps1 -Mode Sign -Request .\pdfgrid-a3-solicitacao.json
+   ```
+
+4. Importe `pdfgrid-a3-resposta.json` na mesma página para concluir e baixar o PDF assinado. Em uma nova assinatura, use os arquivos da nova solicitação. O parâmetro `-OutputPath` permite salvar a resposta com outro nome.
+
+O PDF fica no navegador. O auxiliar recebe a solicitação com o hash, usa a chave no dispositivo e devolve a assinatura. Em estações que bloqueiam scripts baixados pela política `RemoteSigned`, revise o arquivo e use a opção **Desbloquear** nas propriedades do arquivo se a política local permitir.
+
 ## Fluxo de trabalho
 
 Abra **Fluxo de trabalho** no menu ou acesse `/pt/workflow/`. Adicione e conecte ferramentas para processar arquivos em sequência. Você pode começar por um modelo, carregar arquivos nos nós de entrada, criar ramificações condicionais e salvar ou importar fluxos.

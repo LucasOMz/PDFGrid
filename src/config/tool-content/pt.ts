@@ -2690,7 +2690,7 @@ export const toolContentPt: Record<string, ToolContent> = {
   },
   "digital-sign-pdf": {
     "title": "Assinatura Digital",
-    "metaDescription": "Adicione assinaturas digitais X.509 a documentos PDF. Assine PDFs com certificados PFX, P12 ou PEM para validade legal.",
+    "metaDescription": "Assine PDFs com um arquivo de certificado, um serviço de assinatura remota ou um cartão ou token A3 físico no Windows.",
     "keywords": [
       "assinatura digital pdf",
       "certificado x509",
@@ -2708,8 +2708,8 @@ export const toolContentPt: Record<string, ToolContent> = {
       },
       {
         "step": 2,
-        "title": "Carregar Certificado",
-        "description": "Envie seu arquivo de certificado X.509 (.pfx, .p12 ou .pem) e digite a senha."
+        "title": "Escolher o certificado",
+        "description": "Carregue um arquivo .pfx, .p12 ou .pem, conecte um serviço de assinatura remota ou escolha Certificado A3 físico e siga as instruções do auxiliar para Windows."
       },
       {
         "step": 3,

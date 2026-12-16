@@ -2702,16 +2702,16 @@ export const toolContentEn: Record<string, ToolContent> = {
 
   'digital-sign-pdf': {
     title: 'Digital Signature',
-    metaDescription: 'Add X.509 digital signatures to PDF documents. Sign PDFs with PFX, P12, or PEM certificates for legal validity.',
+    metaDescription: 'Sign PDFs with a certificate file, a remote signing service, or a physical A3 smart card or USB token on Windows.',
     keywords: ['digital signature pdf', 'x509 certificate', 'pfx sign pdf', 'p12 sign pdf', 'pem sign pdf', 'legally sign pdf'],
     description: `
       <p>Digital Signature allows you to add cryptographic X.509 digital signatures to PDF documents. Unlike simple drawn signatures, digital signatures provide legal validity and document integrity verification.</p>
-      <p>Upload your certificate file (PFX, P12, or PEM format), enter the password, and sign your PDF. You can add visible signatures with custom text, images, and positioning, or invisible signatures for document integrity only.</p>
-      <p>All signing happens locally in your browser. Your certificate and documents are never uploaded to any server.</p>
+      <p>Choose a certificate file, a remote signing service, or a physical A3 smart card or USB token through the Windows helper. You can configure a visible signature with text or an image.</p>
+      <p>The PDF stays in the browser. A remote service or the local A3 helper receives the hash of the signature attributes.</p>
     `,
     howToUse: [
       { step: 1, title: 'Upload PDF', description: 'Upload the PDF document you want to digitally sign.' },
-      { step: 2, title: 'Load Certificate', description: 'Upload your X.509 certificate file (.pfx, .p12, or .pem) and enter the password.' },
+      { step: 2, title: 'Choose a certificate', description: 'Load a .pfx, .p12, or .pem file, connect a remote signing service, or choose Physical A3 certificate and follow the Windows helper instructions.' },
       { step: 3, title: 'Configure Signature', description: 'Optionally add reason, location, and visible signature with custom text or image.' },
       { step: 4, title: 'Sign and Download', description: 'Click Sign PDF to apply the digital signature and download the signed document.' },
     ],

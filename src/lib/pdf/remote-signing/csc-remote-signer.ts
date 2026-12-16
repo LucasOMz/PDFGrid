@@ -12,7 +12,7 @@ export interface CscSignerAuth {
   authorizeWithOAuth?: (hash: Uint8Array) => Promise<string>;
 }
 
-export function credentialCertificates(credential: CscCredential): forge.pki.Certificate[] {
+export function credentialCertificates(credential: Pick<CscCredential, 'certificates'>): forge.pki.Certificate[] {
   if (credential.certificates.length === 0) {
     throw new CscError('The signing service returned no certificate for this credential');
   }

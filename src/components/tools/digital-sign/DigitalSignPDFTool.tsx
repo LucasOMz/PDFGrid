@@ -1,13 +1,16 @@
 'use client';
 
-import React, { useState, useCallback, useRef } from 'react';
-import { useTranslations } from 'next-intl';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import { FileUploader } from '../FileUploader';
 import { ProcessingProgress, ProcessingStatus } from '../ProcessingProgress';
 import { DownloadButton } from '../DownloadButton';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import type { CertificateData } from '@/types/digital-signature';
+import { withBasePath } from '@/lib/utils/path';
+import { readA3Certificate, readA3Response } from '@/lib/pdf/remote-signing/a3-signing';
+import { a3Messages } from './a3-messages';
 import { openPendingPopup } from '@/lib/pdf/remote-signing/oauth-popup';
 import { RemoteSigningPanel, type RemoteSigningSelection } from './RemoteSigningPanel';
 
@@ -29,6 +32,7 @@ function EyeIcon({ open }: { open: boolean }) {
 
 export function DigitalSignPDFTool({ className = '' }: { className?: string }) {
   const t = useTranslations('common');
+  const a3 = useLocale() === 'pt' ? a3Messages.pt : a3Messages.en;
   const tTool = useTranslations('tools.digitalSign');
 
   const [pdfFile, setPdfFile] = useState<File | null>(null);
@@ -40,7 +44,7 @@ export function DigitalSignPDFTool({ className = '' }: { className?: string }) {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [needsPassword, setNeedsPassword] = useState(false);
-  const [signMode, setSignMode] = useState<'file' | 'remote'>('file');
+  const [signMode, setSignMode] = useState<'file' | 'remote' | 'a3'>('file');
   const [remote, setRemote] = useState<RemoteSigningSelection | null>(null);
 
   // Signature options
@@ -65,7 +69,50 @@ export function DigitalSignPDFTool({ className = '' }: { className?: string }) {
   const [progressMessage, setProgressMessage] = useState('');
   const [result, setResult] = useState<Blob | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const cancelledRef = useRef(false);
+  const operationRef = useRef<AbortController | null>(null);
+  const certificateReadRef = useRef<AbortController | null>(null);
+  const [hardware, setHardware] = useState<Awaited<ReturnType<typeof readA3Certificate>> | null>(null);
+  const [exchange, setExchange] = useState<{
+    hash: string;
+    downloadUrl: string;
+    resolve: (signature: Uint8Array) => void;
+  } | null>(null);
+  const [hardwareError, setHardwareError] = useState<string | null>(null);
+
+  useEffect(() => () => {
+    operationRef.current?.abort();
+    certificateReadRef.current?.abort();
+  }, []);
+
+  const loadHardwareCertificate = async (file: File) => {
+    certificateReadRef.current?.abort();
+    const request = new AbortController();
+    certificateReadRef.current = request;
+    setHardware(null);
+    setHardwareError(null);
+    try {
+      const certificate = await readA3Certificate(file);
+      if (!request.signal.aborted) setHardware(certificate);
+    } catch {
+      if (!request.signal.aborted) setHardwareError(a3.invalidCertificate);
+    }
+  };
+
+  const loadHardwareResponse = async (file: File) => {
+    if (!exchange) return;
+    const operation = operationRef.current;
+    setHardwareError(null);
+    try {
+      const signature = await readA3Response(file, exchange.hash);
+      if (operation?.signal.aborted || operationRef.current !== operation) return;
+      setExchange(null);
+      exchange.resolve(signature);
+    } catch {
+      if (operation && !operation.signal.aborted && operationRef.current === operation) {
+        setHardwareError(a3.invalidResponse);
+      }
+    }
+  };
 
   const handlePdfSelected = useCallback((files: File[]) => {
     if (files.length > 0) {
@@ -166,6 +213,9 @@ export function DigitalSignPDFTool({ className = '' }: { className?: string }) {
     setSigImageFile(null);
     setSigImageData(null);
     setSigImageType(null);
+    certificateReadRef.current?.abort();
+    setHardware(null);
+    setHardwareError(null);
   }, []);
 
   const handleImageSelected = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -184,12 +234,16 @@ export function DigitalSignPDFTool({ className = '' }: { className?: string }) {
 
   const handleSign = useCallback(async () => {
     const useRemote = signMode === 'remote';
-    if (!pdfFile || (useRemote ? !remote : !certData)) return;
+    const useHardware = signMode === 'a3';
+    const certificateReady = useHardware ? hardware : useRemote ? remote : certData;
+    if (!pdfFile || !certificateReady || operationRef.current) return;
 
     // A credential authorized on the provider's page needs its window opened inside the click
     const popup = useRemote && remote?.needsPopup ? openPendingPopup() : null;
 
-    cancelledRef.current = false;
+    const operation = new AbortController();
+    operationRef.current = operation;
+    setHardwareError(null);
     setStatus('processing');
     setProgress(0);
     setError(null);
@@ -200,7 +254,7 @@ export function DigitalSignPDFTool({ className = '' }: { className?: string }) {
       setProgressMessage('Reading PDF...');
       const pdfBytes = new Uint8Array(await pdfFile.arrayBuffer());
 
-      if (cancelledRef.current) { setStatus('idle'); return; }
+      if (operation.signal.aborted) return;
 
       setProgress(40);
       setProgressMessage('Applying digital signature...');
@@ -211,7 +265,8 @@ export function DigitalSignPDFTool({ className = '' }: { className?: string }) {
       if (enableVisible) {
         let text = sigText;
         if (!text && !sigImageData) {
-          const subject = useRemote ? remote!.subject : getCertificateInfo(certData!.certificate).subject;
+          const certificate = useHardware ? hardware!.certificates[0] : certData?.certificate;
+          const subject = useRemote ? remote!.subject : getCertificateInfo(certificate!).subject;
           text = `Digitally signed by ${subject}\n${new Date().toLocaleDateString()}`;
         }
 
@@ -245,32 +300,66 @@ export function DigitalSignPDFTool({ className = '' }: { className?: string }) {
         visibleSignature: visibleSignature as any,
       };
       if (useRemote) setProgressMessage(tTool('remoteSigningProgress'));
-      const signedBytes = useRemote
-        ? await signPdfRemote(pdfBytes, remote!.createSigner(popup), signOptions)
-        : await signPdf(pdfBytes, certData!, signOptions);
+      let signedBytes: Uint8Array;
+      if (useHardware && hardware) {
+        signedBytes = await signPdfRemote(pdfBytes, {
+          certificates: hardware.certificates,
+          signHash: digest => {
+            operation.signal.throwIfAborted();
+            const hash = btoa(String.fromCharCode(...digest));
+            const request = JSON.stringify({
+              kind: 'pdfgrid-a3-request',
+              fingerprint: hardware.fingerprint,
+              documentName: pdfFile.name,
+              hash,
+            });
+            setProgressMessage(a3.waiting);
+            return new Promise((resolve, reject) => {
+              const abort = () => reject(operation.signal.reason);
+              operation.signal.addEventListener('abort', abort, { once: true });
+              setExchange({
+                hash,
+                downloadUrl: 'data:application/json,' + encodeURIComponent(request),
+                resolve: signature => {
+                  operation.signal.removeEventListener('abort', abort);
+                  resolve(signature);
+                },
+              });
+            });
+          },
+        }, signOptions);
+      } else if (useRemote && remote) {
+        signedBytes = await signPdfRemote(pdfBytes, remote.createSigner(popup), signOptions);
+      } else {
+        signedBytes = await signPdf(pdfBytes, certData!, signOptions);
+      }
 
-      if (cancelledRef.current) { setStatus('idle'); return; }
+      if (operation.signal.aborted) return;
 
       setProgress(100);
       setResult(new Blob([new Uint8Array(signedBytes)], { type: 'application/pdf' }));
       setStatus('complete');
     } catch (err) {
-      if (!cancelledRef.current) {
+      if (!operation.signal.aborted) {
         const msg = err instanceof Error ? err.message : 'Failed to sign PDF';
         if (msg.includes('Failed to fetch') || msg.includes('CORS') || msg.includes('NetworkError')) {
           setError(tTool('errorFetch'));
         } else {
-          setError(msg);
+          setError(useHardware ? a3.signError : msg);
         }
         setStatus('error');
       }
     } finally {
       popup?.close();
+      if (operationRef.current === operation) {
+        operationRef.current = null;
+        setExchange(null);
+      }
     }
-  }, [signMode, remote, tTool, pdfFile, certData, reason, location, contactInfo, enableVisible, sigX, sigY, sigWidth, sigHeight, sigPage, sigText, sigTextColor, sigTextSize, sigImageData, sigImageType]);
+  }, [signMode, remote, hardware, a3, tTool, pdfFile, certData, reason, location, contactInfo, enableVisible, sigX, sigY, sigWidth, sigHeight, sigPage, sigText, sigTextColor, sigTextSize, sigImageData, sigImageType]);
 
   const isProcessing = status === 'processing';
-  const signerReady = signMode === 'remote' ? !!remote : !!certData;
+  const signerReady = signMode === 'a3' ? !!hardware : signMode === 'remote' ? !!remote : !!certData;
   const canSign = pdfFile && signerReady && !isProcessing;
 
   const formatDate = (d: Date) => d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
@@ -313,8 +402,8 @@ export function DigitalSignPDFTool({ className = '' }: { className?: string }) {
         <Card variant="outlined">
           <h3 className="text-lg font-medium text-[hsl(var(--color-foreground))] mb-4">{tTool('certificateTitle')}</h3>
 
-          <div role="radiogroup" aria-label={tTool('certificateTitle')} className="inline-flex mb-4 p-1 rounded-[var(--radius-md)] bg-[hsl(var(--color-muted))]">
-            {(['file', 'remote'] as const).map(mode => (
+          <div role="radiogroup" aria-label={tTool('certificateTitle')} className="mb-4 inline-flex flex-wrap p-1 rounded-[var(--radius-md)] bg-[hsl(var(--color-muted))]">
+            {(['file', 'remote', 'a3'] as const).map(mode => (
               <button
                 key={mode}
                 type="button"
@@ -324,12 +413,49 @@ export function DigitalSignPDFTool({ className = '' }: { className?: string }) {
                 disabled={isProcessing}
                 className={`px-3 py-1.5 text-sm font-medium rounded-[var(--radius-sm)] transition-colors duration-200 ${signMode === mode ? 'bg-[hsl(var(--color-background))] text-[hsl(var(--color-foreground))] shadow-sm' : 'text-[hsl(var(--color-muted-foreground))] hover:text-[hsl(var(--color-foreground))]'}`}
               >
-                {mode === 'file' ? tTool('modeFile') : tTool('modeRemote')}
+                {mode === 'a3' ? a3.mode : mode === 'file' ? tTool('modeFile') : tTool('modeRemote')}
               </button>
             ))}
           </div>
 
-          {signMode === 'remote' ? (
+          {signMode === 'a3' ? (
+            <div className="space-y-3 text-sm">
+              <p className="text-muted-foreground">{a3.certificateHelp}</p>
+              <a className="inline-block font-medium text-primary underline" href={withBasePath('/pdfgrid-a3.ps1')} download>
+                {a3.downloadHelper}
+              </a>
+              <label className="block space-y-2">
+                <span className="block font-medium">{a3.importCertificate}</span>
+                <input type="file" accept=".json" disabled={isProcessing} onChange={event => {
+                  const file = event.currentTarget.files?.[0];
+                  event.currentTarget.value = '';
+                  if (file) void loadHardwareCertificate(file);
+                }} />
+              </label>
+              {hardware && (
+                <p className="rounded-lg border border-brand-line bg-brand-surface p-3">
+                  {tTool('subject')}: {String(hardware.certificates[0].subject.getField('CN')?.value ?? hardware.fingerprint)}
+                </p>
+              )}
+              {exchange && (
+                <div className="space-y-3 rounded-lg border border-brand-line bg-brand-surface p-3">
+                  <p>{a3.responseHelp}</p>
+                  <a className="inline-block font-medium text-primary underline" href={exchange.downloadUrl} download="pdfgrid-a3-solicitacao.json">
+                    {a3.downloadRequest}
+                  </a>
+                  <label className="block space-y-2">
+                    <span className="block font-medium">{a3.importResponse}</span>
+                    <input type="file" accept=".json" onChange={event => {
+                      const file = event.currentTarget.files?.[0];
+                      event.currentTarget.value = '';
+                      if (file) void loadHardwareResponse(file);
+                    }} />
+                  </label>
+                </div>
+              )}
+              {hardwareError && <p role="alert" className="text-destructive">{hardwareError}</p>}
+            </div>
+          ) : signMode === 'remote' ? (
             <div className="space-y-4">
               <RemoteSigningPanel disabled={isProcessing} onChange={setRemote} />
               {remote && (
@@ -526,7 +652,12 @@ export function DigitalSignPDFTool({ className = '' }: { className?: string }) {
             progress={progress}
             status={status}
             message={progressMessage}
-            onCancel={() => { cancelledRef.current = true; setStatus('idle'); }}
+            onCancel={() => {
+              operationRef.current?.abort();
+              operationRef.current = null;
+              setExchange(null);
+              setStatus('idle');
+            }}
             showPercentage
           />
         )

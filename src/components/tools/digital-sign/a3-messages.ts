@@ -1,0 +1,28 @@
+export const a3Messages = {
+  pt: {
+    mode: 'Certificado A3 físico',
+    certificateHelp: 'Conecte o cartão ou token ao computador Windows com o driver do fabricante. Baixe o auxiliar e execute .\\pdfgrid-a3.ps1 -Mode Certificate no PowerShell para obter o arquivo público.',
+    downloadHelper: 'Baixar auxiliar A3 para Windows',
+    importCertificate: 'Carregar pdfgrid-a3-certificado.json',
+    invalidCertificate: 'Não foi possível ler o certificado. Selecione o JSON gerado pelo auxiliar A3.',
+    waiting: 'Aguardando a assinatura do cartão ou token.',
+    responseHelp: 'Baixe a solicitação e execute .\\pdfgrid-a3.ps1 -Mode Sign -Request .\\pdfgrid-a3-solicitacao.json no PowerShell. Confira o nome do documento e confirme a assinatura no auxiliar.',
+    downloadRequest: 'Baixar solicitação de assinatura',
+    importResponse: 'Carregar pdfgrid-a3-resposta.json',
+    invalidResponse: 'A resposta não corresponde a esta solicitação. Carregue o arquivo gerado para este PDF.',
+    signError: 'Não foi possível concluir a assinatura A3. Confira o cartão ou token, selecione o certificado correspondente e tente novamente.',
+  },
+  en: {
+    mode: 'Physical A3 certificate',
+    certificateHelp: 'Connect the card or token to a Windows computer with its vendor driver. Download the helper and run .\\pdfgrid-a3.ps1 -Mode Certificate in PowerShell to export the public certificate.',
+    downloadHelper: 'Download the Windows A3 helper',
+    importCertificate: 'Load pdfgrid-a3-certificado.json',
+    invalidCertificate: 'Could not read the certificate. Select the JSON created by the A3 helper.',
+    waiting: 'Waiting for the card or token to sign.',
+    responseHelp: 'Download the request and run .\\pdfgrid-a3.ps1 -Mode Sign -Request .\\pdfgrid-a3-solicitacao.json in PowerShell. Check the document name and confirm the signature in the helper.',
+    downloadRequest: 'Download signing request',
+    importResponse: 'Load pdfgrid-a3-resposta.json',
+    invalidResponse: 'The response does not match this request. Select the file generated for this PDF.',
+    signError: 'Could not complete A3 signing. Check the card or token, select the matching certificate and try again.',
+  },
+};
